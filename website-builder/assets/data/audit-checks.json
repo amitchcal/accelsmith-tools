@@ -1,0 +1,1337 @@
+{
+ "file": "audit-checks",
+ "version": "1.2.1",
+ "contract": "site-loop/1.0",
+ "date": "2026-12-30",
+ "about": "The 71 checks of the audit. The IDs are permanent. Load this file as data. Do not retype it, rename an ID or drop a check.",
+ "fields": {
+  "how": "rule = decided by code. reading = needs judgement; code collects the text, a person or an AI decides.",
+  "where": "any = counts on a preview and on the live site. live = only on the live site.",
+  "method": "Stable name of how the check was decided. A fix is proven only when the same method no longer finds the fault.",
+  "route": "Who acts: auto, approve, client, owner, live, none. See the hand-over section of the prompt.",
+  "test": "What to look at and which result to give. Anything not named is a pass."
+ },
+ "scoring": {
+  "deduction": "base x spread x confidence x status, for each fail or warn",
+  "base": {
+   "critical": 60,
+   "high": 30,
+   "medium": 15,
+   "low": 6,
+   "info": 0
+  },
+  "spread": {
+   "site_wide_or_25_percent_of_pages_or_more": 1.0,
+   "5_to_25_percent": 0.7,
+   "under_5_percent": 0.4
+  },
+  "confidence": {
+   "high": 1.0,
+   "medium": 0.75,
+   "low": 0.5
+  },
+  "status": {
+   "fail": 1.0,
+   "warn": 0.6
+  },
+  "category_score": "100 minus the deductions in that category, never below 0, rounded to 1 decimal",
+  "area_score": "weighted average of its categories, leaving out a category in which nothing was judged and sharing its weight among the rest",
+  "coverage": "checks judged (fail, warn or pass) divided by all checks of that area. Under 0.6 the score is shown as 'partial'",
+  "example": "A medium warn on 30% of pages with medium confidence takes 15 x 1.0 x 0.75 x 0.6 = 6.75 points from its category.",
+  "weights": {
+   "seo": {
+    "crawl": 0.3,
+    "onpage": 0.25,
+    "technical": 0.25,
+    "structured": 0.1,
+    "content": 0.1
+   },
+   "aeo": {
+    "answers": 0.3,
+    "answer_schema": 0.15,
+    "format": 0.2,
+    "entity": 0.2,
+    "voice_local": 0.15
+   },
+   "geo": {
+    "access": 0.3,
+    "citability": 0.25,
+    "entity": 0.2,
+    "freshness": 0.1,
+    "html": 0.15
+   }
+  }
+ },
+ "category_names": {
+  "crawl": "Can search engines reach and list the pages",
+  "onpage": "Titles, descriptions, headings and links",
+  "technical": "Speed, phones and security",
+  "structured": "Structured data and share tags",
+  "content": "Depth and match with searches",
+  "answers": "Questions and direct answers",
+  "answer_schema": "Question and step markup",
+  "format": "Lists, tables, summaries",
+  "entity": "Who, what and where",
+  "voice_local": "Read aloud and local details",
+  "access": "Access for AI crawlers",
+  "citability": "Facts that can be quoted",
+  "freshness": "Dates",
+  "html": "Page parts"
+ },
+ "severity_order": [
+  "info",
+  "low",
+  "medium",
+  "high",
+  "critical"
+ ],
+ "page_types": {
+  "about": "First match wins, from the top. Compare with the last part of the path, then the title, then the h1. No match: other.",
+  "order": [
+   {
+    "type": "home",
+    "match": [
+     "/"
+    ]
+   },
+   {
+    "type": "legal",
+    "match": [
+     "privacy",
+     "terms",
+     "refund",
+     "cookie",
+     "disclaimer"
+    ]
+   },
+   {
+    "type": "utility",
+    "match": [
+     "login",
+     "sign-in",
+     "cart",
+     "checkout",
+     "thank",
+     "booking",
+     "search",
+     "404"
+    ]
+   },
+   {
+    "type": "contact",
+    "match": [
+     "contact",
+     "reach-us",
+     "locations",
+     "branches",
+     "outlets"
+    ]
+   },
+   {
+    "type": "faq",
+    "match": [
+     "faq",
+     "questions"
+    ]
+   },
+   {
+    "type": "prices",
+    "match": [
+     "price",
+     "pricing",
+     "rates",
+     "menu",
+     "fees",
+     "packages"
+    ]
+   },
+   {
+    "type": "about",
+    "match": [
+     "about",
+     "our-story",
+     "who-we-are",
+     "our-team",
+     "company"
+    ]
+   },
+   {
+    "type": "article",
+    "match": [
+     "blog",
+     "article",
+     "news",
+     "guide",
+     "insights"
+    ]
+   },
+   {
+    "type": "service",
+    "match": [
+     "service",
+     "product",
+     "treatment",
+     "project",
+     "course",
+     "bridal",
+     "training",
+     "solution"
+    ]
+   }
+  ]
+ },
+ "schema_properties": {
+  "Article, NewsArticle, BlogPosting": {
+   "required": [],
+   "recommended": [
+    "headline",
+    "image",
+    "datePublished",
+    "dateModified",
+    "author"
+   ]
+  },
+  "Product": {
+   "required": [
+    "name"
+   ],
+   "recommended": [
+    "image",
+    "description",
+    "offers"
+   ]
+  },
+  "Offer": {
+   "required": [
+    "price",
+    "priceCurrency"
+   ],
+   "recommended": [
+    "url"
+   ]
+  },
+  "Service": {
+   "required": [
+    "name"
+   ],
+   "recommended": [
+    "description",
+    "provider"
+   ]
+  },
+  "WebSite": {
+   "required": [
+    "name",
+    "url"
+   ],
+   "recommended": [
+    "publisher"
+   ]
+  },
+  "WebPage": {
+   "required": [],
+   "recommended": [
+    "name",
+    "dateModified"
+   ]
+  },
+  "BreadcrumbList": {
+   "required": [
+    "itemListElement"
+   ],
+   "recommended": []
+  },
+  "Event": {
+   "required": [
+    "name",
+    "startDate",
+    "location"
+   ],
+   "recommended": [
+    "endDate",
+    "image"
+   ]
+  },
+  "Review": {
+   "required": [
+    "itemReviewed",
+    "author",
+    "reviewRating"
+   ],
+   "recommended": []
+  },
+  "VideoObject": {
+   "required": [
+    "name",
+    "thumbnailUrl",
+    "uploadDate"
+   ],
+   "recommended": [
+    "description"
+   ]
+  },
+  "Course": {
+   "required": [
+    "name",
+    "description"
+   ],
+   "recommended": [
+    "provider"
+   ]
+  }
+ },
+ "ai_crawlers": [
+  {
+   "name": "Googlebot",
+   "company": "Google",
+   "purpose": "search_engine",
+   "probe": false
+  },
+  {
+   "name": "Bingbot",
+   "company": "Microsoft",
+   "purpose": "search_engine",
+   "probe": false
+  },
+  {
+   "name": "OAI-SearchBot",
+   "company": "OpenAI",
+   "purpose": "search",
+   "probe": true
+  },
+  {
+   "name": "Claude-SearchBot",
+   "company": "Anthropic",
+   "purpose": "search",
+   "probe": false
+  },
+  {
+   "name": "PerplexityBot",
+   "company": "Perplexity",
+   "purpose": "search",
+   "probe": true
+  },
+  {
+   "name": "Applebot",
+   "company": "Apple",
+   "purpose": "search",
+   "probe": false
+  },
+  {
+   "name": "DuckAssistBot",
+   "company": "DuckDuckGo",
+   "purpose": "search",
+   "probe": false
+  },
+  {
+   "name": "Amzn-SearchBot",
+   "company": "Amazon",
+   "purpose": "search",
+   "probe": false
+  },
+  {
+   "name": "meta-webindexer",
+   "company": "Meta",
+   "purpose": "search",
+   "probe": false
+  },
+  {
+   "name": "ChatGPT-User",
+   "company": "OpenAI",
+   "purpose": "user",
+   "probe": false
+  },
+  {
+   "name": "Claude-User",
+   "company": "Anthropic",
+   "purpose": "user",
+   "probe": false
+  },
+  {
+   "name": "Perplexity-User",
+   "company": "Perplexity",
+   "purpose": "user",
+   "probe": false
+  },
+  {
+   "name": "MistralAI-User",
+   "company": "Mistral",
+   "purpose": "user",
+   "probe": false
+  },
+  {
+   "name": "GPTBot",
+   "company": "OpenAI",
+   "purpose": "training",
+   "probe": true
+  },
+  {
+   "name": "ClaudeBot",
+   "company": "Anthropic",
+   "purpose": "training",
+   "probe": true
+  },
+  {
+   "name": "CCBot",
+   "company": "Common Crawl",
+   "purpose": "training",
+   "probe": false
+  },
+  {
+   "name": "meta-externalagent",
+   "company": "Meta",
+   "purpose": "training",
+   "probe": false
+  },
+  {
+   "name": "Amazonbot",
+   "company": "Amazon",
+   "purpose": "training",
+   "probe": false
+  },
+  {
+   "name": "Bytespider",
+   "company": "ByteDance",
+   "purpose": "training",
+   "probe": false
+  },
+  {
+   "name": "Google-Extended",
+   "company": "Google",
+   "purpose": "control",
+   "probe": false
+  },
+  {
+   "name": "Applebot-Extended",
+   "company": "Apple",
+   "purpose": "control",
+   "probe": false
+  }
+ ],
+ "ai_crawlers_as_of": "2026-11. Companies add crawlers, so keep this list editable in the settings.",
+ "checks": [
+  {
+   "id": "SEO-CRAWL-ROBOTS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "robots.txt blocks or breaks search engine crawling",
+   "how": "rule",
+   "where": "any",
+   "method": "robots_check.googlebot_bingbot",
+   "test": "Read robots.txt. Fail critical if it answers 5xx or blocks Googlebot or Bingbot from \"/\". Fail high if it blocks a section that is linked from the menu. A missing file (404) means everything is allowed: pass. Matching: use the group for that crawler, else \"*\"; the longest matching path wins, and Allow wins a tie.",
+   "route": "approve",
+   "why": "Search engines that are told to stay out cannot read or list the pages.",
+   "fix": "Rebuild robots.txt so that Googlebot and Bingbot may read every public page and the sitemap is named."
+  },
+  {
+   "id": "SEO-CRAWL-SITEMAP-MISSING",
+   "area": "seo",
+   "category": "crawl",
+   "title": "No XML sitemap found or declared",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.sitemap_fetch",
+   "test": "Look for \"Sitemap:\" lines in robots.txt, then /sitemap.xml. Neither usable: fail medium. Found but not named in robots.txt: warn low.",
+   "route": "auto",
+   "why": "Without a sitemap, search engines find new pages later and may miss some.",
+   "fix": "Write sitemap.xml with every public page and name it in robots.txt."
+  },
+  {
+   "id": "SEO-CRAWL-SITEMAP-INVALID",
+   "area": "seo",
+   "category": "crawl",
+   "title": "XML sitemap is invalid or unreachable",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.sitemap_parse",
+   "test": "Each sitemap must answer 200, be valid XML with urlset or sitemapindex, and hold at most 50,000 addresses. Any fault: fail medium, or high if no usable sitemap is left. No sitemap at all: not_assessed.",
+   "route": "auto",
+   "why": "A sitemap that cannot be read gives search engines nothing to use.",
+   "fix": "Rebuild sitemap.xml from the page list and check that it opens."
+  },
+  {
+   "id": "SEO-CRAWL-SITEMAP-COVERAGE",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Sitemap lists non-indexable URLs or misses indexable ones",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.sitemap_vs_crawl",
+   "test": "Compare the sitemap with the pages read. Faults: a listed page that is not 200, redirects, is noindex or has a canonical elsewhere; a public page that is not listed. Faults on 10% or more of pages: fail medium. Fewer: warn medium.",
+   "route": "auto",
+   "why": "A sitemap that differs from the real pages sends mixed signals about what matters.",
+   "fix": "Rebuild the sitemap so that it lists every public page and nothing else."
+  },
+  {
+   "id": "SEO-CRAWL-STATUS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Pages answer with 4xx/5xx errors",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.status_code",
+   "test": "Pages that answer 4xx or 5xx. Any 5xx, or any that is linked from the site: fail high. Others: warn medium.",
+   "route": "approve",
+   "why": "Pages that answer with an error cannot be read or listed.",
+   "fix": "Restore the page, or remove it from the menu, links and sitemap."
+  },
+  {
+   "id": "SEO-CRAWL-BROKEN-LINKS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Internal links point to broken pages",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.inlink_status",
+   "test": "Internal links whose target answers 400 or more, or does not answer. Any: fail high, naming the page that holds the link.",
+   "route": "auto",
+   "why": "Visitors and crawlers reach a dead end.",
+   "fix": "Point each broken link to the right page, or remove the link."
+  },
+  {
+   "id": "SEO-CRAWL-REDIRECT-CHAINS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Redirect chains of two or more hops",
+   "how": "rule",
+   "where": "live",
+   "method": "crawl.redirect_chain",
+   "test": "Follow redirects. Two steps: warn medium. Three or more: fail medium.",
+   "route": "live",
+   "why": "Each extra step slows visitors and weakens the signal to the final page.",
+   "fix": "Send every old address straight to its final page in one step."
+  },
+  {
+   "id": "SEO-CRAWL-TEMP-REDIRECTS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Temporary (302/307) redirects used where a permanent one is likely meant",
+   "how": "rule",
+   "where": "live",
+   "method": "crawl.redirect_status",
+   "test": "First step of a redirect is 302 or 307: warn low.",
+   "route": "live",
+   "why": "A temporary redirect tells search engines to keep the old address.",
+   "fix": "Use a permanent (301) redirect where the move is permanent."
+  },
+  {
+   "id": "SEO-CRAWL-LINKS-TO-REDIRECTS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Internal links point to redirecting URLs",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.inlink_redirect",
+   "test": "An internal link points to an address that redirects: warn low.",
+   "route": "approve",
+   "why": "Links that pass through a redirect waste a step.",
+   "fix": "Change the links so that they go straight to the final address."
+  },
+  {
+   "id": "SEO-CRAWL-CANONICAL",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Canonical tags missing, conflicting or pointing to bad targets",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.canonical",
+   "test": "Each page needs one canonical tag that names its own final address. Missing, or naming another page of the site: warn medium. Several different ones, another domain, or a target that is broken or noindex: fail medium. On a preview, the live domain counts as the same site.",
+   "route": "approve",
+   "why": "Search engines may list the wrong copy of a page.",
+   "fix": "Give each page one canonical tag with its own https address."
+  },
+  {
+   "id": "SEO-CRAWL-NOINDEX",
+   "area": "seo",
+   "category": "crawl",
+   "title": "noindex on pages that look intended for search",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.meta_robots",
+   "test": "A meta robots tag with noindex, or an X-Robots-Tag header with noindex (ignore the header on a preview). If the page is in the sitemap or has 3 or more internal links to it: fail high. Otherwise warn medium. A 404 page is excused.",
+   "route": "approve",
+   "why": "A page marked noindex is left out of search results.",
+   "fix": "Remove the noindex tag from the code of public pages. A preview is kept out of search by its header, not by a tag."
+  },
+  {
+   "id": "SEO-CRAWL-ORPHANS",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Orphan pages (in sitemap, no internal links found)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.inlinks_vs_sitemap",
+   "test": "A page in the sitemap that no page read links to (home page excused): warn medium.",
+   "route": "auto",
+   "why": "A page that nothing links to is hard to find and looks unimportant.",
+   "fix": "Link the page from the menu, the footer or a related page."
+  },
+  {
+   "id": "SEO-CRAWL-DUPLICATES",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Duplicate or near-duplicate pages",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.text_similarity",
+   "test": "Compare the main text of indexable pages. Identical text: fail medium. Alike by 85% or more: warn medium. Alike means: runs of 5 words that both pages share, divided by all different runs of 5 words in the two pages. The same page answering with and without a final slash: warn medium.",
+   "route": "approve",
+   "why": "Near-identical pages compete with each other.",
+   "fix": "Merge the pages or give each one its own facts."
+  },
+  {
+   "id": "SEO-CRAWL-SOFT404",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Possible soft 404s (error page served with 200)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.soft404_title",
+   "test": "Request one made-up address. If it answers 200, warn medium. Also warn if a page that answers 200 has \"404\" or \"not found\" in its title.",
+   "route": "approve",
+   "why": "An error page that answers as a normal page may be listed in search.",
+   "fix": "Make the page answer with status 404."
+  },
+  {
+   "id": "SEO-CRAWL-META-REFRESH",
+   "area": "seo",
+   "category": "crawl",
+   "title": "Meta refresh used instead of HTTP redirects",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.meta_refresh",
+   "test": "A meta refresh tag: warn low.",
+   "route": "auto",
+   "why": "A timed refresh is slower and less clear than a redirect.",
+   "fix": "Remove the refresh tag and use a server redirect."
+  },
+  {
+   "id": "SEO-ONPAGE-TITLE-MISSING",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Pages without a title tag",
+   "how": "rule",
+   "where": "any",
+   "method": "html.title",
+   "test": "An indexable page with no title, or an empty one: fail high.",
+   "route": "approve",
+   "why": "The title is the main line shown in search results.",
+   "fix": "Write a title that names the topic and the business."
+  },
+  {
+   "id": "SEO-ONPAGE-TITLE-DUP",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Duplicate title tags",
+   "how": "rule",
+   "where": "any",
+   "method": "html.title_dup",
+   "test": "The same title on 2 to 4 pages: warn medium. On 5 or more: fail medium.",
+   "route": "approve",
+   "why": "Pages with the same title look like copies of each other.",
+   "fix": "Give each page its own title."
+  },
+  {
+   "id": "SEO-ONPAGE-TITLE-LENGTH",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Titles outside 30-60 characters",
+   "how": "rule",
+   "where": "any",
+   "method": "html.title_length",
+   "test": "A title shorter than 30 or longer than 60 characters: warn low.",
+   "route": "approve",
+   "why": "Long titles are cut in search results, and very short ones say too little.",
+   "fix": "Rewrite the title to 30 to 60 characters, topic first and business name last."
+  },
+  {
+   "id": "SEO-ONPAGE-DESC-MISSING",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Pages without a meta description",
+   "how": "rule",
+   "where": "any",
+   "method": "html.meta_description",
+   "test": "No meta description on an indexable page: warn low.",
+   "route": "auto",
+   "why": "Search engines will pick their own text for the result.",
+   "fix": "Write a description of 70 to 160 characters from the page's own text."
+  },
+  {
+   "id": "SEO-ONPAGE-DESC-DUP",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Duplicate meta descriptions",
+   "how": "rule",
+   "where": "any",
+   "method": "html.meta_description_dup",
+   "test": "The same description on two or more pages: warn low.",
+   "route": "auto",
+   "why": "Repeated descriptions do not help people choose the right page.",
+   "fix": "Write a separate description for each page."
+  },
+  {
+   "id": "SEO-ONPAGE-DESC-LENGTH",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Meta descriptions outside 70-160 characters",
+   "how": "rule",
+   "where": "any",
+   "method": "html.meta_description_length",
+   "test": "A description shorter than 70 or longer than 160 characters: warn low.",
+   "route": "auto",
+   "why": "The description may be cut or replaced in search results.",
+   "fix": "Rewrite it to 70 to 160 characters."
+  },
+  {
+   "id": "SEO-ONPAGE-HEADINGS",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Missing H1, multiple H1s or skipped heading levels",
+   "how": "rule",
+   "where": "any",
+   "method": "html.heading_outline",
+   "test": "No h1: fail low. More than one h1, a skipped level (h2 to h4) or an empty heading: warn low.",
+   "route": "auto",
+   "why": "Headings out of order make the page harder to follow for screen readers and search engines.",
+   "fix": "Use one main heading and do not skip levels."
+  },
+  {
+   "id": "SEO-ONPAGE-ALT",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Images without alt attributes",
+   "how": "rule",
+   "where": "any",
+   "method": "html.img_alt",
+   "test": "An img with no alt attribute: warn low. An empty alt is correct for decoration.",
+   "route": "client",
+   "why": "People who cannot see the picture get no information from it.",
+   "fix": "Describe each picture in one plain line."
+  },
+  {
+   "id": "SEO-ONPAGE-INTERNAL-LINKS",
+   "area": "seo",
+   "category": "onpage",
+   "title": "Weak internal linking or non-descriptive anchor text",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.link_graph",
+   "test": "A page with only one internal link to it, or link text such as \"click here\", \"here\", \"read more\", \"more\", \"learn more\", \"this\", \"link\", \"details\", or more than 5 links with no text or label: warn low.",
+   "route": "auto",
+   "why": "Links that say only \"read more\" do not tell where they lead.",
+   "fix": "Name the destination in the link text and link every page at least twice."
+  },
+  {
+   "id": "SEO-ONPAGE-URLS",
+   "area": "seo",
+   "category": "onpage",
+   "title": "URL structure problems (case, underscores, length, parameters)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.url_pattern",
+   "test": "Capital letters, underscores, more than 115 characters, or 3 or more query parameters: warn low. A session ID in the address (sid, sessionid, phpsessid, jsessionid): fail low.",
+   "route": "approve",
+   "why": "Long or untidy addresses are harder to read and share.",
+   "fix": "Use short addresses in small letters with hyphens, before launch."
+  },
+  {
+   "id": "SEO-ONPAGE-HREFLANG",
+   "area": "seo",
+   "category": "onpage",
+   "title": "hreflang errors (no return links, no x-default, invalid codes)",
+   "how": "rule",
+   "where": "any",
+   "method": "html.hreflang",
+   "test": "Only if hreflang tags exist. Invalid code or no return link: fail medium. No x-default or no self-reference: warn medium. No tags on a one-language site: not_assessed.",
+   "route": "owner",
+   "why": "Visitors may be shown the wrong language.",
+   "fix": "Pair the language versions correctly."
+  },
+  {
+   "id": "SEO-ONPAGE-LANG",
+   "area": "seo",
+   "category": "onpage",
+   "title": "html lang attribute missing",
+   "how": "rule",
+   "where": "any",
+   "method": "html.lang",
+   "test": "The html element has no lang attribute: warn low.",
+   "route": "auto",
+   "why": "Screen readers and search engines must guess the language.",
+   "fix": "Set the language on every page."
+  },
+  {
+   "id": "SEO-TECH-CWV",
+   "area": "seo",
+   "category": "technical",
+   "title": "Core Web Vitals (LCP, INP, CLS) outside 'good' thresholds",
+   "how": "rule",
+   "where": "live",
+   "method": "psi.field_p75",
+   "test": "Use visitor data from PageSpeed Insights, on mobile, at the 75th percentile. Good: LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less. Any in the \"poor\" band: fail medium. Any between: warn medium. No visitor data yet: warn low if the laboratory performance score is under 50, otherwise pass, and say that it is a laboratory figure.",
+   "route": "live",
+   "why": "Slow or jumping pages lose visitors.",
+   "fix": "Measure the live page in PageSpeed Insights and correct what it names."
+  },
+  {
+   "id": "SEO-TECH-MOBILE",
+   "area": "seo",
+   "category": "technical",
+   "title": "Mobile viewport missing or zoom disabled",
+   "how": "rule",
+   "where": "any",
+   "method": "html.viewport",
+   "test": "No viewport tag, or one without width=device-width: fail medium. Zoom switched off (user-scalable=no or maximum-scale=1): warn medium.",
+   "route": "auto",
+   "why": "The page may show at the wrong size on phones.",
+   "fix": "Set the phone viewport and allow zoom."
+  },
+  {
+   "id": "SEO-TECH-HTTPS",
+   "area": "seo",
+   "category": "technical",
+   "title": "Pages served over HTTP or HTTP not redirected to HTTPS",
+   "how": "rule",
+   "where": "live",
+   "method": "crawl.scheme",
+   "test": "A page served over http, or http that does not move to https: fail high.",
+   "route": "live",
+   "why": "Browsers warn visitors about pages that are not secure.",
+   "fix": "Switch on Force HTTPS in the hosting panel and test it."
+  },
+  {
+   "id": "SEO-TECH-MIXED",
+   "area": "seo",
+   "category": "technical",
+   "title": "Mixed content (HTTP resources on HTTPS pages)",
+   "how": "rule",
+   "where": "any",
+   "method": "html.resource_scheme",
+   "test": "An https page that loads a script, style, picture or frame over http: fail medium.",
+   "route": "auto",
+   "why": "Insecure parts may be blocked by the browser.",
+   "fix": "Load every file over https from the site itself."
+  },
+  {
+   "id": "SEO-TECH-HSTS",
+   "area": "seo",
+   "category": "technical",
+   "title": "No Strict-Transport-Security header",
+   "how": "rule",
+   "where": "live",
+   "method": "http.hsts",
+   "test": "The home page sends no Strict-Transport-Security header: warn low.",
+   "route": "live",
+   "why": "Without this header, the first visit can still use the insecure address.",
+   "fix": "Add the header after HTTPS has worked for one week."
+  },
+  {
+   "id": "SEO-TECH-RENDER-BLOCKING",
+   "area": "seo",
+   "category": "technical",
+   "title": "Render-blocking scripts and stylesheets in <head>",
+   "how": "rule",
+   "where": "any",
+   "method": "html.head_resources",
+   "test": "A script in the head without async, defer or type=\"module\", or more than 3 stylesheets: warn low.",
+   "route": "auto",
+   "why": "The page waits for these files before it shows.",
+   "fix": "Load scripts with defer and keep one stylesheet."
+  },
+  {
+   "id": "SEO-TECH-PAGE-WEIGHT",
+   "area": "seo",
+   "category": "technical",
+   "title": "Heavy pages (HTML size or total transfer)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.html_bytes",
+   "test": "The HTML of a page is over 500 KB: warn low.",
+   "route": "approve",
+   "why": "Heavy pages are slow on mobile data.",
+   "fix": "Compress pictures and split very long pages."
+  },
+  {
+   "id": "SEO-SD-ERRORS",
+   "area": "seo",
+   "category": "structured",
+   "title": "Structured data errors (syntax, required properties, formats)",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.errors",
+   "test": "JSON-LD that does not parse: fail medium, whatever its type. Also fail medium if it has no schema.org context, lacks a required property from schema_properties, or has a date that is not ISO 8601. Types not in schema_properties are checked only for parsing, context and dates. For the last three faults, leave FAQPage, QAPage, HowTo and local business types to the AEO checks, and Organization and Person to the GEO checks.",
+   "route": "auto",
+   "why": "Structured data with errors is ignored.",
+   "fix": "Rebuild the structured data from the confirmed facts."
+  },
+  {
+   "id": "SEO-SD-WARNINGS",
+   "area": "seo",
+   "category": "structured",
+   "title": "Structured data missing recommended properties",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.warnings",
+   "test": "JSON-LD that lacks a recommended property from schema_properties (leave out the same types as in SEO-SD-ERRORS): warn low.",
+   "route": "auto",
+   "why": "Missing details make the structured data less useful.",
+   "fix": "Add the missing details where the facts exist. Leave out the rest."
+  },
+  {
+   "id": "SEO-SD-NONE",
+   "area": "seo",
+   "category": "structured",
+   "title": "No structured data on key page types",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.presence",
+   "test": "No JSON-LD block on any page: warn low. A block with errors counts as present.",
+   "route": "auto",
+   "why": "Machines have to guess who runs the site.",
+   "fix": "Add structured data for the business and its services."
+  },
+  {
+   "id": "SEO-SOCIAL-TAGS",
+   "area": "seo",
+   "category": "structured",
+   "title": "Open Graph / Twitter card tags missing",
+   "how": "rule",
+   "where": "any",
+   "method": "html.og_twitter",
+   "test": "og:title, og:description, og:image, og:url, og:type or twitter:card missing: warn low.",
+   "route": "auto",
+   "why": "A shared link may show no title or picture.",
+   "fix": "Add share tags and one share picture for the site."
+  },
+  {
+   "id": "SEO-CONTENT-THIN",
+   "area": "seo",
+   "category": "content",
+   "title": "Thin pages (under 200 words) that look intended to rank",
+   "how": "reading",
+   "where": "any",
+   "method": "crawl.word_count+reading",
+   "test": "Pages under 200 words of main text. Leave out the page types contact, legal and utility. Judge whether the page still does its job. Some thin pages: warn medium. A quarter or more of the pages that should attract visitors: fail medium.",
+   "route": "client",
+   "why": "A page with very little text gives people and search engines little reason to choose it.",
+   "fix": "Add real detail from the client, or merge the page into another."
+  },
+  {
+   "id": "SEO-CONTENT-KEYWORDS",
+   "area": "seo",
+   "category": "content",
+   "title": "Target keywords or topics lack a clearly matching page",
+   "how": "reading",
+   "where": "any",
+   "method": "crawl.keyword_match+reading",
+   "test": "Only if search phrases were given. For each phrase, find the page that has it in the title or the h1, and judge whether that page answers the search. No such page, or 3 or more pages competing for it: warn medium. No phrases given: not_assessed.",
+   "route": "approve",
+   "why": "No page clearly answers this search.",
+   "fix": "Give each target phrase one page and use it in the title and main heading."
+  },
+  {
+   "id": "AEO-ANSWER-QHEADINGS",
+   "area": "aeo",
+   "category": "answers",
+   "title": "Informational pages lack question-style headings",
+   "how": "rule",
+   "where": "any",
+   "method": "aeo_signals.question_headings",
+   "test": "On pages of the types service, prices, faq, about and article, count those with at least one heading that is a question: it ends with \"?\" or starts with who, what, when, where, why, how, which, can, do, does, is, are or should. None: fail medium. Under 30%: warn medium. Fewer than 3 such pages: not_assessed.",
+   "route": "approve",
+   "why": "Assistants look for clear questions with answers.",
+   "fix": "Turn topic headings on information pages into the questions customers ask."
+  },
+  {
+   "id": "AEO-ANSWER-DIRECT",
+   "area": "aeo",
+   "category": "answers",
+   "title": "Questions not answered directly in the first 40-60 words",
+   "how": "reading",
+   "where": "any",
+   "method": "aeo_signals.answer_length+reading",
+   "test": "For each question heading, read the first block after it. It should answer in the first one or two sentences, within 60 words, with no warm-up. 30% or more fall short: fail medium. Any: warn medium.",
+   "route": "approve",
+   "why": "An answer that comes late is hard to quote.",
+   "fix": "Answer in the first one or two sentences, within 60 words, then give detail."
+  },
+  {
+   "id": "AEO-ANSWER-COVERAGE",
+   "area": "aeo",
+   "category": "answers",
+   "title": "Common questions for the target topics are not answered on the site",
+   "how": "reading",
+   "where": "any",
+   "method": "reading_vs_keywords",
+   "test": "Only if questions or phrases were given. List the questions that no page answers. Any: warn low. None given: not_assessed.",
+   "route": "client",
+   "why": "Questions people ask are not answered on the site.",
+   "fix": "Ask the client for answers to the missing questions."
+  },
+  {
+   "id": "AEO-SCHEMA-FAQ",
+   "area": "aeo",
+   "category": "answer_schema",
+   "title": "FAQPage markup missing, invalid or not matching visible Q&A",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.faq+aeo_signals",
+   "test": "FAQPage data whose questions are not visible on the page, or a question without an answer: fail low. Three or more visible questions without the data: warn info. No questions: not_assessed. It no longer earns a special Google result, so never promise one.",
+   "route": "auto",
+   "why": "Question and answer pairs are harder for machines to read.",
+   "fix": "Add FAQ structured data that matches the visible questions."
+  },
+  {
+   "id": "AEO-SCHEMA-QAPAGE",
+   "area": "aeo",
+   "category": "answer_schema",
+   "title": "QAPage markup missing or invalid on single-question pages",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.qapage",
+   "test": "Only for pages where visitors post answers. QAPage data without a question, an answer or answerCount: fail low. Otherwise not_assessed.",
+   "route": "auto",
+   "why": "Question page markup is wrong or missing.",
+   "fix": "Use FAQ structured data, not question page markup, for the client's own answers."
+  },
+  {
+   "id": "AEO-SCHEMA-HOWTO",
+   "area": "aeo",
+   "category": "answer_schema",
+   "title": "Step-by-step pages without valid HowTo markup or ordered steps",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.howto+html.ol",
+   "test": "HowTo data without name or step: warn info. None used: not_assessed.",
+   "route": "none",
+   "why": "Optional. Google no longer shows a special result for it.",
+   "fix": "Keep steps as a numbered list."
+  },
+  {
+   "id": "AEO-FORMAT-LISTS-TABLES",
+   "area": "aeo",
+   "category": "format",
+   "title": "Comparisons, steps or specs written as prose instead of lists or tables",
+   "how": "reading",
+   "where": "any",
+   "method": "aeo_signals.lists_tables+reading",
+   "test": "Steps, prices, options or comparisons written as long text instead of a list or table: warn low. Quote one example.",
+   "route": "approve",
+   "why": "Steps and comparisons hidden in long text are hard to pick out.",
+   "fix": "Show steps as a numbered list and prices or options as a table."
+  },
+  {
+   "id": "AEO-FORMAT-SUMMARY",
+   "area": "aeo",
+   "category": "format",
+   "title": "Long pages without a summary or key-takeaways block",
+   "how": "rule",
+   "where": "any",
+   "method": "aeo_signals.summary_headings",
+   "test": "A page over 800 words without a summary heading such as \"At a glance\" or \"Summary\": warn low.",
+   "route": "approve",
+   "why": "A long page without a summary takes effort to use.",
+   "fix": "Add a short \"At a glance\" block near the top."
+  },
+  {
+   "id": "AEO-FORMAT-DEFINITIONS",
+   "area": "aeo",
+   "category": "format",
+   "title": "Key terms not defined in one plain sentence",
+   "how": "reading",
+   "where": "any",
+   "method": "aeo_signals.definition_sentences+reading",
+   "test": "The main service or term is never explained in one plain sentence: warn low.",
+   "route": "approve",
+   "why": "Key terms are not explained in one plain line.",
+   "fix": "Open the page with one sentence that says what the service or business is."
+  },
+  {
+   "id": "AEO-ENTITY-CLARITY",
+   "area": "aeo",
+   "category": "entity",
+   "title": "Key pages do not state plainly who you are, what you offer and where",
+   "how": "reading",
+   "where": "any",
+   "method": "reading_intro",
+   "test": "Read the first 60 words of the home, about and main service pages. A stranger must learn who this is, what is offered and where. Missing on the home page: fail medium. Missing elsewhere: warn medium. Quote the words.",
+   "route": "approve",
+   "why": "People and assistants cannot tell who this is, what is offered and where.",
+   "fix": "Say the business name, what it does and where it is in the first paragraph."
+  },
+  {
+   "id": "AEO-VOICE-SPEAKABLE",
+   "area": "aeo",
+   "category": "voice_local",
+   "title": "No speakable markup on news-style content",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.speakable",
+   "test": "Always not_assessed in this version. It matters only for news publishers.",
+   "route": "none",
+   "why": "Only for news publishers.",
+   "fix": "No action."
+  },
+  {
+   "id": "AEO-VOICE-READABILITY",
+   "area": "aeo",
+   "category": "voice_local",
+   "title": "Answer blocks too complex to be read aloud",
+   "how": "rule",
+   "where": "any",
+   "method": "aeo_signals.flesch",
+   "test": "English only. Flesch reading ease of the answer blocks (the first text block after a question heading) with 20 words or more. Middle value under 50: warn low. No such blocks, or another language: not_assessed.",
+   "route": "approve",
+   "why": "Long sentences are hard to follow when read aloud.",
+   "fix": "Shorten the sentences in the answers."
+  },
+  {
+   "id": "AEO-LOCAL-NAP",
+   "area": "aeo",
+   "category": "voice_local",
+   "title": "Business name, address or phone inconsistent across pages",
+   "how": "rule",
+   "where": "any",
+   "method": "aeo_signals.business_data",
+   "test": "Local businesses only. Compare the business name, address and phone in the page text, the footer and the structured data. Group them by address; compare the last 10 digits of a phone number. A difference for the same address: fail medium. A number with its own label beside it, such as Bookings, is excused. Not local: not_assessed.",
+   "route": "client",
+   "why": "Different names, addresses or phone numbers make the business harder to trust.",
+   "fix": "Confirm one name, address and phone number and use it everywhere."
+  },
+  {
+   "id": "AEO-LOCAL-SCHEMA",
+   "area": "aeo",
+   "category": "voice_local",
+   "title": "LocalBusiness markup missing or incomplete",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.localbusiness",
+   "test": "Local businesses only. No LocalBusiness data (or a type under it, such as BeautySalon, Restaurant, RealEstateAgent): warn low. Present without a name or address: fail low. Without phone or opening hours: warn low.",
+   "route": "auto",
+   "why": "Map and local results have less to work with.",
+   "fix": "Add the local business details: address, phone, hours and price range where confirmed."
+  },
+  {
+   "id": "GEO-ACCESS-AI-SEARCH-BOTS",
+   "area": "geo",
+   "category": "access",
+   "title": "robots.txt blocks AI search or answer crawlers",
+   "how": "rule",
+   "where": "any",
+   "method": "robots_check.purpose_search",
+   "test": "From robots.txt, for the crawlers marked \"search\" and \"user\" in ai_crawlers below. Blocked from \"/\" though the client chose to allow: fail high. Blocked on purpose: warn info.",
+   "route": "owner",
+   "why": "AI search tools that are blocked cannot read or mention the site.",
+   "fix": "Decide which AI search crawlers may read the site, then rebuild robots.txt."
+  },
+  {
+   "id": "GEO-ACCESS-AI-TRAINING-BOTS",
+   "area": "geo",
+   "category": "access",
+   "title": "AI training crawlers blocked (business choice, reported for awareness)",
+   "how": "rule",
+   "where": "any",
+   "method": "robots_check.purpose_training",
+   "test": "The same for the crawlers marked \"training\" and \"control\". Blocked: warn info. It is a business choice.",
+   "route": "owner",
+   "why": "A business choice. It does not affect search listings.",
+   "fix": "Keep or change the choice on purpose."
+  },
+  {
+   "id": "GEO-ACCESS-FIREWALL",
+   "area": "geo",
+   "category": "access",
+   "title": "Server or CDN blocks AI crawler user agents that robots.txt allows",
+   "how": "rule",
+   "where": "live",
+   "method": "ua_access_check.status_diff",
+   "test": "Request the home page once with a normal browser name and once with each crawler name in ai_crawlers marked \"probe\". A 4xx or 5xx answer, or under half the page size, where robots.txt allows it: fail high with medium confidence, because some hosts test the real crawler by its network address.",
+   "route": "live",
+   "why": "The hosting network turns away crawlers that robots.txt allows.",
+   "fix": "Check the setting in the hosting panel."
+  },
+  {
+   "id": "GEO-ACCESS-LLMSTXT",
+   "area": "geo",
+   "category": "access",
+   "title": "llms.txt missing or not following the proposed format",
+   "how": "rule",
+   "where": "any",
+   "method": "llms_txt_check.format",
+   "test": "No /llms.txt: warn info. Present but without a \"# Name\" first line, a \"> summary\" line, \"## Section\" headings and \"- [title](address): note\" links, or with a broken link: warn low.",
+   "route": "auto",
+   "why": "Optional. It is a community proposal, not a standard.",
+   "fix": "Write a short llms.txt with the main pages."
+  },
+  {
+   "id": "GEO-ACCESS-NOJS",
+   "area": "geo",
+   "category": "access",
+   "title": "Main content needs JavaScript to appear (not in raw HTML)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.raw_words+render_check",
+   "test": "Read the page source without running scripts. An empty app container (id root, app, __next), or under 80 words with 3 or more scripts: fail high. Under 100 words on a page of any type except contact, legal and utility: warn medium.",
+   "route": "auto",
+   "why": "Most AI crawlers do not run scripts, so they see an empty page.",
+   "fix": "Put the main text in the page itself."
+  },
+  {
+   "id": "GEO-HTML-SEMANTIC",
+   "area": "geo",
+   "category": "html",
+   "title": "Content not wrapped in semantic HTML (main, article, time, nav)",
+   "how": "rule",
+   "where": "any",
+   "method": "html.semantic_tags",
+   "test": "More than half of the pages have no main or article element: warn low.",
+   "route": "auto",
+   "why": "Machines cannot tell the main text from the menu and footer.",
+   "fix": "Use the standard page parts: header, nav, main, footer."
+  },
+  {
+   "id": "GEO-CITE-STATS",
+   "area": "geo",
+   "category": "citability",
+   "title": "Statistics and claims without a named source",
+   "how": "reading",
+   "where": "any",
+   "method": "geo_signals.stats_sourced",
+   "test": "Find claims with a figure about results, markets, health or performance, such as \"80% of buyers\". Do not count prices, opening hours, dates, phone numbers, sizes, durations or years of experience. Half or more without a source beside them: warn medium. Five or more such claims and under 20% with a source: fail medium. None: not_assessed.",
+   "route": "client",
+   "why": "A figure without a source is hard to trust or quote.",
+   "fix": "Name the source beside the figure, or remove it."
+  },
+  {
+   "id": "GEO-CITE-OUTBOUND",
+   "area": "geo",
+   "category": "citability",
+   "title": "Informational pages cite no outside sources",
+   "how": "reading",
+   "where": "any",
+   "method": "geo_signals.outbound_links",
+   "test": "Articles and guides that state facts but link to no outside source: warn low. Service pages do not count.",
+   "route": "none",
+   "why": "Matters only for articles that make factual claims.",
+   "fix": "Add sources to articles. No action for service pages."
+  },
+  {
+   "id": "GEO-CITE-AUTHOR",
+   "area": "geo",
+   "category": "citability",
+   "title": "Content lacks a named author with credentials",
+   "how": "reading",
+   "where": "any",
+   "method": "geo_signals.author",
+   "test": "Articles, guides and advice pages without a named writer: warn medium. For money, health or legal advice: fail medium. No such pages: not_assessed.",
+   "route": "client",
+   "why": "Advice without a named writer carries less weight.",
+   "fix": "Name the person and their experience, with their permission."
+  },
+  {
+   "id": "GEO-CITE-TRUST-PAGES",
+   "area": "geo",
+   "category": "citability",
+   "title": "Missing trust pages (about, contact, editorial or review policy)",
+   "how": "rule",
+   "where": "any",
+   "method": "crawl.page_presence",
+   "test": "An About page and a Contact page must exist. Accept /about, /about/, /about.html, /about-us and the like, or a page whose title or h1 says About or Contact. Missing: fail medium.",
+   "route": "approve",
+   "why": "Visitors look for an About and a Contact page before they trust a business.",
+   "fix": "Add the missing page from the answers."
+  },
+  {
+   "id": "GEO-CLAIM-SPECIFICITY",
+   "area": "geo",
+   "category": "citability",
+   "title": "Claims too vague for an AI model to quote accurately",
+   "how": "reading",
+   "where": "any",
+   "method": "geo_signals.vague_claims+reading",
+   "test": "Words such as leading, best, world-class, premier, unmatched, number one, with no fact beside them. Three or more on a page: warn medium. Three or more on the home page: fail medium. Quote two or three.",
+   "route": "approve",
+   "why": "Words such as \"best\" give nobody a fact to repeat.",
+   "fix": "Replace the claim with a fact from the answers."
+  },
+  {
+   "id": "GEO-CLAIM-FACTS-PAGE",
+   "area": "geo",
+   "category": "citability",
+   "title": "No single page states the key facts about the business",
+   "how": "reading",
+   "where": "any",
+   "method": "reading_about",
+   "test": "One page, normally About, should state in plain sentences the year started, place, what is offered, for whom, and who runs it. Missing: warn low, naming what is absent.",
+   "route": "approve",
+   "why": "No single page gives the basic facts.",
+   "fix": "State year, place, services and people on the About page."
+  },
+  {
+   "id": "GEO-ENTITY-ORG-SCHEMA",
+   "area": "geo",
+   "category": "entity",
+   "title": "Organization or Person identity markup missing or incomplete",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.identity",
+   "test": "No Organization, Person or local business data on any page: fail medium. Present without address of the site, logo or description: warn medium.",
+   "route": "auto",
+   "why": "Machines cannot connect the site to the business.",
+   "fix": "Add organisation details: name, address, logo, description."
+  },
+  {
+   "id": "GEO-ENTITY-NAME",
+   "area": "geo",
+   "category": "entity",
+   "title": "Brand name written inconsistently across the site",
+   "how": "rule",
+   "where": "any",
+   "method": "geo_signals.brand_variants",
+   "test": "Compare the business name in titles, og:site_name, structured data and footer. Names that are the same without capitals, spaces and punctuation, but are written differently: warn low.",
+   "route": "auto",
+   "why": "Different spellings look like different businesses.",
+   "fix": "Use one spelling of the name everywhere."
+  },
+  {
+   "id": "GEO-ENTITY-SAMEAS",
+   "area": "geo",
+   "category": "entity",
+   "title": "No sameAs links to authoritative profiles",
+   "how": "rule",
+   "where": "any",
+   "method": "schema_check.sameAs",
+   "test": "No sameAs links to the business's own profiles: fail medium. Present: pass. Never invent a profile address.",
+   "route": "client",
+   "why": "Nothing links the site to the business's other profiles.",
+   "fix": "Ask for the client's own Google, LinkedIn or Instagram pages and link them."
+  },
+  {
+   "id": "GEO-FRESH-DATES",
+   "area": "geo",
+   "category": "freshness",
+   "title": "Pages show no published or updated date",
+   "how": "rule",
+   "where": "any",
+   "method": "geo_signals.dates",
+   "test": "Pages of the types article and prices need a visible date, or dateModified in the structured data. Over 30% without: warn low. No such pages: not_assessed.",
+   "route": "auto",
+   "why": "Readers cannot tell how current the page is.",
+   "fix": "Show the date the page was last updated."
+  },
+  {
+   "id": "GEO-FRESH-STALE",
+   "area": "geo",
+   "category": "freshness",
+   "title": "Key content not updated in over two years",
+   "how": "rule",
+   "where": "any",
+   "method": "geo_signals.age_days",
+   "test": "A page whose newest \"published\" or \"updated\" date is over two years old: warn low. Founding years and copyright years do not count.",
+   "route": "client",
+   "why": "Old pages may hold facts that have changed.",
+   "fix": "Review the page with the client and update it."
+  }
+ ]
+}
