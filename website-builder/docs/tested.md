@@ -14,6 +14,8 @@ State: 30 December 2026. All tests use the invented salon of the question bank.
 | `test/6-whole-path` | The whole path through the running app, from the setup code to delete: forms are filled in as they stand on the page |
 | `test/7-ways-and-link` | Own words, Paste and Automatic (Anthropic and Google, each against a stand-in), monthly limit, straight through, public address, page scripts |
 
+Together with the real SEO audit tool: `../seo-audit-tool/test/7-with-the-builder` runs both apps, by link and by file, with one round of corrections and one step back.
+
 Three faults were put into the app on purpose (no passcode, facts not checked, launch pack not refused). The checks found all three.
 
 Also done: a fresh download from GitHub was installed and started. The parts for Windows were loaded and are complete. Every screen and the practice site were looked at as pictures.
@@ -24,7 +26,6 @@ Also done: a fresh download from GitHub was installed and started. The parts for
 - In a real browser (Chrome, Edge, Safari) and on a real phone. The pictures came from a page printer that does not run scripts. Use "Measure every page now" in step 6, and WM-07.
 - With a real AI chat. The three replies of the practice client were written for the test.
 - With a real, paid AI key.
-- With the real Audit Tool, which does not exist yet. Made-up results were used.
 - On a real host: `.htaccess`, email through a real mail server, listing in search engines. That is what WM-13 to WM-17 are for.
 - Speed (Lighthouse). The app says "not measured".
 
