@@ -1,7 +1,7 @@
 // Step 6: the correction brief for a person or for another tool, and step 10: the report for the client.
 import { accepted, audit, setting } from './db.mjs';
 import { CHECKS, HANDS, NOTE, checkById } from './checks-data.mjs';
-import { faulty, holds, WEIGHT } from './compare.mjs';
+import { effective, faulty, holds, onPurpose, WEIGHT } from './compare.mjs';
 import { deduction } from './scores.mjs';
 import { summary } from './assistants.mjs';
 import { longDate } from './dates.mjs';
@@ -10,8 +10,8 @@ import { cannotShow, isOutside, ownerPoints, plain, toCorrect } from './access.m
 export const LEVEL = { critical: 'Critical', high: 'High', medium: 'Medium', low: 'Low', info: 'For information', none: '' };
 export const AREA = { seo: 'SEO, search engines', aeo: 'AEO, answer engines', geo: 'GEO, AI assistants' };
 export const byWeight = (a, b) => WEIGHT[b.severity] - WEIGHT[a.severity] || (a.status === b.status ? 0 : a.status === 'fail' ? -1 : 1) || deduction(b) - deduction(a) || CHECKS.checks.findIndex((c) => c.id === a.id) - CHECKS.checks.findIndex((c) => c.id === b.id);
-/** Open = fail or warn, and not accepted. */
-export function openOf(a) { const acc = accepted(a.site_id); return a.data.findings.filter((f) => faulty(f) && !holds(f.id, acc, a.data.comparison, a.run_id)).sort(byWeight); }
+/** Open = fail or warn, not accepted, and not marked “Not a fault”. */
+export function openOf(a) { const acc = onPurpose(accepted(a.site_id)); return effective(a.data).filter((f) => faulty(f) && !holds(f.id, acc, a.data.comparison, a.run_id)).sort(byWeight); }
 export const topFive = (a) => openOf(a).filter((f) => f.severity !== 'info').slice(0, 5);
 
 /* ---------- how to see that a correction is done ---------- */
@@ -49,8 +49,10 @@ export function firstOf(a) { let x = a; for (let i = 0; i < 50 && x.data.previou
 /** The correction in words for the client: what a reader or a person wrote for this page comes first. */
 const fixOf = (f) => (f.fix !== checkById.get(f.id).fix ? f.fix : plain(f.id).fix || f.fix).replace(/TO CONFIRM by the owner:?/g, 'Please confirm:');
 export const nextThree = (a) => { const l = openOf(a).filter((f) => f.severity !== 'info').slice(0, 3).map(fixOf); while (l.length < 3) l.push(isOutside(a) ? ['Look at the website once a month as a customer would, on a phone.', 'Keep opening hours, prices and services on the site up to date.', 'Have the site checked again in three months.'][l.length] : ['Look at the website once a month as a customer would, on a phone.', 'Tell us when opening hours, prices or services change, so that the pages stay right.', 'Repeat this check in three months.'][l.length]); return l; };
+/** The owner's own three lines, without a line that came from a point marked “Not a fault” later. */
+export const nextOf = (a) => { const gone = new Set(a.data.findings.filter((f) => a.data.dismissed?.includes(f.id)).map(fixOf)), l = (a.data.report?.next || []).filter((x) => !gone.has(x)); return l.length ? l : nextThree(a); };
 export function reportDoc(a) {
-  const d = a.data, r = d.report || {}, first = firstOf(a), before = first.run_id === a.run_id ? null : first, off = r.off || [], old = before && new Map(before.data.findings.map((f) => [f.id, f])), acc = accepted(a.site_id), fixed = before ? d.findings.filter((f) => f.status === 'pass' && old.get(f.id) && faulty(old.get(f.id)) && old.get(f.id).method === f.method) : [], open = openOf(a), S = [], add = (id, blocks) => { if (!off.includes(id)) S.push({ id, title: PARTS[id], blocks }); }, out = isOutside(a);
+  const d = { ...a.data, findings: effective(a.data) }, r = d.report || {}, first = firstOf(a), before = first.run_id === a.run_id ? null : first, off = r.off || [], old = before && new Map(effective(before.data).map((f) => [f.id, f])), acc = onPurpose(accepted(a.site_id)), fixed = before ? d.findings.filter((f) => f.status === 'pass' && old.get(f.id) && faulty(old.get(f.id)) && old.get(f.id).method === f.method) : [], open = openOf(a), S = [], add = (id, blocks) => { if (!off.includes(id)) S.push({ id, title: PARTS[id], blocks }); }, out = isOutside(a);
   const why = { seo: 'Can Google and Bing reach, read and list the pages?', aeo: 'Are questions answered so clearly that an assistant could read the answer out?', geo: 'Can ChatGPT, Gemini, Claude and Perplexity reach the site, and does it give facts they can repeat correctly?' };
   if (out) { const bad = open.filter((f) => f.severity !== 'info'), good = d.findings.filter((f) => f.status === 'pass').length, big = bad.filter((f) => ['critical', 'high'].includes(f.severity)).length, me = setting('owner_business'); add('about', [
     { p: `${me} looked at your website from outside, as any visitor, search engine or AI assistant sees it. Nobody signed in, nothing was changed, and no password was used. This report says what was found, what it means and what can be done.` },
@@ -62,7 +64,7 @@ export function reportDoc(a) {
   const hands = HANDS.filter((h) => h.step === 8 && ['pass', 'fail', 'skip'].includes(d.hand[h.id]?.state)); if (hands.length) add('tests', [{ rows: hands.map((h) => [h.title, `${{ pass: 'Passed', fail: 'To correct', skip: 'Left out' }[d.hand[h.id].state]}, ${longDate(d.hand[h.id].date)}${d.hand[h.id].note ? `. ${d.hand[h.id].note}` : ''}`]) }]);
   const s = summary(d.assist); if (s.asked) add('assistants', [{ p: `On ${longDate(d.assist.date)} we asked AI assistants what a buyer would ask. ${d.request.site_name} was named in ${s.named} of ${s.asked} answers.${s.small ? ' This is a small sample, to be read with care.' : ''} It is a starting point to compare with later, not a pass or a fail.` }, { rows: Object.entries(s.by).filter(([, x]) => x.asked).map(([n, x]) => [n, `named in ${x.named} of ${x.asked} answers${x.source ? `, the website shown as a source ${x.source} times` : ''}`]) }, ...(s.others.length ? [{ p: `Named instead: ${s.others.map(([n, c]) => `${n} (${c})`).join(', ')}.` }] : []), ...(s.facts.length ? [{ h: 'Facts to correct' }, { li: s.facts.map((f) => `${f.assistant}: ${f.state.toLowerCase()}${f.note ? `. ${f.note}` : ''}`) }] : [])]);
   const last = () => { if (!out) return; const pts = ownerPoints(a, open); if (pts.length) add('owner', [{ p: 'From outside we cannot see these, and we did not guess. They do not count in the scores.' }, ...pts.flatMap(([h, x]) => [{ h }, { p: x }])]); add('limits', [{ p: 'We used public information only. So this report says nothing about:' }, { li: cannotShow(a) }]); };
-  add('next', [{ li: (r.next?.length ? r.next : nextThree(a)).filter(Boolean) }]);
+  add('next', [{ li: nextOf(a).filter(Boolean) }]);
   last(); add('method', [{ p: `The app read the public pages as a visitor without an account, one page a second, and kept to the rules in robots.txt. It has ${CHECKS.checks.length} checks. ${d.findings.filter((f) => ['pass', 'fail', 'warn'].includes(f.status)).length} could be judged here. Each finding quotes what was seen. A point counts as corrected only when a new check finds the fault gone in the same way it was found.` }, { p: `The texts were judged ${{ paste: 'with the help of an AI chat, and every quote was compared with the page', api: 'with the help of an AI, and every quote was compared with the page', rules: 'by fixed rules only' }[d.review_mode]}.` }, { p: NOTE, bold: true }]);
   return { title: `Website check: ${d.request.site_name}`, sub: [`https://${d.model?.place?.live || d.request.live_domain}/`, `${longDate(a.at)}. Prepared by ${setting('owner_business')}${setting('owner_reply_email') ? `, ${setting('owner_reply_email')}` : ''}`], hello: r.hello || '', sections: S };
 }

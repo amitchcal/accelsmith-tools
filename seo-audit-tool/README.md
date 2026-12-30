@@ -102,6 +102,7 @@ Without the link the same works by file: the builder's step 7 gives you the file
 ## 9. Good to know
 
 - **Ways to do the 12 reading checks:** Paste uses the AI chat you already have, at no extra cost. Automatic uses your own paid key, shows the price before each run, keeps a monthly limit, and is off. You can also judge by hand, or leave them out.
+- **"Not a fault" and "Accept as it is"** (step 5) are two different things. "Not a fault" means that the app is wrong: the point stays here with your reason and counts nowhere. "Accept as it is" means that the point is real but stays: the report shows it with your reason.
 - **The scores** measure technical signals. They do not promise rankings, visits or mentions.
 - **Sending a report:** the app runs on your laptop, so send the PDF. A secret address works only when the app runs on a server.
 - **What has been tested, and what has not:** [docs/tested.md](docs/tested.md). The specification is in [docs/build-prompt.md](docs/build-prompt.md).

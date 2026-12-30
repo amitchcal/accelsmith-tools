@@ -2,7 +2,7 @@
 
 State: 30 December 2026. All tests use invented salons. No real website was read.
 
-## Tested by automatic checks (68, on Node 22 and on Node 26.15.1, on Linux)
+## Tested by automatic checks (69, on Node 22 and on Node 26.15.1, on Linux)
 
 | File | What it proves |
 |---|---|
@@ -33,5 +33,6 @@ Every screen and both PDFs were also looked at as pictures, in the width of a ph
 - The specification says that no private address is ever opened and only the ports 80 and 443. There is one exception, because both apps run on the same laptop: the preview folder of the website builder at the address in Settings, and nothing else there. Empty the box in Settings to switch it off. It is always off when the app runs on a server.
 - In the reports, "Tests by hand" and "What AI assistants say" appear only when something was entered.
 - On a site without access, the check "Server or CDN blocks AI crawler user agents" is off, because it uses the names of other companies' crawlers. It can be switched on with the owner's consent. A robots.txt that keeps AI crawlers out is reported as a question to the owner, not as a fault.
+- The specification leaves a point marked "Not a fault" in the report. Here it stays in the app with its reason, and counts nowhere: not in the report, the brief, the scores, the comparison or the file for the builder. "Accepted" in the report holds only real points that were left on purpose.
 - In the report for the client, each point has a title in plain words. The title of the specification stands below it, for the person who looks after the site.
 - The model names and prices for the paid way are not filled in. You copy them from the provider's page.

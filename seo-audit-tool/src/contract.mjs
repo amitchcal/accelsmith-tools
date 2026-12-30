@@ -1,7 +1,7 @@
 // The three objects of the hand-over, contract "site-loop/1.0": reads audit_request and fix_result, writes audit_result.
 import { CHECKS, NOTE, checkById } from './checks-data.mjs';
 import { LIVE_ONLY } from './judge.mjs';
-import { holds } from './compare.mjs';
+import { effective, holds, onPurpose } from './compare.mjs';
 
 export const CONTRACT = 'site-loop/1.0';
 export class FormatError extends Error { constructor(field, message) { super(message); this.field = field; this.status = 400; } }
@@ -29,9 +29,10 @@ const HAND = { 'SEO-TECH-CWV': ['AM-06', 'Speed can be measured only on the live
 export function manualTests(findings, live) { return CHECKS.checks.filter((c) => c.where === 'live').map((c) => [c, findings.find((f) => f.id === c.id)]).filter(([c, f]) => f?.status === 'not_assessed' && (!live || HAND[c.id])).map(([c]) => ({ id: HAND[c.id]?.[0] ?? null, reason: HAND[c.id]?.[1] || 'Checked by the audit of the live site', findings: [c.id] })); }
 
 /** a = the audit with findings, scores and comparison. accepted = what the owner accepted. */
-export function makeResult(a, accepted = {}) {
+export function makeResult(a, all = {}) {
+  const accepted = onPurpose(all), findings = effective(a.data);
   const q = a.data.request, status = a.state === 'partial' ? 'partial' : a.state === 'failed' ? 'failed' : 'done';
   return { contract: CONTRACT, type: 'audit_result', request_id: q.request_id, run_id: a.run_id, project_key: q.project_key, build_id: q.build_id, environment: q.environment, review_mode: a.data.review_mode, status, message: a.data.message || null, pages_read: a.data.model?.pages_read || 0, scores: a.data.scores, coverage: a.data.coverage,
-    findings: a.data.findings.map((f) => ({ id: f.id, status: f.status, severity: f.severity, confidence: f.confidence, method: f.method, evidence: f.evidence.map((e) => ({ page: e.page, detail: e.detail })), pages: f.pages, page_count: f.page_count, why: f.why, fix: f.fix, route: f.route, reason: f.status === 'not_assessed' ? f.reason || LIVE_ONLY : null, accepted: holds(f.id, accepted, a.data.comparison, a.run_id) && ['fail', 'warn'].includes(f.status) ? accepted[f.id].reason : null })),
-    comparison: a.data.comparison || null, manual_tests: manualTests(a.data.findings, q.environment === 'live'), ignored_instructions: a.data.ignored || [], note: NOTE };
+    findings: findings.map((f) => ({ id: f.id, status: f.status, severity: f.severity, confidence: f.confidence, method: f.method, evidence: f.evidence.map((e) => ({ page: e.page, detail: e.detail })), pages: f.pages, page_count: f.page_count, why: f.why, fix: f.fix, route: f.route, reason: f.status === 'not_assessed' ? f.reason || LIVE_ONLY : null, accepted: holds(f.id, accepted, a.data.comparison, a.run_id) && ['fail', 'warn'].includes(f.status) ? accepted[f.id].reason : null })),
+    comparison: a.data.comparison || null, manual_tests: manualTests(findings.filter((f) => !a.data.dismissed?.includes(f.id)), q.environment === 'live'), ignored_instructions: a.data.ignored || [], note: NOTE };
 }

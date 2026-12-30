@@ -19,6 +19,12 @@ export function compare(before, now, previous) {
 /** An acceptance stays valid until the finding becomes worse in a later audit. accepted = { id: { reason, run_id } } */
 export const holds = (id, accepted, comparison, run) => !!accepted[id] && (!comparison?.worse.includes(id) || accepted[id].run_id === run);
 
+/** What the owner of the app marked "Not a fault" is a mistake of the check. It counts nowhere: not in the scores, not in a comparison, not in the decision, not in the report. d = audit.data */
+export const WRONG = 'Marked “Not a fault” in the Audit Tool.';
+export const effective = (d) => d.findings.map((f) => (d.dismissed?.includes(f.id) ? { ...f, status: 'not_assessed', severity: 'none', evidence: [], pages: [], page_count: 0, share: 0, reason: WRONG } : f));
+/** Accepted as it is = a real point that was left on purpose. */
+export const onPurpose = (accepted) => Object.fromEntries(Object.entries(accepted).filter(([, r]) => r.kind !== 'wrong'));
+
 /** The first row that fits decides. round = fix rounds done in this series. */
 export function decide({ findings, scores, status, message, environment, comparison = null, before = null, newSeries = false, round = 0, accepted = {}, outcomes = {}, run = '' }) {
   const say = (decision, row, reason, open = []) => ({ decision, row, reason, round, new_series: newSeries, open: open.map((f) => f.id) }); if (status !== 'done') return say('ERROR', 1, `The audit did not finish. ${message || ''} Run it again. The round does not count.`.replace(/\s+/g, ' '));

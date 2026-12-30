@@ -7,7 +7,7 @@ import { crawl } from './read/crawl.mjs';
 import { finding, judge } from './judge.mjs';
 import { view } from './checks/view.mjs';
 import { scores } from './scores.mjs';
-import { compare, decide } from './compare.mjs';
+import { compare, decide, effective, faulty, holds, onPurpose } from './compare.mjs';
 import { asAnswer, checkReply, correction, prompt, withoutBasis } from './reading.mjs';
 import { overLimit, paidCall, ready } from './auto.mjs';
 import { speedOf } from './psi.mjs';
@@ -64,10 +64,11 @@ export function rejudge(run) {
 export function settle(run) {
   const a = audit(run), d = a.data, s = site(a.site_id); if (!d.rule_findings) return a; const ctx = { read: d.model?.pages_read || 0, typeOfPage: (p) => d.page_types?.[p] || 'other', home: d.home || '/' };
   const findings = d.rule_findings.map((f) => { const c = checkById.get(f.id), r = d.reading?.[f.id], h = d.by_hand?.[f.id]; if (r && a.state !== 'failed') return { ...finding(c, asAnswer(r, ctx.read), { ...ctx, method: r.by === 'person' ? `${c.method}+person` : c.method }), by: r.by }; if (h) return { ...finding(c, h, { ...ctx, method: `${c.method}+person` }), by: 'person' }; return f; });
-  const sc = scores(findings), prev = d.previous && audit(d.previous), before = prev?.state === 'done' && prev.data.findings ? { findings: prev.data.findings, scores: prev.data.scores } : null, comparison = before ? compare(before.findings, findings, d.previous) : null, outcomes = lastFix(s.id, d.previous) || {};
+  const prev = d.previous && audit(d.previous), usable = prev?.state === 'done' && prev.data.findings, all = accepted(s.id), raw = usable ? compare(prev.data.findings, findings, d.previous) : null, outcomes = lastFix(s.id, d.previous) || {};
+  const dismissed = findings.filter((f) => faulty(f) && all[f.id]?.kind === 'wrong' && holds(f.id, all, raw, run)).map((f) => f.id), counted = effective({ findings, dismissed }), sc = scores(counted), before = usable ? { findings: effective(prev.data), scores: prev.data.scores } : null, comparison = before ? compare(before.findings, counted, d.previous) : null;
   const seen = new Set(), ignored = [...(d.rule_ignored || []), ...(d.read_ignored || [])].filter((x) => { const k = `${x.page}|${x.quote.toLowerCase().replace(/\W/g, '')}`; return !seen.has(k) && seen.add(k); });
-  const decision = decide({ findings, scores: sc.scores, status: ['partial', 'failed'].includes(a.state) ? a.state : 'done', message: d.message, environment: d.request.environment, comparison, before, newSeries: d.new_series, round: d.round, accepted: accepted(s.id), outcomes, run });
-  return changeAudit(run, (x) => { Object.assign(x, { findings, ...sc, comparison, ignored, decision }); });
+  const decision = decide({ findings: counted, scores: sc.scores, status: ['partial', 'failed'].includes(a.state) ? a.state : 'done', message: d.message, environment: d.request.environment, comparison, before, newSeries: d.new_series, round: d.round, accepted: onPurpose(all), outcomes, run });
+  return changeAudit(run, (x) => { Object.assign(x, { findings, dismissed, ...sc, comparison, ignored, decision }); });
 }
 /** What became of each finding in the last round, from the fix_result for the audit before. */
 export function lastFix(siteId, run) { const f = run && records(siteId, 'fix', run).at(-1); return f ? Object.fromEntries(f.data.changes.map((c) => [c.finding_id, c.outcome])) : null; }
@@ -91,6 +92,9 @@ export async function readByApi(run) {
   try { const messages = [{ role: 'user', content: p }]; for (let i = 0; i < 2; i++) { const t = await paidCall(a.site_id, run, messages), r = takeReply(run, t); if (!r.faults.length) return; messages.push({ role: 'assistant', content: t }, { role: 'user', content: correction(r.faults) }); } throw new Error('Two replies did not pass the checks. Read what is left below, judge it by hand, or use the way Paste.'); } finally { changeAudit(run, (d) => { d.api_running = null; }); }
 }
 export const canPay = (p) => (ready().length ? `Please enter ${ready().join(', ')} in Settings first.` : overLimit(p));
+
+/** After “Not a fault”, or after it was taken back: all checks of the site are worked out again, oldest first, so that before and after stay comparable. */
+export function settleAll(siteId) { for (const a of audits(siteId)) if (a.data.rule_findings) settle(a.run_id); }
 
 /* ---------- fix results ---------- */
 export function takeFix(run, fix) { const a = audit(run); if (records(a.site_id, 'fix', run).some((r) => JSON.stringify(r.data) === JSON.stringify(fix))) return; addRecord(a.site_id, run, 'fix', fix); for (const c of fix.changes) if (c.outcome === 'declined') acceptFinding(a.site_id, c.finding_id, c.what || 'Declined by the owner', 'declined', run); }
