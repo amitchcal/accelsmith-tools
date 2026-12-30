@@ -19,7 +19,7 @@ Every screen and both PDFs were also looked at as pictures, in the width of a ph
 
 ## Not tested
 
-- On a Windows laptop. The .bat files are the same as those of the website builder, with other names and numbers.
+- On a Windows laptop. The .bat files are the same as those of the website builder, which runs on yours, with other names and numbers.
 - In a real browser and on a real phone. The pictures came from a page printer that does not run scripts.
 - On a real website in the real internet. The computer on which the app was built cannot open websites. Begin with a site of your own.
 - With a real AI chat. The replies were written for the test.
