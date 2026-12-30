@@ -12,8 +12,15 @@ export function phonesIn(full) {
 }
 const words = (a) => new Set((String(a).toLowerCase().match(/[\p{L}\p{M}]{3,}/gu) || []).filter((w) => !STREET.test(w) && w !== 'india')), numbers = (a) => new Set((String(a).replace(PIN, ' ').match(/\d+/g) || []));
 const pin = (a) => { const m = PIN.exec(a); return m ? m[1] + m[2] : null; };
-/** The part of a line that is an address: with a PIN code, or with a street word beside a number. */
-function addressIn(t) { if (t.length > 600) return null; const line = t.replace(NUMBER, ' ').replace(/[\w.+-]+@[\w.-]+/g, ' ').replace(/\s+/g, ' ').trim(); if (line.length > 260 || line.length < 8) return null; return pin(line) && STREET.test(line) || (STREET.test(line) && /\d/.test(line) && /,/.test(line)) ? line.replace(/^(address|visit us|find us|location)\s*:?\s*/i, '').trim() : null; }
+/** A house number and a street within the same few capitalised words: "14 Palash Lane", "Shop 5, Anand Market, MG Road". A year in a sentence is no house number. */
+const HOUSE = /(?<![\d₹$.,-])(?:\b(?:[Ss]hop|[Ff]lat|[Pp]lot|[Hh]ouse|[Uu]nit|[Dd]oor|[Rr]oom|[Nn]o)\.?\s+(?:[Nn]o\.?\s*)?)?(?!(?:19|20)\d\d\b)#?(?:\b[A-Z]-)?\d{1,4}[A-Za-z]?(?:[/-]\d{1,4}[A-Za-z]?)*,?(?:\s+[\p{Lu}\p{Lo}\d#(][\p{L}\p{M}\d.'’/()&-]*,?){0,8}/gu;
+/** The part of a text that is an address: up to its PIN code, or from the house number to the end of the sentence. Prose with a year and a comma is none. */
+function addressIn(t) {
+  if (t.length > 600) return null; const line = t.replace(NUMBER, ' ').replace(/[\w.+-]+@[\w.-]+/g, ' ').replace(/\s+/g, ' ').trim(); if (line.length < 8) return null;
+  const m = PIN.exec(line), part = m ? line.slice(0, m.index + m[0].length) : line, start = [...part.matchAll(HOUSE)].find((x) => STREET.test(x[0]) || (m && STREET.test(part.slice(x.index))));
+  const from = start ? start.index : m ? Math.max(0, ...[...part.matchAll(/(?!(?:ave|road|bldg|opp|near)\.)\b[a-z]{3,}[.!?]\s+(?=\p{Lu})/gu)].map((x) => x.index + x[0].length)) : -1; if (from < 0) return null;
+  const got = part.slice(from).split(m ? /$^/ : /(?<=\p{Ll}{3})[.!?;](?:\s|$)/u)[0].replace(/^(address|visit us|find us|location)\s*:?\s*/i, '').trim(); return got.length <= 200 && STREET.test(got) && (m || /,/.test(got)) ? got : null;
+}
 
 export function units(s) {
   const out = []; for (const p of s.pages) {
