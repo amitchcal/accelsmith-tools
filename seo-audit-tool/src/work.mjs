@@ -33,7 +33,7 @@ export async function begin(request, { zip = null, zipName = '', limit = setting
 
 /* ---------- the worker ---------- */
 let busy = null;
-export function wake() { busy ||= (async () => { try { for (let a; (a = auditsIn('queued')[0]);) await runOne(a); } finally { busy = null; } })(); return busy; }
+export function wake() { busy ||= (async () => { await null; try { for (let a; (a = auditsIn('queued')[0]);) await runOne(a); } finally { busy = null; } })(); return busy; }
 /** After a restart: what was being read begins again. */
 export function resume() { for (const a of auditsIn('reading', 'checking')) { dropPages(a.run_id); changeAudit(a.run_id, () => {}, 'queued'); } return wake(); }
 export const idle = async () => { while (busy) await busy; };
