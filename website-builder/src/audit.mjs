@@ -62,12 +62,12 @@ export function compare(before, now) {
 
 /* ---------- the stop rule ---------- */
 /** round = fix rounds done in this series. outcomes = last outcome of each finding. accepted = { id: reason }. */
-export function decide({ result, before = null, round = 0, accepted = {}, outcomes = {} }) {
+export function decide({ result, before = null, round = 0, accepted = {}, acceptedIn = {}, outcomes = {} }) {
   if (result.status !== 'done') return { decision: 'ERROR', row: 1, round, reason: `The audit did not finish. ${result.message || ''} Run it again. The round does not count.`.replace(/\s+/g, ' '), open: [] };
   let newSeries = false;
   if (before && (before.environment !== result.environment || before.review_mode !== result.review_mode)) { newSeries = true; round = 0; before = null; }
   const cmp = compare(before, result), preview = result.environment === 'preview';
-  const taken = (f) => (f.accepted || accepted[f.id]) && !cmp?.worse.includes(f.id);
+  const taken = (f) => (f.accepted || accepted[f.id]) && (!cmp?.worse.includes(f.id) || acceptedIn[f.id] === result.run_id); // an older acceptance ends when a finding becomes worse
   const open = result.findings.filter((f) => faulty(f) && !taken(f) && !(preview && ['live', 'none'].includes(f.route)) && f.route !== 'none');
   const base = { round, newSeries, comparison: cmp, open: open.map((f) => f.id), reading: result.findings.filter((f) => f.status === 'needs_reading').length };
   const say = (decision, row_, reason) => ({ ...base, decision, row: row_, reason });
@@ -80,7 +80,7 @@ export function decide({ result, before = null, round = 0, accepted = {}, outcom
   if (can.length) return say('FIX', 7, `${can.length} ${can.length === 1 ? 'finding' : 'findings'} can be corrected here. Start the next round.`);
   return say('WAIT', 8, 'What is open needs an answer from the client or a decision from you.');
 }
-const loop = (p) => ({ round: 0, accepted: {}, outcomes: {}, kept_run: null, left_out: [], ...(p.data.audit || {}) });
+const loop = (p) => ({ round: 0, accepted: {}, accepted_in: {}, outcomes: {}, kept_run: null, left_out: [], ...(p.data.audit || {}) });
 export const auditState = (id) => loop(project(id));
 export const lastAudit = (id) => rows(id, 'audit').at(-1) || null;
 export const lastResult = (id) => rows(id, 'audit').filter((a) => a.data.result).at(-1) || null;
@@ -97,14 +97,15 @@ export function takeResult(id, text) {
 }
 /** Works the decision out again, also after every accept or decline. */
 export function judge(id, rowId = lastResult(id)?.id) {
-  const a = row(id, rowId), l = auditState(id), d = decide({ result: a.data.result, before: beforeOf(id, a), round: l.round, accepted: l.accepted, outcomes: l.outcomes });
+  const a = row(id, rowId), l = auditState(id), d = decide({ result: a.data.result, before: beforeOf(id, a), round: l.round, accepted: l.accepted, acceptedIn: l.accepted_in, outcomes: l.outcomes });
   a.data.decision = d; saveRow(id, rowId, a.data);
   changeProject(id, (x) => { const m = loop({ data: x }); m.round = d.round; if (d.newSeries) m.outcomes = {}; x.audit = m; });
   return a.data;
 }
 export function accept(id, finding, reason) {
   if (!String(reason || '').trim()) throw new Error('Please write why the finding is accepted as it is. The reason goes into the report.');
-  changeProject(id, (d) => { const l = loop({ data: d }); l.accepted[finding] = String(reason).trim(); d.audit = l; });
+  const run = lastResult(id)?.data.result.run_id;
+  changeProject(id, (d) => { const l = loop({ data: d }); l.accepted[finding] = String(reason).trim(); l.accepted_in[finding] = run; d.audit = l; });
   return judge(id);
 }
 export const takeBack = (id, finding) => { changeProject(id, (d) => { const l = loop({ data: d }); delete l.accepted[finding]; d.audit = l; }); return judge(id); };
@@ -228,4 +229,4 @@ export async function lookLinked(id, rowId) {
   if (['done', 'partial', 'failed'].includes(s)) { const x = await linkCall('GET', `audits/${encodeURIComponent(a.data.run_id)}/result`); if (x.status === 200) return takeResult(id, x.body); }
   return row(id, rowId).data;
 }
-export const groups = (a, l) => { const out = { auto: [], approve: [], client: [], owner: [], live: [], accepted: [] }; for (const f of a.result.findings) if (faulty(f)) { if ((l.accepted[f.id] || f.accepted) && !a.decision?.comparison?.worse?.includes(f.id)) out.accepted.push(f); else (out[f.route] || (out[f.route] = [])).push(f); } return out; };
+export const groups = (a, l) => { const out = { auto: [], approve: [], client: [], owner: [], live: [], accepted: [] }; for (const f of a.result.findings) if (faulty(f)) { if ((l.accepted[f.id] || f.accepted) && (!a.decision?.comparison?.worse?.includes(f.id) || l.accepted_in[f.id] === a.result.run_id)) out.accepted.push(f); else (out[f.route] || (out[f.route] = [])).push(f); } return out; };
