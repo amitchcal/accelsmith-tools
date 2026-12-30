@@ -30,7 +30,7 @@ export function launchBlockers(id) {
   for (const k of ['privacy', 'terms']) if (!p.data.legal_ok?.[k]) add(`The ${k} page is still a draft. It needs the client’s yes after a look by their lawyer.`, 6);
   for (const x of b.checks) if (x.level === 'error') add(`${x.page}: ${x.message}`, 6);
   const used = new Set(c.pages.flatMap((q) => q.sections.flatMap((x) => x.items.map((i) => i.picture))).filter(Boolean)), ok = new Set(images(id).filter((f) => f.data.permission === 'yes').map((f) => f.name));
-  for (const n of used) if (!ok.has(n)) add(`The picture ${n} has no permission or was not received.`, 3);
+  for (const n of used) if (!ok.has(n)) add(images(id).some((f) => f.name === n) ? `The picture ${n} is not released: say what it shows, who is in it, and that permission is there.` : `The picture ${n} was not received.`, 3);
   for (const x of s.confirm) if (!x.done) add(`Not confirmed by the client: ${x.text}`, 8);
   if (!s.business.domain) add('The domain of the website is not known (J1).', 3);
   if (b.made_from !== madeFrom(id)) add('The text, the look or the facts have changed since the last build. Make a new build.', 6);
