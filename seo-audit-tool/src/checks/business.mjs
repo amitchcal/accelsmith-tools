@@ -7,13 +7,13 @@ const OWN = /\b(bookings?|appointments?|reservations?|whats\s?app|enquir\w+|inqu
 const NUMBER = /(?<![\w₹$.,/-])(\+?\(?\d[\d\s().-]{7,17}\d)(?![\w/-])/g;
 
 /** Phone numbers in a text, by their last ten digits. "own" = the number has its own label beside it, such as Bookings. */
-export function phonesIn(text) {
-  const out = []; for (const m of String(text).matchAll(NUMBER)) { const d = m[1].replace(/\D/g, ''); if (d.length < 10 || d.length > 13 || /^(19|20)\d\d\D+(19|20)\d\d/.test(m[1]) || /^\d{4}-\d{2}-\d{2}/.test(m[1])) continue; out.push({ ten: d.slice(-10), text: m[1].trim(), own: OWN.test(text.slice(Math.max(0, m.index - 40), m.index)) }); } return out;
+export function phonesIn(full) {
+  const text = String(full).slice(0, 3000), out = []; for (const m of text.matchAll(NUMBER)) { const d = m[1].replace(/\D/g, ''); if (d.length < 10 || d.length > 13 || /^(19|20)\d\d\D+(19|20)\d\d/.test(m[1]) || /^\d{4}-\d{2}-\d{2}/.test(m[1])) continue; out.push({ ten: d.slice(-10), text: m[1].trim(), own: OWN.test(text.slice(Math.max(0, m.index - 40), m.index)) }); } return out;
 }
 const words = (a) => new Set((String(a).toLowerCase().match(/[\p{L}\p{M}]{3,}/gu) || []).filter((w) => !STREET.test(w) && w !== 'india')), numbers = (a) => new Set((String(a).replace(PIN, ' ').match(/\d+/g) || []));
 const pin = (a) => { const m = PIN.exec(a); return m ? m[1] + m[2] : null; };
 /** The part of a line that is an address: with a PIN code, or with a street word beside a number. */
-function addressIn(t) { const line = t.replace(NUMBER, ' ').replace(/[\w.+-]+@[\w.-]+/g, ' ').replace(/\s+/g, ' ').trim(); if (line.length > 260 || line.length < 8) return null; return pin(line) && STREET.test(line) || (STREET.test(line) && /\d/.test(line) && /,/.test(line)) ? line.replace(/^(address|visit us|find us|location)\s*:?\s*/i, '').trim() : null; }
+function addressIn(t) { if (t.length > 600) return null; const line = t.replace(NUMBER, ' ').replace(/[\w.+-]+@[\w.-]+/g, ' ').replace(/\s+/g, ' ').trim(); if (line.length > 260 || line.length < 8) return null; return pin(line) && STREET.test(line) || (STREET.test(line) && /\d/.test(line) && /,/.test(line)) ? line.replace(/^(address|visit us|find us|location)\s*:?\s*/i, '').trim() : null; }
 
 export function units(s) {
   const out = []; for (const p of s.pages) {
