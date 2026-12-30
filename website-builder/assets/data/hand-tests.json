@@ -1,0 +1,263 @@
+[
+ {
+  "id": "WM-01",
+  "step": 1,
+  "title": "Prepare the form",
+  "why": "",
+  "steps": [
+   "Read through the form once.",
+   "Switch off questions that make no sense for this client.",
+   "Fill in what you already know from your call."
+  ],
+  "good": "the preview of the form reads as if it was written for this client.",
+  "fail": ""
+ },
+ {
+  "id": "WM-02",
+  "step": 2,
+  "title": "Send the form",
+  "why": "",
+  "steps": [
+   "Copy the message and add a greeting.",
+   "Send it to the client from your own WhatsApp or email.",
+   "Say by which day you need it and that notes in their own words are enough."
+  ],
+  "good": "the client confirms that the form opens on their phone.",
+  "fail": "*If not:* send the HTML file, or fill in the form with them on a call."
+ },
+ {
+  "id": "WM-03",
+  "step": 2,
+  "title": "Receive the answers",
+  "why": "",
+  "steps": [
+   "Save the PDF the client sends.",
+   "Save the logo, photographs and other files in one folder.",
+   "Drop all of them here."
+  ],
+  "good": "the app shows the client's name, the form code and the number of answers.",
+  "fail": "*If the form code differs from the last page of the PDF, or the app says \"text only\" or \"changed or damaged\":* ask the client to press Download again and send that file, not a print, scan or screenshot."
+ },
+ {
+  "id": "WM-04",
+  "step": 3,
+  "title": "Settle the facts",
+  "why": "",
+  "steps": [
+   "Look through the blocks on this screen.",
+   "Choose which answer is right for each conflict.",
+   "Copy the follow-up questions and send them to the client in one message.",
+   "Type the replies here."
+  ],
+  "good": "no conflict is open and every answer that is needed to start is there.",
+  "fail": "*If the client does not reply and five or fewer are missing:* go on. The open facts stay marked, and the site cannot be released until they are settled."
+ },
+ {
+  "id": "WM-05",
+  "step": 4,
+  "title": "Approve the plan with the client",
+  "why": "",
+  "steps": [
+   "Press \"Copy plan for the client\" and send it.",
+   "Ask only two things: \"Which headline is you?\" and \"Is any page missing or not needed?\"",
+   "Type the name and the date of the approval here."
+  ],
+  "good": "a name and a date for the approval, typed here.",
+  "fail": ""
+ },
+ {
+  "id": "WM-06",
+  "step": 5,
+  "title": "Read every page once",
+  "why": "",
+  "steps": [
+   "Read it aloud.",
+   "Compare names, prices, years, phone numbers and claims with the answers shown beside them.",
+   "Open each drafted text, such as the mission and the automatic reply, and correct it.",
+   "Press \"Text is right\"."
+  ],
+  "good": "nothing on the page would surprise the client.",
+  "fail": "*If a sentence could stand on any competitor's site:* press \"Write again\" and say what is special here."
+ },
+ {
+  "id": "WM-07",
+  "step": 6,
+  "title": "Look at it on a real phone",
+  "why": "",
+  "steps": [
+   "Open the preview address on your phone with mobile data.",
+   "Open every page from the menu.",
+   "Press the main button, the phone number, WhatsApp and the map.",
+   "Turn the phone sideways."
+  ],
+  "good": "nothing is cut off, overlaps or needs pinching, and each button opens the right thing.",
+  "fail": "*If not:* add a point to the round with the page name and a screenshot."
+ },
+ {
+  "id": "WM-08",
+  "step": 6,
+  "title": "Send the first version to the client",
+  "why": "",
+  "steps": [
+   "Copy the message with the preview address and send it, or send the preview zip if there is no address.",
+   "Ask for all points in one message by a set day.",
+   "Enter the points here and decide on each.",
+   "Make the changes and send the new build. Points beyond the agreed rounds go to \"later\" with a price from you."
+  ],
+  "good": "one list of points from the person who gives the final approval.",
+  "fail": ""
+ },
+ {
+  "id": "WM-09",
+  "step": 7,
+  "title": "Decide on the changes",
+  "why": "",
+  "steps": [
+   "Open \"Please approve\". Each row shows the text before and after. Press Approve or Decline, and give a reason if you decline.",
+   "Open \"You decide\" and choose.",
+   "Send the questions under \"We need the client\" and type the replies here."
+  ],
+  "good": "every row has a decision.",
+  "fail": "*If you accept a finding as it is:* write why. The reason goes into the report."
+ },
+ {
+  "id": "WM-10",
+  "step": 7,
+  "title": "Pass the files, if the tools are not linked",
+  "why": "",
+  "steps": [
+   "Press \"Download audit request\", and also \"Download site zip\" if the preview is not online.",
+   "Open the Audit Tool, choose \"Import a request\", and drop the files.",
+   "When it is finished, download the result there and drop it here.",
+   "From the second round on, also press \"Download fix result\" here and drop it in the Audit Tool with the others."
+  ],
+  "good": "the result shows the same build number as this step.",
+  "fail": "*If the number differs:* drop the right file, or run the audit again for this build."
+ },
+ {
+  "id": "WM-11",
+  "step": 8,
+  "title": "Ask for the last yes",
+  "why": "you must be able to show later what was approved.",
+  "steps": [
+   "Send the client the preview address, or the preview zip, and the PDF \"What you are approving\" from the app. It lists drafted texts, prices with dates, pictures with permission, privacy and terms.",
+   "Ask for a reply in writing: \"I approve build {number}.\"",
+   "Type name, date and build number here, and keep the reply."
+  ],
+  "good": "a written yes from the person named in answer J7.",
+  "fail": "*If not:* do not go on to WM-12."
+ },
+ {
+  "id": "WM-12",
+  "step": 8,
+  "title": "Save what is online now",
+  "why": "it is your way back.",
+  "steps": [
+   "Sign in to the client's hosting panel with the access the client gave you. Never type their password into this app.",
+   "Open the file manager and go to the public folder, usually `public_html`.",
+   "Download the whole folder as a zip to your computer. Name it with the domain and the date.",
+   "Make a folder `old-site-` with the date beside the public folder, not inside it, and move everything from the public folder into it. Leave the folder `.well-known` where it is.",
+   "Do steps 3 and 4 only when WM-11 is done and the new zip is ready, because the old site is offline from step 4 on."
+  ],
+  "good": "the zip opens on your computer and holds `index.html` or `index.php`, and the public folder is empty.",
+  "fail": "*If the domain has no site yet:* mark \"not needed\". *If you have no access:* ask the client to do this and WM-13 with you on a call."
+ },
+ {
+  "id": "WM-13",
+  "step": 8,
+  "title": "Put the site online",
+  "why": "",
+  "steps": [
+   "In the file manager, open the public folder and upload `site.zip`.",
+   "Extract it there. `index.html` must lie directly in the public folder, not in a folder inside it.",
+   "Delete the zip from the public folder.",
+   "If the site has a form: upload `mail-settings-sample.php` one level above the public folder and rename it `mail-settings.php`. Choose Edit and type the mailbox address, its password, the mail server and the port, as shown on the email page of the hosting panel. The client can type the password. It is never typed into this app.",
+   "Switch on the security certificate and Force HTTPS. On Hostinger: Websites, Manage, search for SSL in the side menu, then choose Force HTTPS for the domain.",
+   "Clear the host's cache if there is a button for it.",
+   "Open `https://{domain}` in a private window, and on your phone."
+  ],
+  "good": "the new site opens, the address starts with `https://` with no \"Not secure\" beside it, and `http://{domain}`, `www.{domain}` and `{domain}/index.html` all land on `https://{domain}/`.",
+  "fail": "*If an old page shows:* clear the cache again and wait ten minutes. *If it is broken:* go to WM-19."
+ },
+ {
+  "id": "WM-14",
+  "step": 8,
+  "title": "Send a real enquiry",
+  "why": "",
+  "steps": [
+   "Open the contact page on your phone and fill in the form. Use your own name and email, and write \"TEST\" in the message.",
+   "Press Send. Read the message on the screen.",
+   "Ask the client to look in the inbox named in answer H3.",
+   "Look in your own inbox for the automatic reply. Do this once with a Gmail address and once with an Outlook address. Look in spam as well.",
+   "Press Reply on the enquiry in the client's inbox. The address must be yours.",
+   "In the file manager, open the folder `enquiries` one level above the public folder. Your test must be there."
+  ],
+  "good": "the enquiry arrives within two minutes, the automatic reply arrives in both inboxes, and the saved copy is on the server.",
+  "fail": "*If the reply lands in spam:* write to the support of the hosting company: \"Please check that SPF, DKIM and DMARC are set for {domain}.\" These three entries show mail programs that your email is genuine. *If nothing arrives:* check the mail settings file for typing errors, then ask the support of the hosting company why the mail was not sent. Until it works, show the phone and WhatsApp buttons in place of the form. *If the site has no form:* mark \"not needed\", and test each contact button."
+ },
+ {
+  "id": "WM-15",
+  "step": 8,
+  "title": "Run the live audit",
+  "why": "",
+  "steps": [
+   "In step 7, choose \"Audit the live site\" and enter `https://{domain}/`.",
+   "A live audit is a new series, so its scores are not compared with those of the preview. Look at any critical, high or medium finding.",
+   "In the Audit Tool, do its own tests by hand (its step 8): speed, lock sign, structured data, shared links, keyboard, real phone, listing in Google, and one name and address everywhere."
+  ],
+  "good": "no critical, high or medium finding that you have not accepted, and a result for each test.",
+  "fail": "*If there is one:* correct it in step 7, make a new launch pack, and upload again. If any wording changed, repeat WM-11 first."
+ },
+ {
+  "id": "WM-16",
+  "step": 8,
+  "title": "Check how a shared link looks",
+  "why": "",
+  "steps": [
+   "Send `https://{domain}/` to yourself on WhatsApp.",
+   "Paste the same address into a new LinkedIn post. Do not publish it."
+  ],
+  "good": "the title, one line and the share picture appear in both.",
+  "fail": "*If an old picture shows:* these apps keep a copy for some time. Try again the next day."
+ },
+ {
+  "id": "WM-17",
+  "step": 8,
+  "title": "Tell the search engines",
+  "why": "",
+  "steps": [
+   "Open Google Search Console and sign in with the account that should own the site, normally the client's. Press \"Add property\", choose \"Domain\", and enter `{domain}`.",
+   "It shows a line of text called a TXT record. Copy it. Sign in where the domain was bought, open \"DNS\", press \"Add record\", choose the type TXT, paste the line and save. Go back to Search Console and press \"Verify\". It can take some hours.",
+   "Open \"Sitemaps\", enter `sitemap.xml` and press \"Submit\".",
+   "Do the same in Bing Webmaster Tools. It can import the site from Search Console."
+  ],
+  "good": "the sitemap shows as read, with the right number of pages. Listing in search can take days or weeks. Promise no date.",
+  "fail": "*If it is not verified after 48 hours:* compare the line you saved with the line Search Console shows, letter by letter."
+ },
+ {
+  "id": "WM-18",
+  "step": 8,
+  "title": "Hand over",
+  "why": "",
+  "steps": [
+   "Send the client the one-page guide and the project report.",
+   "The guide says how to ask for a change: which page, which line, the new text, and a picture if needed. Ask the person who will look after the site to send you one small change in this way. Make it in step 5, build, run the checks, and upload.",
+   "Note the renewal dates of the domain and the hosting here, and remind the client 60, 30 and 7 days before. (WB-1204)"
+  ],
+  "good": "the change is online, and they know how to ask for the next one. Nobody edits the files on the server by hand, because the next build would overwrite it.",
+  "fail": ""
+ },
+ {
+  "id": "WM-19",
+  "step": 8,
+  "title": "Go back, if something is wrong",
+  "why": "",
+  "steps": [
+   "Empty the public folder. Leave `.well-known`.",
+   "Move everything back from the folder `old-site-` of WM-12. If it is gone, upload the zip from WM-12 and extract it.",
+   "Clear the cache and open the site in a private window."
+  ],
+  "good": "the old site is back within ten minutes. Note here what went wrong before you try again.",
+  "fail": "*If the old site does not come back:* ask the host to restore its own backup of that day. Mark this test \"not needed\" if all went well."
+ }
+]

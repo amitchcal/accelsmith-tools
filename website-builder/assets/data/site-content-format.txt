@@ -1,0 +1,14 @@
+{ "contract": "site-content/1.0",
+  "headlines": [{ "headline": "", "support": "", "reason": "", "source": ["B1","B2","C2"] }],
+  "look": { "colour_set": "", "font_pair": "", "hero": "", "idea": "one visual idea from the trade", "reason": "" },
+  "pages": [{
+    "address": "/bridal/", "name": "Bridal", "purpose": "", "phrase": "",
+    "title": "", "description": "", "headline": "", "h1": "", "next_action": "whatsapp",
+    "sections": [{
+      "id": "bridal-steps", "type": "steps", "layout": "b", "heading": "",
+      "text": ["paragraph"], "items": [{ "title": "", "text": "", "extra": "", "price": "", "picture": "" }],
+      "button": { "label": "", "to": "/contact/" },
+      "source": ["C3","SAL8"], "state": "confirmed" }] }],
+  "form": { "fields": [{ "label": "", "type": "text", "required": true }], "success": "", "error": "", "consent": "" },
+  "auto_reply": { "subject": "", "body": "" },
+  "merged": [], "later": [], "drafted": [], "conflicts": [], "offers_without_end": [], "follow_ups": [], "ignored_instructions": [] }

@@ -1,0 +1,892 @@
+Here is the site content:
+
+```json
+{
+ "contract": "site-content/1.0",
+ "pages": [
+  {
+   "address": "/",
+   "name": "Home",
+   "purpose": "Say who this is, what is offered and where",
+   "phrase": "salon near Lake Gardens",
+   "title": "Salon near Lake Gardens, Kolkata | Kumudini Lane Salon",
+   "description": "Haircuts, hair colour and bridal make-up in Lake Gardens, Kolkata. We look at your hair first and tell you the price before we start.",
+   "headline": "We look at your hair before naming a price",
+   "h1": "A salon near Lake Gardens for haircuts, colour and bridal make-up",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "home-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "Kumudini Lane Salon does hair, skin and bridal make-up for women and children in Lake Gardens, Kolkata. We do not rush anyone."
+     ],
+     "items": [
+      {
+       "title": "",
+       "text": "",
+       "extra": "",
+       "price": "",
+       "picture": "salon-1.jpg"
+      }
+     ],
+     "button": null,
+     "source": [
+      "A3",
+      "B3",
+      "C1",
+      "A6"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "home-services",
+     "type": "services",
+     "layout": "a",
+     "heading": "What can you come to us for?",
+     "text": [
+      "For a cut, a colour or a wedding. The starting prices were set on 1 December 2026."
+     ],
+     "items": [
+      {
+       "title": "Bridal make-up",
+       "text": "A trial, make-up and hair on the day, and a small repair kit to carry.",
+       "extra": "About 3 hours on the day",
+       "price": "from ₹18,000",
+       "picture": ""
+      },
+      {
+       "title": "Hair colour",
+       "text": "A patch test, a shade chosen in daylight, and a written note of the shade we used.",
+       "extra": "Two visits, the second about 2 hours",
+       "price": "from ₹1,800",
+       "picture": ""
+      },
+      {
+       "title": "Haircut and styling",
+       "text": "We talk, wash, cut and dry, and show you how to keep it at home.",
+       "extra": "45 to 60 minutes",
+       "price": "from ₹600",
+       "picture": ""
+      }
+     ],
+     "button": {
+      "label": "See all services and prices",
+      "to": "/services/"
+     },
+     "source": [
+      "C1",
+      "SAL1",
+      "C5"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "home-why",
+     "type": "text",
+     "layout": "b",
+     "heading": "One stylist, from start to finish",
+     "text": [
+      "Somebody looks at your hair before anything is decided. You hear the price before we start, and the same stylist stays with you to the end.",
+      "We say no to a treatment that does not suit your hair. A client had been told to cut off all her damaged hair. We trimmed a little every six weeks for a year, and she kept the length."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "B3",
+      "A3",
+      "E1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "home-steps",
+     "type": "steps",
+     "layout": "a",
+     "heading": "How a visit goes",
+     "text": [],
+     "items": [
+      {
+       "title": "You send a message",
+       "text": "Tell us what you have in mind.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "You come for a short talk",
+       "text": "We look at your hair and advise you.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "You see the price in writing",
+       "text": "You decide after that.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "We do the work",
+       "text": "Then we tell you what to do at home.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "C3"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "home-next",
+     "type": "call_to_action",
+     "layout": "a",
+     "heading": "Tell us what you have in mind",
+     "text": [
+      "One day’s notice is enough on weekdays. For a weekend, please write three days ahead."
+     ],
+     "items": [],
+     "button": {
+      "label": "Write to us on WhatsApp",
+      "to": "/contact/"
+     },
+     "source": [
+      "B6",
+      "SAL4"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  },
+  {
+   "address": "/services/",
+   "name": "Services and prices",
+   "purpose": "Explain each service and show starting prices",
+   "phrase": "hair colour correction Kolkata",
+   "title": "Hair colour correction in Kolkata | Kumudini Lane Salon",
+   "description": "Haircut, first colour, grey cover and colour correction in Lake Gardens, Kolkata, with starting prices and the time each visit takes.",
+   "headline": "",
+   "h1": "Haircuts, hair colour and colour correction in Kolkata",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "services-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "At Kumudini Lane Salon in Lake Gardens you see the shade in daylight before we mix it, and you take a written note of it home."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "C1",
+      "A6"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "services-correct",
+     "type": "text",
+     "layout": "b",
+     "heading": "Can a colour that went wrong be put right?",
+     "text": [
+      "Yes, we do that. A client came to us with orange patches from a box colour, and we needed two visits to even it out.",
+      "Colour correction means bringing hair back to one even shade after a colour has gone wrong. We begin with a patch test, then choose the shade with you in daylight."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "C1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "services-list",
+     "type": "services",
+     "layout": "c",
+     "heading": "The three things we do most",
+     "text": [],
+     "items": [
+      {
+       "title": "Haircut and styling",
+       "text": "We talk, wash, cut and dry, and show you how to keep it at home. It is for anyone who is tired of a cut that looks good for one day.",
+       "extra": "In the salon, 45 to 60 minutes",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Hair colour",
+       "text": "A patch test, a shade chosen in daylight, the colour, and a written note of the shade used. For a first-time colour, grey cover, or correcting an old colour.",
+       "extra": "Two visits, the second about 2 hours",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Bridal make-up",
+       "text": "A trial, make-up and hair on the day, and a small repair kit to carry. For brides and their close family.",
+       "extra": "Trial four weeks before, about 3 hours on the day",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "C1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "services-prices",
+     "type": "price_list",
+     "layout": "a",
+     "heading": "Starting prices",
+     "text": [
+      "Set on 1 December 2026. You get your own price in writing before we start."
+     ],
+     "items": [
+      {
+       "title": "Haircut and blow-dry",
+       "text": "Women",
+       "extra": "60 minutes",
+       "price": "from ₹600",
+       "picture": ""
+      },
+      {
+       "title": "Root colour",
+       "text": "Women",
+       "extra": "2 hours",
+       "price": "from ₹1,800",
+       "picture": ""
+      },
+      {
+       "title": "Bridal make-up and hair",
+       "text": "Brides",
+       "extra": "3 hours",
+       "price": "from ₹18,000",
+       "picture": ""
+      },
+      {
+       "title": "Children’s haircut",
+       "text": "Children",
+       "extra": "30 minutes",
+       "price": "Ask us",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "SAL1",
+      "C5"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "services-before",
+     "type": "text",
+     "layout": "b",
+     "heading": "Before you come",
+     "text": [
+      "Please come for the patch test two days before a colour. If you will be more than 15 minutes late, tell us.",
+      "Each person gets a fresh towel. We clean combs and scissors in a steriliser after each client."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "SAL12",
+      "SAL7"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "services-next",
+     "type": "call_to_action",
+     "layout": "a",
+     "heading": "Not sure which service you need?",
+     "text": [
+      "Send a photograph of your hair and tell us what happened."
+     ],
+     "items": [],
+     "button": {
+      "label": "Ask on WhatsApp",
+      "to": "/contact/"
+     },
+     "source": [
+      "B6",
+      "SAL4"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  },
+  {
+   "address": "/bridal/",
+   "name": "Bridal",
+   "purpose": "Win bridal bookings",
+   "phrase": "bridal makeup in Lake Gardens",
+   "title": "Bridal make-up in Lake Gardens | Kumudini Lane Salon",
+   "description": "Bridal make-up and hair in Lake Gardens, Kolkata: a trial four weeks before, about 3 hours on the day, and a small repair kit to carry.",
+   "headline": "",
+   "h1": "Bridal make-up in Lake Gardens, with a trial first",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "bridal-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "Kumudini Lane Salon does make-up and hair for brides and their close family, in the salon in Lake Gardens or at your place within Kolkata."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "C1",
+      "SAL8",
+      "A6",
+      "SAL9"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "bridal-when",
+     "type": "text",
+     "layout": "b",
+     "heading": "How early should you book bridal make-up?",
+     "text": [
+      "Eight weeks ahead is comfortable. That leaves time for the trial and for a second thought.",
+      "The package holds a trial, make-up and hair on the day. One family member is made up at a lower price. We ask for a 30% advance when you book.",
+      "For weddings and events we come to you, anywhere within Kolkata."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "SAL8",
+      "B4",
+      "SAL9"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "bridal-steps",
+     "type": "steps",
+     "layout": "a",
+     "heading": "From the trial to the day",
+     "text": [],
+     "items": [
+      {
+       "title": "Book",
+       "text": "Eight weeks ahead, with a 30% advance.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Trial",
+       "text": "Four weeks before the wedding we try the look and change what you do not like.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "The day",
+       "text": "Make-up and hair take about 3 hours.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "The evening",
+       "text": "You carry a small repair kit with you.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "C1",
+      "SAL8"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "bridal-proof",
+     "type": "proof",
+     "layout": "a",
+     "heading": "When the flight was late",
+     "text": [
+      "We have made up about 60 brides so far."
+     ],
+     "items": [
+      {
+       "title": "Two hours before the ceremony",
+       "text": "A bride’s flight was late, and she reached us two hours before the ceremony. Farida did make-up and hair together with an assistant, and the bride left on time.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "E1",
+      "E2"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "bridal-people",
+     "type": "people",
+     "layout": "a",
+     "heading": "Who does your make-up",
+     "text": [],
+     "items": [
+      {
+       "title": "Farida Example",
+       "text": "Six years of bridal work. She knows long-wear make-up for summer weddings.",
+       "extra": "Bridal make-up artist",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "D1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "bridal-next",
+     "type": "call_to_action",
+     "layout": "a",
+     "heading": "Is the date fixed?",
+     "text": [
+      "Send us the date, and we will tell you whether it is free."
+     ],
+     "items": [],
+     "button": {
+      "label": "Send your wedding date",
+      "to": "/contact/"
+     },
+     "source": [
+      "SAL8",
+      "B4",
+      "B6"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  },
+  {
+   "address": "/about/",
+   "name": "About",
+   "purpose": "Who runs it, since when, for whom",
+   "phrase": "",
+   "title": "About Rukmini and the salon | Kumudini Lane Salon",
+   "description": "Kumudini Lane Salon was started in 2018 by Rukmini Example in Lake Gardens, Kolkata, for women and children who do not like to be rushed.",
+   "headline": "",
+   "h1": "A small salon in Lake Gardens, run by Rukmini",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "about-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "Rukmini Example started Kumudini Lane Salon in 2018. It does hair, skin and bridal make-up for women and children in Lake Gardens, Kolkata."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "A2",
+      "A3",
+      "A4",
+      "A6",
+      "D1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "about-story",
+     "type": "text",
+     "layout": "b",
+     "heading": "Why did Rukmini start her own salon?",
+     "text": [
+      "She wanted to look at the hair before anyone spoke of a package. For nine years she had worked in two large salons, where a package had to be sold before the client’s hair was even looked at.",
+      "In 2018 she took a small room in the lane and began with two chairs."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "A4",
+      "D1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "about-values",
+     "type": "text",
+     "layout": "b",
+     "heading": "What we will not bend on",
+     "text": [
+      "We want each person to leave lighter than they came. So we take the time a head of hair needs, and we say no when a treatment does not suit it, even if it means less work for us that day."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "A5",
+      "A3"
+     ],
+     "state": "drafted"
+    },
+    {
+     "id": "about-people",
+     "type": "people",
+     "layout": "a",
+     "heading": "The people you meet",
+     "text": [],
+     "items": [
+      {
+       "title": "Rukmini Example",
+       "text": "Nine years in two large salons, then her own since 2018. She is the one to ask about colour correction. She grows roses on the terrace.",
+       "extra": "Owner and senior stylist",
+       "price": "",
+       "picture": "rukmini.jpg"
+      },
+      {
+       "title": "Farida Example",
+       "text": "Six years of bridal work, with long-wear make-up for summer weddings as her strong side.",
+       "extra": "Bridal make-up artist",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "D1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "about-proof",
+     "type": "proof",
+     "layout": "a",
+     "heading": "A year for one head of hair",
+     "text": [],
+     "items": [
+      {
+       "title": "Six weeks at a time",
+       "text": "A client had been told to cut off all her damaged hair. We trimmed a little every six weeks for a year and kept the length.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "E1"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "about-next",
+     "type": "call_to_action",
+     "layout": "a",
+     "heading": "Come and have a look",
+     "text": [
+      "We are in Lake Gardens, Kolkata."
+     ],
+     "items": [],
+     "button": {
+      "label": "See the way to us",
+      "to": "/contact/"
+     },
+     "source": [
+      "B6",
+      "A6"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  },
+  {
+   "address": "/faq/",
+   "name": "Questions",
+   "purpose": "Answer doubts before the first message",
+   "phrase": "",
+   "title": "Questions about colour, price and time | Kumudini Lane Salon",
+   "description": "Will the price change later? Is colour safe with an allergy? How early should a bride book? Short answers from the salon in Lake Gardens.",
+   "headline": "",
+   "h1": "Questions people ask before they come",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "faq-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "Short answers to what people ask us most. If yours is not here, send a message."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "B4",
+      "B6"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "faq-price",
+     "type": "faq",
+     "layout": "a",
+     "heading": "Price, safety and time",
+     "text": [],
+     "items": [
+      {
+       "title": "Will the price change later?",
+       "text": "No. We write it down before we start.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Is the colour safe if I have an allergy?",
+       "text": "We do a patch test two days before the colour.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "How early should a bride book?",
+       "text": "Eight weeks is comfortable.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "How much notice do you need?",
+       "text": "One day on weekdays, and three days for weekends. Please book by WhatsApp.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Do you come to our home?",
+       "text": "For brides and events, yes, within Kolkata. For everything else you come to the salon.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Whom do you serve?",
+       "text": "Women, children, and brides with their wedding parties.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "How do you keep the tools clean?",
+       "text": "Combs and scissors go into a steriliser after each client, and each person gets a fresh towel.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "What do you not do?",
+       "text": "We do not promise that a skin problem will go away. We also do not do straightening that stays for good.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "What if I am late?",
+       "text": "Please tell us if it will be more than 15 minutes.",
+       "extra": "",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "B4",
+      "SAL12",
+      "SAL4",
+      "SAL9",
+      "SAL7",
+      "C6",
+      "SAL2"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "faq-next",
+     "type": "call_to_action",
+     "layout": "a",
+     "heading": "Is your question not here?",
+     "text": [
+      "Write it the way you would say it."
+     ],
+     "items": [],
+     "button": {
+      "label": "Ask on WhatsApp",
+      "to": "/contact/"
+     },
+     "source": [
+      "B6"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  },
+  {
+   "address": "/contact/",
+   "name": "Contact",
+   "purpose": "Make it easy to reach both branches",
+   "phrase": "",
+   "title": "Contact and opening hours | Kumudini Lane Salon",
+   "description": "Reach Kumudini Lane Salon in Lake Gardens, Kolkata, by WhatsApp, phone or email. Open Tuesday to Sunday, 10:30 to 20:00.",
+   "headline": "",
+   "h1": "Contact the salon in Lake Gardens",
+   "next_action": "whatsapp",
+   "sections": [
+    {
+     "id": "contact-hero",
+     "type": "hero",
+     "layout": "a",
+     "heading": "",
+     "text": [
+      "WhatsApp is the quickest way. Rukmini answers the same day, before 8 pm."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "H1",
+      "SAL4",
+      "H3"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "contact-ways",
+     "type": "contact",
+     "layout": "a",
+     "heading": "Write, call or come by",
+     "text": [
+      "One day’s notice is enough on weekdays, and three days for a weekend."
+     ],
+     "items": [],
+     "button": null,
+     "source": [
+      "H1",
+      "H3",
+      "SAL4"
+     ],
+     "state": "confirmed"
+    },
+    {
+     "id": "contact-branches",
+     "type": "branches",
+     "layout": "a",
+     "heading": "Two addresses in Kolkata",
+     "text": [],
+     "items": [
+      {
+       "title": "Lake Gardens",
+       "text": "4 Example Lane, Lake Gardens, Kolkata",
+       "extra": "+91 00000 00001. Tuesday to Sunday, 10:30 to 20:00",
+       "price": "",
+       "picture": ""
+      },
+      {
+       "title": "Jodhpur Park",
+       "text": "11 Sample Road, Jodhpur Park, Kolkata",
+       "extra": "+91 00000 00002. [[TO CONFIRM: opening hours of Jodhpur Park (SAL3)]]",
+       "price": "",
+       "picture": ""
+      }
+     ],
+     "button": null,
+     "source": [
+      "SAL3"
+     ],
+     "state": "confirmed"
+    }
+   ]
+  }
+ ],
+ "form": {
+  "fields": [
+   {
+    "label": "Name",
+    "type": "text",
+    "required": true
+   },
+   {
+    "label": "Phone",
+    "type": "tel",
+    "required": true
+   },
+   {
+    "label": "Service of interest",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Bridal make-up",
+     "Hair colour",
+     "Haircut and styling"
+    ]
+   },
+   {
+    "label": "Wedding date (for brides)",
+    "type": "date",
+    "required": false
+   },
+   {
+    "label": "Message",
+    "type": "textarea",
+    "required": true
+   }
+  ],
+  "success": "Thank you. Your message has reached us. Rukmini answers the same day, before 8 pm.",
+  "error": "Your message could not be sent. Please write to us on WhatsApp or call.",
+  "consent": "I agree that Kumudini Lane Salon uses these details to answer me."
+ },
+ "auto_reply": {
+  "subject": "Your message has reached Kumudini Lane Salon",
+  "body": "Thank you for writing to us.\n\nRukmini reads every message and answers the same day, before 8 pm. If it is about a wedding, please keep the date ready. If it is urgent, call or write on WhatsApp: +91 00000 00001.\n\nKumudini Lane Salon\n4 Example Lane, Lake Gardens, Kolkata"
+ },
+ "merged": [],
+ "later": [
+  {
+   "what": "Online booking",
+   "source": "F5"
+  },
+  {
+   "what": "Gift cards",
+   "source": "F5"
+  }
+ ],
+ "drafted": [
+  {
+   "what": "What we will not bend on",
+   "id": "A5"
+  },
+  {
+   "what": "Automatic reply",
+   "id": "H4"
+  }
+ ],
+ "conflicts": [],
+ "offers_without_end": [],
+ "follow_ups": [],
+ "ignored_instructions": []
+}
+```
