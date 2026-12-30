@@ -1,0 +1,24 @@
+{
+  "name": "accelsmith-site-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads a website and reports what to correct for search engines, answer engines and AI assistants. Works together with the website builder. Runs on your own computer.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "practice": "node scripts/practice.mjs",
+    "backup": "node scripts/backup.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "jszip": "^3.10.2",
+    "parse5": "^8.1.1",
+    "pdf-lib": "^1.17.1",
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": { "jsdom": "^31.3.0", "pdfjs-dist": "^6.5.438" }
+}
