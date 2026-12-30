@@ -2,7 +2,7 @@
 
 State: 30 December 2026. All tests use the invented salon of the question bank.
 
-## Tested by automatic checks (68, on Node 22.24 and on Node 26.15.1, on Linux)
+## Tested by automatic checks (71, on Node 22.24 and on Node 26.15.1, on Linux)
 
 | File | What it proves |
 |---|---|
@@ -20,10 +20,16 @@ Three faults were put into the app on purpose (no passcode, facts not checked, l
 
 Also done: a fresh download from GitHub was installed and started. The parts for Windows were loaded and are complete. Every screen and the practice site were looked at as pictures.
 
+## Tested on a Windows laptop, in Chrome
+
+- `start.bat`, the first start, `practice.bat` and step 6 work (30 December 2026).
+- The 8 pages of the practice site were measured there at 360 to 1920 pixels: none has a sideways scrollbar.
+- Two faults were found there and corrected afterwards: the three previews in step 6 were wider than the page, and the first screen of the website was taller than the window. The corrected version was laid out with a page printer: 32 combinations of first screen and typeface at 6 window sizes, and 16 screens of the app at 8 widths. It has not been seen in Chrome yet.
+
 ## Not tested
 
-- On a Windows laptop. The .bat files were written for it, but could not be run here.
-- In a real browser (Chrome, Edge, Safari) and on a real phone. The pictures came from a page printer that does not run scripts. Use "Measure every page now" in step 6, and WM-07.
+- On Windows: `start-wifi.bat`, `backup.bat` and steps 1 to 5, 7 and 8 in full.
+- In Edge, Safari and Firefox, and on a real phone. Use "Measure every page now" in step 6, and WM-07.
 - With a real AI chat. The three replies of the practice client were written for the test.
 - With a real, paid AI key.
 - On a real host: `.htaccess`, email through a real mail server, listing in search engines. That is what WM-13 to WM-17 are for.

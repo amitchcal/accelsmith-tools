@@ -32,23 +32,44 @@
     setTimeout(look, gap);
   });
 
-  /* the site at three widths */
-  var pick = d.getElementById('page-pick'), base = pick && pick.dataset.base;
-  function fit() { all('.frame').forEach(function (f) { var w = +f.dataset.w, i = f.querySelector('iframe'), shown = Math.min(w, +f.dataset.show), k = shown / w, h = 1500; i.style.width = w + 'px'; i.style.height = h + 'px'; i.style.transform = 'scale(' + k + ')'; f.style.width = shown + 'px'; f.style.height = Math.min(h * k, 720) + 'px'; }); }
-  if (pick) { fit(); pick.addEventListener('change', function () { all('.frame iframe').forEach(function (i) { i.src = base + pick.value.slice(1); }); }); }
+  /* the site at three widths, made smaller so that everything fits the row. The page inside has no scrollbar: it would take width away */
+  var pick = d.getElementById('page-pick'), base = pick && pick.dataset.base, views = d.querySelector('.views');
+  function fit() {
+    var room = views.clientWidth - 1, mode = views.dataset.mode || 'all', figs = all('figure', views), row = mode === 'all' && room >= 700, gap = 18, tall = Math.round(Math.max(420, Math.min(960, window.innerHeight * 0.78)));
+    figs.forEach(function (f) { f.hidden = mode !== 'all' && f.dataset.w !== mode; });
+    figs.forEach(function (f) {
+      var w = +f.dataset.w, share = { 360: 0.22, 768: 0.31, 1280: 0.47 }[w], shown = Math.floor(Math.min(w + 2, row ? (room - 2 * gap) * share : room)), k = (shown - 2) / w, box = f.querySelector('.frame'), i = f.querySelector('iframe');
+      if (shown < 40) return;
+      box.style.width = shown + 'px'; box.style.height = tall + 'px'; i.style.width = w + 'px'; i.style.height = Math.ceil((tall - 2) / k) + 'px'; i.style.transform = 'scale(' + k + ')';
+    });
+  }
+  function bare(i) { try { var x = i.contentDocument, s = x.createElement('style'); s.textContent = 'html{scrollbar-width:none!important}html::-webkit-scrollbar{display:none}'; x.head.appendChild(s); } catch (e) { /* another site was opened inside */ } }
+  if (pick && views) {
+    fit(); window.addEventListener('resize', fit); if (window.ResizeObserver) { var last = 0; new ResizeObserver(function () { if (views.clientWidth !== last) { last = views.clientWidth; fit(); } }).observe(views); }
+    all('iframe', views).forEach(function (i) { i.addEventListener('load', function () { bare(i); }); bare(i); });
+    all('[data-mode]').forEach(function (b) { if (b === views) return; b.addEventListener('click', function () { views.dataset.mode = b.dataset.mode; all('.modes [data-mode]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); fit(); }); });
+    pick.addEventListener('change', function () { var to = base + pick.value.slice(1); all('iframe', views).forEach(function (i) { i.src = to; }); d.getElementById('page-open').href = to; });
+  }
 
-  /* measuring: every page is opened once at each width, in this browser */
+  /* measuring: every page is opened once at each width, in this browser, three at a time.
+     1093 and 911 are a 1366 screen at 125% and 150%; 1536 and 1280 are a 1920 screen at the same settings. The heights are what the browser leaves there */
   var go = d.getElementById('measure');
   if (go) go.addEventListener('click', async function () {
-    var pages = JSON.parse(go.dataset.pages), widths = [360, 768, 1280], faults = [], said = d.getElementById('measured'), n = 0, box = d.createElement('div');
-    box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:fixed;left:-5000px;top:0;width:1300px;height:900px;overflow:hidden'; d.body.appendChild(box); go.disabled = true;
-    for (var w of widths) for (var p of pages) {
-      said.textContent = 'Looking at page ' + (++n) + ' of ' + pages.length * widths.length;
-      var f = d.createElement('iframe'); f.tabIndex = -1; f.style.cssText = 'border:0;width:' + w + 'px;height:800px'; box.appendChild(f);
-      var got = await new Promise(function (ok) { var t = setTimeout(function () { off(); ok([{ what: 'The page did not finish loading' }]); }, 20000), on = function (e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.measured) { off(); ok(e.data.measured); } }, off = function () { clearTimeout(t); window.removeEventListener('message', on); }; window.addEventListener('message', on); f.src = go.dataset.base + p.slice(1) + '?measure=1'; });
-      got.forEach(function (x) { faults.push({ page: p, width: w, what: x.what }); }); f.remove();
+    var pages = JSON.parse(go.dataset.pages), sizes = [[360, 640], [768, 950], [911, 400], [1093, 500], [1280, 551], [1366, 633], [1536, 730], [1920, 950]], widths = sizes.map(function (x) { return x[0]; }), faults = [], said = d.getElementById('measured'), n = 0, box = d.createElement('div'), jobs = [];
+    box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'position:fixed;left:-9000px;top:0;width:1920px;height:950px;overflow:hidden'; d.body.appendChild(box); go.disabled = true;
+    sizes.forEach(function (z) { pages.forEach(function (p) { jobs.push([z[0], p, z[1]]); }); });
+    var all_ = jobs.length, run = async function () {
+      for (var j = jobs.shift(); j; j = jobs.shift()) {
+        var w = j[0], p = j[1], got = await one(w, p, j[2]); said.textContent = 'Looked at ' + (++n) + ' of ' + all_;
+        got.forEach(function (x) { faults.push({ page: p, width: w, what: x.what }); });
+      }
+    };
+    function one(w, p, h) {
+      var f = d.createElement('iframe'); f.tabIndex = -1; f.style.cssText = 'position:absolute;left:0;top:0;border:0;width:' + w + 'px;height:' + h + 'px'; box.appendChild(f);
+      return new Promise(function (ok) { var t = setTimeout(function () { off([{ what: 'The page did not finish loading' }]); }, 20000), on = function (e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.measured) off(e.data.measured); }, off = function (v) { clearTimeout(t); window.removeEventListener('message', on); f.remove(); ok(v); }; window.addEventListener('message', on); f.src = go.dataset.base + p.slice(1) + '?measure=1'; });
     }
-    box.remove();
-    fetch(go.dataset.to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pages: pages.length, faults: faults }) }).then(function (r) { if (r.ok) location.reload(); else said.textContent = 'The result could not be saved.'; });
+    said.textContent = 'Looking at ' + pages.length + ' pages at ' + widths.length + ' widths'; await Promise.all([run(), run(), run()]);
+    box.remove(); faults.sort(function (a, b) { return a.page < b.page ? -1 : a.page > b.page ? 1 : a.width - b.width; });
+    fetch(go.dataset.to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pages: pages.length, widths: widths, faults: faults }) }).then(function (r) { if (r.ok) location.reload(); else said.textContent = 'The result could not be saved.'; });
   });
 })();

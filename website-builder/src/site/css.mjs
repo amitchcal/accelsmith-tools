@@ -45,12 +45,12 @@ a{color:var(--main);text-underline-offset:.18em;text-decoration-thickness:1px}a:
 .confirm{background:#ffe9a8;color:#3a2a00;padding:.05em .4em;border-radius:3px;font-weight:600}
 /* head */
 .top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.brand{font-family:var(--head);font-weight:var(--weight);font-size:1.3rem;line-height:1.15;letter-spacing:var(--track);color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;max-width:62vw}.brand img{max-height:52px;width:auto}
+.top .wrap{display:flex;align-items:center;gap:12px clamp(12px,2.4vw,28px);flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-family:var(--head);font-weight:var(--weight);font-size:1.3rem;line-height:1.15;letter-spacing:var(--track);color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;max-width:62%}.brand img{max-height:52px;width:auto}
 .menu{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;margin:0;padding:0}.menu a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:1rem}.menu a:hover{color:var(--main)}.menu a[aria-current]{color:var(--main);box-shadow:inset 0 -2px 0 var(--second)}
 .menu-button{display:none}
 @media(max-width:900px){.js .menu-button{display:inline-flex}.js .top nav{display:none;order:9;width:100%}.js .top nav.open{display:block}.js .menu{flex-direction:column}.js .menu li+li{border-top:1px solid var(--line)}.js .menu a[aria-current]{box-shadow:none;font-weight:600}}
-@media(max-width:560px){.top .act{display:none}}
+@media(max-width:560px){.top .act{display:none}.brand{font-size:1.2rem}}
 /* first screen */
 .hero{padding:clamp(40px,6vw,88px) 0 clamp(48px,7vw,96px)}.hero .sub{font:400 clamp(1.15rem,1.05rem + .4vw,1.4rem)/1.4 var(--body);letter-spacing:0;margin-top:20px;color:var(--ink);text-wrap:pretty}
 .hero .lead{margin-top:16px;color:var(--soft)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -61,6 +61,9 @@ a{color:var(--main);text-underline-offset:.18em;text-decoration-thickness:1px}a:
 .keys{margin:0;border-top:1px solid var(--on-deep-soft)}.keys div{padding:14px 0;border-bottom:1px solid var(--on-deep-soft)}.keys dt{color:var(--on-deep-soft);font-size:.95rem}.keys dd{margin:2px 0 0;font-size:1.1rem}.keys a{color:var(--on-deep)}
 .hero-d{padding:0;background:var(--main)}.hero-d .wrap{position:relative;padding-top:clamp(180px,30vw,240px);padding-bottom:clamp(28px,5vw,72px)}.hero-d .art{position:absolute;inset:0;border-radius:0}.hero-d{position:relative}.hero-d .frame{position:relative;background:var(--bg);padding:clamp(24px,4vw,56px);max-width:760px;border-radius:var(--r)}
 @media(min-width:900px){.hero-a .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,88px)}.hero-a .art{aspect-ratio:4/5}.hero-b .words{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.hero-b .art{aspect-ratio:21/8}.hero-c .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:80px;align-items:end}.hero-d .wrap{padding-top:72px;padding-bottom:72px}}
+/* low windows (a laptop at 125% or 150%): headline, one line and the main button stand on the first screen */
+@media(min-width:760px) and (max-height:800px){.top .wrap{padding-top:6px;padding-bottom:6px}.hero{padding:clamp(20px,4.4vh,40px) 0 clamp(24px,5vh,48px)}.hero .display{font-size:clamp(2rem,min(1.2rem + 2.4vw,8vh),3.6rem)}.hero .sub{font-size:1.15rem;margin-top:12px}.hero .lead{margin-top:10px}.hero .actions{margin-top:18px}.hero-a .art{aspect-ratio:auto;height:clamp(230px,calc(100vh - 150px),540px)}.hero-b .art{margin-top:24px}.hero-c,.hero-d{padding:0}.hero-c .wrap,.hero-d .wrap{padding-top:clamp(20px,4.4vh,40px);padding-bottom:clamp(24px,5vh,48px)}.hero-d .frame{padding:clamp(20px,4vh,40px)}}
+@media(max-width:759px) and (max-height:740px){.hero{padding-top:28px}.hero-c{padding-top:0}.hero-c .wrap{padding-top:32px}.hero-d{padding-top:0}.hero-d .wrap{padding-top:36px;padding-bottom:28px}.hero-d .frame{padding:20px}}
 .pagehead{padding:clamp(40px,6vw,80px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}.pagehead h1{max-width:20ch}.pagehead .lead{margin-top:18px;font-size:1.15rem;color:var(--soft)}
 .crumbs{font-size:.95rem;color:var(--soft);margin-bottom:14px}.crumbs a{color:var(--soft)}
 /* sections */
