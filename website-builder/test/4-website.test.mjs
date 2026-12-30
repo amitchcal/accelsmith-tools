@@ -56,6 +56,13 @@ test('all looks: every colour set, font pair, first screen, drawing and section 
   const keys = Object.keys(COLOUR_SETS), fonts = Object.keys(FONT_PAIRS), heroes = Object.keys(HEROES), motifs = Object.keys(MOTIFS);
   for (let k = 0; k < 8; k++) { const i = await W.siteInput(id); i.look = { colour_set: keys[k], font_pair: fonts[k], hero: heroes[k % 4], motif: motifs[k] }; for (const p of i.content.pages) for (const s of p.sections) s.layout = 'abc'[k % 3]; const r = await renderSite(i); assert.deepEqual(checkSite(r.files, i.look, i.business.domain), [], keys[k]); }
 });
+test('no part of a site takes the full window width with the scrollbar, and every first screen has its form for low windows', async () => {
+  const { siteCss } = await import('../src/site/css.mjs');
+  for (const hero of Object.keys(HEROES)) for (const font_pair of Object.keys(FONT_PAIRS)) {
+    const css = siteCss({ colour_set: Object.keys(COLOUR_SETS)[0], font_pair, hero, motif: 'petal' }); assert.doesNotMatch(css, /width:\s*(calc\()?100vw|white-space:nowrap[^}]*}\s*(p|h\d)|overflow-x:hidden/);
+    const low = /@media\(min-width:760px\) and \(max-height:800px\)\{(.*)\}\n/.exec(css)[1]; assert.match(low, /\.hero \.display\{font-size:[^}]*vh/); assert.match(low, { a: /\.hero-a \.art\{[^}]*100vh/, b: /\.hero-b \.art\{margin-top/, c: /\.hero-c \.wrap,/, d: /\.hero-d \.frame\{/ }[hero]);
+  }
+});
 test('the preview zip opens from a folder: links end in index.html and the form is marked as a test', async () => {
   const z = await JSZip.loadAsync(await W.previewZip(id, build.number)), h = await z.file('about/index.html').async('string');
   assert.match(h, /href="\.\.\/index\.html"/); assert.match(h, /href="\.\.\/bridal\/index\.html"/); assert.match(await z.file('contact/index.html').async('string'), /data-test/); assert.equal(z.file('contact.php'), null);

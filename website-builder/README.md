@@ -32,7 +32,7 @@ Leave the black window open while you work. To stop the app, close that window.
 ## 3. Look at the finished example
 
 1. Double-click **practice.bat**. It puts an invented salon into the app, "Practice: Kumudini Lane Salon", finished up to the first version of its website.
-2. In the app, open that client and go to step 6. You see the site at three widths. Press "Measure every page now".
+2. In the app, open that client and go to step 6. You see the site at three widths; "Phone", "Tablet" and "Computer" show one of them larger. Press "Measure every page now": it opens every page at eight window sizes, from 360 to 1920 pixels, and names what does not fit.
 
 ## 4. The eight steps
 

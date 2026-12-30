@@ -77,3 +77,22 @@ test('page scripts: measuring reports a script error and a missing picture to th
   const got = []; const w = await run('<p>Hello</p><img src="missing.png">', 'measure.js', 'http://localhost/p/1/site/1/', (x) => { x.parent = x; x.addEventListener('message', (e) => got.push(e.data)); const i = x.document.images[0]; Object.defineProperty(i, 'complete', { value: true }); });
   w.dispatchEvent(new w.ErrorEvent('error', { message: 'boom' })); w.dispatchEvent(new w.Event('load')); await new Promise((r) => setTimeout(r, 900)); assert.ok(got[0]?.measured.some((x) => /Script error: boom/.test(x.what))); assert.ok(got[0].measured.some((x) => /does not load/.test(x.what)));
 });
+test('page scripts: the three previews always fit the row, and the page inside loses no width to a scrollbar', async () => {
+  const views = [360, 768, 1280].map((w) => `<figure data-w="${w}"><div class="frame"><iframe title="x"></iframe></div></figure>`).join(''), modes = ['all', '360', '768', '1280'].map((m) => `<button type="button" data-mode="${m}">${m}</button>`).join('');
+  for (const room of [300, 560, 720, 907, 1194, 1600]) {
+    const w = await run(`<select id="page-pick" data-base="/p/1/site/1/"><option value="/">Home</option><option value="/about/">About</option></select><div class="modes">${modes}<a id="page-open"></a></div><div class="views">${views}</div>`, 'app.js', 'http://localhost/p/1/s/6', (x) => Object.defineProperty(x.document.querySelector('.views'), 'clientWidth', { value: room }));
+    const d = w.document, seen = () => [...d.querySelectorAll('figure')].filter((f) => !f.hidden), wide = (f) => parseFloat(f.querySelector('.frame').style.width);
+    const sum = seen().reduce((n, f) => n + wide(f), 0) + 2 * 18; if (room >= 720) assert.ok(sum <= room, `${sum} in ${room}`); for (const f of seen()) assert.ok(wide(f) <= room);
+    for (const m of ['360', '768', '1280']) { d.querySelector(`button[data-mode="${m}"]`).click(); assert.deepEqual(seen().map((f) => f.dataset.w), [m]); assert.ok(wide(seen()[0]) <= room); const i = seen()[0].querySelector('iframe'), k = Number(/scale\(([\d.]+)\)/.exec(i.style.transform)[1]); assert.equal(i.style.width, `${m}px`); assert.ok(k <= 1 && Number(m) * k <= room); assert.match(i.contentDocument.head.textContent, /scrollbar-width:none/); }
+    d.querySelector('button[data-mode="all"]').click(); assert.equal(seen().length, 3); d.querySelector('select').value = '/about/'; d.querySelector('select').dispatchEvent(new w.Event('change')); assert.match(d.querySelector('#page-open').href, /site\/1\/about\/$/);
+  }
+});
+test('page scripts: measuring names what makes a page too wide, a scrollbar inside the page, and a button below the first screen', async () => {
+  const got = [], w = await run('<div class="hero"><a class="btn" href="#">Write to us</a></div><div class="band"><p>Hello</p></div><div class="inner" style="overflow-x:auto">Table</div>', 'measure.js', 'http://localhost/p/1/site/1/', (x) => {
+    x.parent = x; x.addEventListener('message', (e) => got.push(e.data)); const put = (o, k, v) => Object.defineProperty(o, k, { value: v, configurable: true }), box = (l, t, r, b) => () => ({ left: l, top: t, right: r, bottom: b, width: r - l, height: b - t });
+    put(x, 'innerWidth', 1280); put(x, 'innerHeight', 551); put(x.document.documentElement, 'clientWidth', 1263); put(x.document.documentElement, 'scrollWidth', 1280);
+    const q = (s) => x.document.querySelector(s); q('.hero').getBoundingClientRect = box(0, 0, 1263, 700); q('.btn').getBoundingClientRect = box(40, 600, 200, 648); q('.band').getBoundingClientRect = box(0, 700, 1280, 800); q('.band p').getBoundingClientRect = box(20, 710, 300, 740); q('.inner').getBoundingClientRect = box(0, 800, 1263, 900); put(q('.inner'), 'scrollWidth', 1500); put(q('.inner'), 'clientWidth', 1263);
+  });
+  assert.match([...w.document.querySelectorAll('style')].at(-1).textContent, /overflow-y:scroll.*width:17px/); w.dispatchEvent(new w.Event('load')); await new Promise((r) => setTimeout(r, 900)); const all = got[0].measured.map((x) => x.what).join('\n');
+  assert.match(all, /sideways scrollbar, it is 17 pixels too wide, because of <div band>/); assert.match(all, /own sideways scrollbar: <div inner>/); assert.match(all, /below the edge of a window 1280 by 551/);
+});

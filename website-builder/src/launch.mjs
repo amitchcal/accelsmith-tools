@@ -13,6 +13,8 @@ import { approvals, buildFiles, buildOf, contentFaults, contentOf, factsOf, imag
 import { auditState, lastResult } from './audit.mjs';
 import { checkById } from './checks-data.mjs';
 
+/** Which window widths a measurement looked at, in words. Builds measured before 30 December 2026 have three and no list. */
+export const seenAt = (m) => (m.widths?.length ? `${m.widths.length} window widths from ${Math.min(...m.widths)} to ${Math.max(...m.widths)} pixels, with a scrollbar as on Windows` : '360, 768 and 1280 pixels');
 export const HAND = JSON.parse(fs.readFileSync(path.join(ASSETS, 'data', 'hand-tests.json'), 'utf8'));
 export const handOf = (step) => HAND.filter((h) => h.step === step);
 export function fill(id, text) { const b = factsOf(id)?.business || {}, n = buildOf(id)?.name || 'build number'; return text.replaceAll('{domain}', b.domain || 'your-domain').replaceAll('{number}', n); }
@@ -75,7 +77,7 @@ export async function reportPdf(id) {
   await k.h('Audit'); const a = lastResult(id); if (!a) await k.p('No audit has been made.'); else { const x = a.data.result.scores; await k.p(`Last result for ${a.data.build_name}: search engines ${x.seo ?? 'not judged'}, answers ${x.aeo ?? 'not judged'}, AI assistants ${x.geo ?? 'not judged'}. Decision: ${a.data.decision?.decision}. ${a.data.decision?.reason || ''}`); await k.p('The scores measure technical signals. They do not promise rankings, visits or mentions by AI assistants.', { soft: true }); }
   const acc = Object.entries(l.accepted); if (acc.length) { await k.p('Accepted as they are:', { bold: true }); for (const [i, r] of acc) await k.li(`${checkById.get(i)?.title || i}: ${r}`); }
   await k.h('Tests by hand'); for (const h of HAND) { const r = p.data.hands[h.id]; await k.li(`${h.id} ${h.title}: ${r ? `${{ done: 'done', pass: 'passed', fail: 'FAILED', skip: 'not needed' }[r.result] || r.result}, ${when(r.date)}${r.note ? `. ${r.note}` : ''}` : 'open'}`); }
-  await k.h('Measured in the browser'); await k.p(b.measured ? `${b.measured.pages} pages at 360, 768 and 1280 pixels: ${b.measured.faults.length ? `${b.measured.faults.length} points found` : 'no fault found'}.` : 'Not measured for this build. See WM-07.'); await k.p('Speed (Lighthouse): not measured by this app. See WM-15.');
+  await k.h('Measured in the browser'); await k.p(b.measured ? `${b.measured.pages} pages at ${seenAt(b.measured)}: ${b.measured.faults.length ? `${b.measured.faults.length} points found` : 'no fault found'}.` : 'Not measured for this build. See WM-07.'); await k.p('Speed (Lighthouse): not measured by this app. See WM-15.');
   await k.h('Review points'); const rp = rows(id, 'review_point'); if (!rp.length) await k.p('None.'); for (const r of rp) await k.li(`Round ${r.data.round}, ${r.data.page}: ${r.data.want} (${r.data.state})`);
   await k.h('For later'); const c = contentOf(id), lt = c.later || []; if (!lt.length) await k.p('Nothing noted.'); for (const x of lt) await k.li(typeof x === 'string' ? x : x.what || x.wish || JSON.stringify(x));
   await k.h('Renewals'); await k.p(`Domain: ${p.data.renewals?.domain || 'not noted'}. Hosting: ${p.data.renewals?.hosting || 'not noted'}.`);
