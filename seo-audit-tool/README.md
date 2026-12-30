@@ -41,7 +41,7 @@ Leave the black window open while you work. To stop the app, close that window. 
 
 | Step | You do | The app does |
 |---|---|---|
-| 1. The site | Enter the address, or add a zip of a site that is not online | Refuses private addresses |
+| 1. The site | Say whether you have access to the site, enter the address, or add a zip of a site that is not online | Refuses private addresses |
 | 2. Reading the pages | Wait. You may close the page | Reads at most one page a second and keeps to robots.txt |
 | 3. Automatic checks | Look | Runs 59 checks with fixed rules |
 | 4. Checks that need reading | Copy the prompt into your AI chat, paste the reply | Compares every quote with the page |
@@ -52,7 +52,22 @@ Leave the black window open while you work. To stop the app, close that window. 
 | 9. AI assistants | Ask ten questions in at least two assistants | Counts how often the business was named |
 | 10. Report | Send the PDF | Writes the report for the client with your name and logo |
 
-## 5. Link it to the website builder (once)
+## 5. Check a site you have no access to
+
+This is the normal choice in step 1: **I have no access to this site**. It is meant for sites of people you know, of prospects, and of anybody else.
+
+- **You need nothing secret.** No password, no DNS, no hosting panel, no Search Console, no analytics. Never ask for them, and do not take them if somebody offers.
+- **The app reads public pages only**, one a second, keeps to robots.txt, changes nothing and sends no form.
+- **It does not guess.** What only the owner can settle is shown in step 5 under "Not checked from outside". It does not count in the scores, and the report asks the owner.
+- **Names of AI crawlers are not used** on a site that is not yours. One check needs that: whether the web host turns AI tools away. Tick the box in step 1 only when the owner has agreed.
+- **All ten steps work.** Step 7, "Check again", is only for later, when the owner says that corrections are online. In step 8, each test says which part needs no access.
+- **The report** begins with what it is and how to use it, lists what only the owner can do or confirm, and says what a check from outside cannot show.
+
+Tell the owner before you do more than one check.
+
+For your own site, or a client's site that you look after, choose **I run this site or have access**.
+
+## 6. Link it to the website builder (once)
 
 Both apps must be running.
 
@@ -64,7 +79,7 @@ From then on, step 7 of the builder starts the audit, and this app reads the bui
 
 Without the link the same works by file: the builder's step 7 gives you the files, and "Import a request" takes them here.
 
-## 6. Keep your work safe
+## 7. Keep your work safe
 
 - The app itself is in this GitHub repository. It can always be loaded again.
 - Your sites and results are **not** on GitHub, because this repository is public. They are only in the folder `data`.
@@ -73,7 +88,7 @@ Without the link the same works by file: the builder's step 7 gives you the file
 
 **update.bat** gets the newest version of all tools in this repository. It does not touch your sites and results.
 
-## 7. If something does not work
+## 8. If something does not work
 
 | What you see | What to do |
 |---|---|
@@ -84,9 +99,8 @@ Without the link the same works by file: the builder's step 7 gives you the file
 | "The site turned us away" | Open the site in your own browser. If it opens there, its firewall blocks the app. Step 2 says what to do |
 | The builder says that the live domain is missing | Enter the domain of the website in the builder first (step 3 there) |
 
-## 8. Good to know
+## 9. Good to know
 
-- **Only sites you may check.** For a site that is not yours, check only public pages, and tell the owner before you do more than one check.
 - **Ways to do the 12 reading checks:** Paste uses the AI chat you already have, at no extra cost. Automatic uses your own paid key, shows the price before each run, keeps a monthly limit, and is off. You can also judge by hand, or leave them out.
 - **The scores** measure technical signals. They do not promise rankings, visits or mentions.
 - **Sending a report:** the app runs on your laptop, so send the PDF. A secret address works only when the app runs on a server.

@@ -11,6 +11,7 @@ import { compare, decide } from './compare.mjs';
 import { asAnswer, checkReply, correction, prompt, withoutBasis } from './reading.mjs';
 import { overLimit, paidCall, ready } from './auto.mjs';
 import { speedOf } from './psi.mjs';
+import { settleOutside } from './access.mjs';
 
 export const crawlers = () => setting('crawlers') || CHECKS.ai_crawlers;
 export const STATES = { queued: 'Waiting for its turn', reading: 'Reading the site', checking: 'Running the checks', needs_reading: 'Waits for the checks that need reading', done: 'Finished', partial: 'Stopped early', failed: 'Not finished' };
@@ -21,12 +22,12 @@ export const stop = (run) => stops.add(run);
 
 /* ---------- start ---------- */
 /** request must have passed readRequest or come from the screen. The same request_id gives the same run. */
-export async function begin(request, { zip = null, zipName = '', limit = setting('page_limit'), siteId = null, via = 'screen', place = '' } = {}) {
+export async function begin(request, { zip = null, zipName = '', limit = setting('page_limit'), siteId = null, via = 'screen', place = '', access = 'owner', consent = false, wish = null } = {}) {
   const known = auditByRequest(request.request_id); if (known) return known; if (!request.address && !zip) throw Object.assign(new Error('This request names no address. Add the zip of the site.'), { status: 400 }); if (zip) await openZip(zip); // refuses a bad zip before anything is stored
   const s = siteId ? site(siteId) : siteByKey(request.project_key) || createSite({ name: request.site_name, domain: request.live_domain, place, from_builder: via !== 'screen' }, request.project_key);
   let mode = request.review_mode; if (via === 'link' && mode === 'api' && (!setting('link_api') || ready().length)) mode = 'paste';
   const all = audits(s.id), last = all.filter((a) => a.state === 'done').at(-1), prev = request.previous_run_id ? all.find((a) => a.run_id === request.previous_run_id) : null, same = prev && prev.state === 'done' && prev.data.request.environment === request.environment && prev.data.review_mode === mode;
-  const a = createAudit(s.id, request.request_id, { request, review_mode: mode, limit: Math.min(200, Math.max(10, Number(limit) || 50)), via, place: place || s.data.place || '', previous: same ? prev.run_id : null, new_series: !!last && !same, round: same ? (prev.data.round || 0) + 1 : 0, zip: null });
+  const a = createAudit(s.id, request.request_id, { request, review_mode: mode, limit: Math.min(200, Math.max(10, Number(limit) || 50)), via, access, consent, wish, place: place || s.data.place || '', previous: same ? prev.run_id : null, new_series: !!last && !same, round: same ? (prev.data.round || 0) + 1 : 0, zip: null });
   if (zip) { const id = addFile(s.id, a.run_id, 'zip', zipName || 'site.zip', zip); changeAudit(a.run_id, (d) => { d.zip = id; }); }
   changeSite(s.id, (d) => { d.name = request.site_name; d.domain = request.live_domain; if (via !== 'screen') d.from_builder = true; if (place) d.place = place; }); wake(); return audit(a.run_id);
 }
@@ -42,7 +43,7 @@ async function runOne(a) {
   const run = a.run_id, q = a.data.request; changeAudit(run, () => {}, 'reading'); progress.set(run, { pages: 0, now: 'robots.txt' });
   try {
     let n = 0; const reader = a.data.zip ? new ZipReader(await openZip(fileBytes(file(a.site_id, a.data.zip))), q.live_domain) : new Reader({ home: q.address, stopped: () => stops.has(run) });
-    const model = await crawl({ request: q, reader, zip: !!a.data.zip, limit: a.data.limit, probes: q.environment === 'live' ? crawlers().filter((c) => c.probe).map((c) => c.name) : [], tell: (t) => progress.set(run, { pages: t.pages ?? progress.get(run)?.pages ?? 0, now: t.now }), save: (p) => savePage(run, ++n, p) });
+    const model = await crawl({ request: q, reader, zip: !!a.data.zip, limit: a.data.limit, probes: q.environment === 'live' && (a.data.access !== 'outside' || a.data.consent) ? crawlers().filter((c) => c.probe).map((c) => c.name) : [], tell: (t) => progress.set(run, { pages: t.pages ?? progress.get(run)?.pages ?? 0, now: t.now }), save: (p) => savePage(run, ++n, p) });
     if (q.environment === 'live' && !a.data.zip && setting('psi_key') && model.state === 'done') { progress.set(run, { pages: model.pages_read, now: 'speed, at PageSpeed Insights' }); const l = pages(run).filter((p) => p.kind === 'page'), s = view({ model, pages: l, request: q }), more = s.pages.find((p) => p.type === 'service'); try { model.speed = { pages: [] }; for (const p of [s.homePage, more].filter(Boolean)) model.speed.pages.push(await speedOf(s.model.place.origin + p.path, p.path)); } catch (e) { model.speed = { error: e.message }; } }
     changeAudit(run, (d) => { d.model = model; d.message = model.message; }, 'checking'); progress.set(run, { pages: model.pages_read, now: 'checks' }); rejudge(run);
     const way = a.data.review_mode, end = model.state !== 'done' ? model.state : way === 'rules' ? 'done' : 'needs_reading'; if (end === 'needs_reading') changeAudit(run, (d) => { d.reading = { ...withoutBasis(q) }; });
@@ -57,7 +58,7 @@ export const viewOf = (a) => view({ model: a.data.model, pages: pages(a.run_id),
 /** Runs the rule checks again over the kept pages, for example after a page type was corrected. */
 export function rejudge(run) {
   const a = audit(run), l = pages(run); if (!l.length && a.data.model.state !== 'failed') throw new Error('The copies of these pages were deleted after 90 days. Please make a new check.');
-  const j = judge({ model: a.data.model, pages: l, request: a.data.request, types: a.data.types, crawlers: crawlers(), today: new Date(a.at) }); changeAudit(run, (d) => { d.rule_findings = j.findings; d.page_types = Object.fromEntries(j.view.pages.map((p) => [p.path, p.type])); d.titles = Object.fromEntries(j.view.pages.map((p) => [p.path, p.title])); d.home = j.view.home; d.rule_ignored = j.ignored; }); return settle(run);
+  const j = judge({ model: a.data.model, pages: l, request: a.data.request, types: a.data.types, crawlers: crawlers(), today: new Date(a.at) }); changeAudit(run, (d) => { d.rule_findings = j.findings.map((f) => settleOutside(f, d)); d.page_types = Object.fromEntries(j.view.pages.map((p) => [p.path, p.type])); d.titles = Object.fromEntries(j.view.pages.map((p) => [p.path, p.title])); d.home = j.view.home; d.rule_ignored = j.ignored; }); return settle(run);
 }
 /** Puts rule checks, reading checks and tests by hand together, works out scores, comparison and decision. Called after every change. */
 export function settle(run) {

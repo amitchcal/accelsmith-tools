@@ -1,0 +1,225 @@
+{
+ "SEO-CRAWL-ROBOTS": {
+  "title": "Search engines are told to stay out"
+ },
+ "SEO-CRAWL-SITEMAP-MISSING": {
+  "title": "There is no list of your pages for search engines (sitemap)"
+ },
+ "SEO-CRAWL-SITEMAP-INVALID": {
+  "title": "The list of your pages for search engines (sitemap) cannot be read"
+ },
+ "SEO-CRAWL-SITEMAP-COVERAGE": {
+  "title": "The list of your pages for search engines (sitemap) is not complete or not right"
+ },
+ "SEO-CRAWL-STATUS": {
+  "title": "Some pages show an error"
+ },
+ "SEO-CRAWL-BROKEN-LINKS": {
+  "title": "Some links on your site lead nowhere"
+ },
+ "SEO-CRAWL-REDIRECT-CHAINS": {
+  "title": "Some old addresses take several jumps to reach the page"
+ },
+ "SEO-CRAWL-TEMP-REDIRECTS": {
+  "title": "Some pages have moved, but only “for the time being”"
+ },
+ "SEO-CRAWL-LINKS-TO-REDIRECTS": {
+  "title": "Some links use an old address and take a detour"
+ },
+ "SEO-CRAWL-CANONICAL": {
+  "title": "Some pages do not say which address is the right one (canonical tag)"
+ },
+ "SEO-CRAWL-NOINDEX": {
+  "title": "Some pages ask search engines not to list them",
+  "fix": "If the page should be found, remove the noindex tag from its code."
+ },
+ "SEO-CRAWL-ORPHANS": {
+  "title": "Some pages are not linked from anywhere on your site"
+ },
+ "SEO-CRAWL-DUPLICATES": {
+  "title": "Some pages are nearly the same"
+ },
+ "SEO-CRAWL-SOFT404": {
+  "title": "Addresses that do not exist show a normal page instead of an error"
+ },
+ "SEO-CRAWL-META-REFRESH": {
+  "title": "Some pages send the visitor on after a delay"
+ },
+ "SEO-ONPAGE-TITLE-MISSING": {
+  "title": "Some pages have no title for the search results"
+ },
+ "SEO-ONPAGE-TITLE-DUP": {
+  "title": "Several pages have the same title in the search results"
+ },
+ "SEO-ONPAGE-TITLE-LENGTH": {
+  "title": "Some titles for the search results are too long or too short"
+ },
+ "SEO-ONPAGE-DESC-MISSING": {
+  "title": "Some pages have no short description for the search results"
+ },
+ "SEO-ONPAGE-DESC-DUP": {
+  "title": "Several pages have the same description in the search results"
+ },
+ "SEO-ONPAGE-DESC-LENGTH": {
+  "title": "Some descriptions for the search results are too long or too short"
+ },
+ "SEO-ONPAGE-HEADINGS": {
+  "title": "The headings on some pages are out of order"
+ },
+ "SEO-ONPAGE-ALT": {
+  "title": "Some pictures have no description"
+ },
+ "SEO-ONPAGE-INTERNAL-LINKS": {
+  "title": "Some pages are hardly linked, or the links do not say where they lead"
+ },
+ "SEO-ONPAGE-URLS": {
+  "title": "Some page addresses are long or untidy",
+  "fix": "Use short addresses in small letters with hyphens for new pages. If an address that is online changes, the old one must lead to the new one."
+ },
+ "SEO-ONPAGE-HREFLANG": {
+  "title": "The language versions of the site are not connected correctly"
+ },
+ "SEO-ONPAGE-LANG": {
+  "title": "The pages do not say in which language they are written"
+ },
+ "SEO-TECH-CWV": {
+  "title": "The site is slow, or the page jumps while it loads"
+ },
+ "SEO-TECH-MOBILE": {
+  "title": "The pages are not set up correctly for phones"
+ },
+ "SEO-TECH-HTTPS": {
+  "title": "The site can be opened without a secure connection"
+ },
+ "SEO-TECH-MIXED": {
+  "title": "Some parts of the pages load without a secure connection"
+ },
+ "SEO-TECH-HSTS": {
+  "title": "Browsers are not told to use only the secure address"
+ },
+ "SEO-TECH-RENDER-BLOCKING": {
+  "title": "Some files hold up the page before it appears"
+ },
+ "SEO-TECH-PAGE-WEIGHT": {
+  "title": "Some pages are heavy and load slowly on mobile data"
+ },
+ "SEO-SD-ERRORS": {
+  "title": "The data about your business for machines has errors (structured data)",
+  "fix": "Correct the structured data, using confirmed facts only."
+ },
+ "SEO-SD-WARNINGS": {
+  "title": "The data about your business for machines lacks some details (structured data)"
+ },
+ "SEO-SD-NONE": {
+  "title": "There is no data about your business for machines (structured data)"
+ },
+ "SEO-SOCIAL-TAGS": {
+  "title": "A shared link may appear without a title or picture"
+ },
+ "SEO-CONTENT-THIN": {
+  "title": "Some pages say very little",
+  "fix": "Add real detail about this topic, or join the page with another one."
+ },
+ "SEO-CONTENT-KEYWORDS": {
+  "title": "For something people search for, no page fits clearly"
+ },
+ "AEO-ANSWER-QHEADINGS": {
+  "title": "The information pages do not ask the questions your customers ask"
+ },
+ "AEO-ANSWER-DIRECT": {
+  "title": "Some answers come too late in the text"
+ },
+ "AEO-ANSWER-COVERAGE": {
+  "title": "Some common questions are not answered on the site",
+  "fix": "Write a short answer to each missing question."
+ },
+ "AEO-SCHEMA-FAQ": {
+  "title": "Your questions and answers are not marked for machines"
+ },
+ "AEO-SCHEMA-QAPAGE": {
+  "title": "A question page is marked in the wrong way for machines",
+  "fix": "Mark the page as questions with your own answers (FAQ), not as a question page."
+ },
+ "AEO-SCHEMA-HOWTO": {
+  "title": "Steps are not shown as a numbered list"
+ },
+ "AEO-FORMAT-LISTS-TABLES": {
+  "title": "Steps, prices or options are hidden in long text"
+ },
+ "AEO-FORMAT-SUMMARY": {
+  "title": "A long page has no short summary at the top"
+ },
+ "AEO-FORMAT-DEFINITIONS": {
+  "title": "Your main service is not explained in one plain sentence"
+ },
+ "AEO-ENTITY-CLARITY": {
+  "title": "An important page does not say at once who you are, what you offer and where"
+ },
+ "AEO-VOICE-SPEAKABLE": {
+  "title": "News texts are not marked for reading aloud"
+ },
+ "AEO-VOICE-READABILITY": {
+  "title": "Some answers have sentences that are too long to read aloud"
+ },
+ "AEO-LOCAL-NAP": {
+  "title": "Your name, address or phone number is not the same everywhere on the site"
+ },
+ "AEO-LOCAL-SCHEMA": {
+  "title": "The data for map and local results is missing or not complete"
+ },
+ "GEO-ACCESS-AI-SEARCH-BOTS": {
+  "title": "AI search tools are told to stay out"
+ },
+ "GEO-ACCESS-AI-TRAINING-BOTS": {
+  "title": "AI companies may not use the site for training"
+ },
+ "GEO-ACCESS-FIREWALL": {
+  "title": "Your web host turns AI assistants away"
+ },
+ "GEO-ACCESS-LLMSTXT": {
+  "title": "The optional overview file for AI assistants is missing or not complete (llms.txt)"
+ },
+ "GEO-ACCESS-NOJS": {
+  "title": "The main text appears only after a script has run"
+ },
+ "GEO-HTML-SEMANTIC": {
+  "title": "The page code does not mark which part is the main text"
+ },
+ "GEO-CITE-STATS": {
+  "title": "Some figures have no source"
+ },
+ "GEO-CITE-OUTBOUND": {
+  "title": "Articles name no outside sources"
+ },
+ "GEO-CITE-AUTHOR": {
+  "title": "Articles do not say who wrote them"
+ },
+ "GEO-CITE-TRUST-PAGES": {
+  "title": "A page that visitors expect is missing, such as Contact or About",
+  "fix": "Add the missing page, with facts that you confirm."
+ },
+ "GEO-CLAIM-SPECIFICITY": {
+  "title": "Words of praise stand without a fact",
+  "fix": "Replace the words of praise with a fact."
+ },
+ "GEO-CLAIM-FACTS-PAGE": {
+  "title": "No single page states the basic facts about the business"
+ },
+ "GEO-ENTITY-ORG-SCHEMA": {
+  "title": "Machines cannot see who runs the site"
+ },
+ "GEO-ENTITY-NAME": {
+  "title": "Your business name is written in different ways"
+ },
+ "GEO-ENTITY-SAMEAS": {
+  "title": "The site is not connected to your other profiles",
+  "fix": "Link your own Google, LinkedIn or Instagram pages, if you have them."
+ },
+ "GEO-FRESH-DATES": {
+  "title": "Visitors cannot see how current the pages are"
+ },
+ "GEO-FRESH-STALE": {
+  "title": "Some pages have not been updated for more than two years",
+  "fix": "Read the page again and update what has changed."
+ }
+}

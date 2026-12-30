@@ -47,7 +47,7 @@ Leave the black window open while you work. To stop the app, close that window.
 | 7. Audit | Pass the files to the Audit Tool and back, approve changes | Corrects, builds again, says when to stop |
 | 8. Launch | Put the pack on the client's host, do the tests WM-11 to WM-19 | Refuses the pack while anything is open, then makes it |
 
-Step 7 works together with the [SEO audit tool](../seo-audit-tool/) in this repository. Its README, part 5, shows how to link the two once. Without it, press "Go on without an audit for now".
+Step 7 works together with the [SEO audit tool](../seo-audit-tool/) in this repository. Its README, part 6, shows how to link the two once. Without it, press "Go on without an audit for now".
 
 ## 5. Try the whole path yourself with the invented salon
 
