@@ -9,7 +9,7 @@ import { markersIn } from './sitechecks.mjs';
 import { mailSample } from './site/php.mjs';
 import { longDate } from './site/render.mjs';
 import { pdfWriter } from './pdf/tools.mjs';
-import { approvals, buildFiles, buildOf, contentFaults, contentOf, factsOf, images, siteZip, zip } from './work.mjs';
+import { approvals, buildFiles, buildOf, contentFaults, contentOf, factsOf, images, madeFrom, siteZip, zip } from './work.mjs';
 import { auditState, lastResult } from './audit.mjs';
 import { checkById } from './checks-data.mjs';
 
@@ -33,7 +33,7 @@ export function launchBlockers(id) {
   for (const n of used) if (!ok.has(n)) add(`The picture ${n} has no permission or was not received.`, 3);
   for (const x of s.confirm) if (!x.done) add(`Not confirmed by the client: ${x.text}`, 8);
   if (!s.business.domain) add('The domain of the website is not known (J1).', 3);
-  if (b.content !== p.data.current.content || b.look !== p.data.current.look || b.facts !== p.data.current.facts) add('The text, the look or the facts have changed since the last build. Make a new build.', 6);
+  if (b.made_from !== madeFrom(id)) add('The text, the look or the facts have changed since the last build. Make a new build.', 6);
   if (!approvals(id, 'build').some((a) => a.data.build === b.name)) add(`${b.name} has not been approved by the client.`, 6);
   return out;
 }

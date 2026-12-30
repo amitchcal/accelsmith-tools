@@ -82,7 +82,8 @@ export function decide({ result, before = null, round = 0, accepted = {}, accept
 }
 const loop = (p) => ({ round: 0, accepted: {}, accepted_in: {}, outcomes: {}, kept_run: null, left_out: [], ...(p.data.audit || {}) });
 export const auditState = (id) => loop(project(id));
-export const lastAudit = (id) => rows(id, 'audit').at(-1) || null;
+export const lastAudit = (id) => rows(id, 'audit').filter((a) => a.data.state !== 'withdrawn').at(-1) || null;
+export function withdraw(id, rowId) { const a = row(id, rowId); a.data.state = 'withdrawn'; saveRow(id, rowId, a.data); }
 export const lastResult = (id) => rows(id, 'audit').filter((a) => a.data.result).at(-1) || null;
 /** The audit to compare with: the one named as previous, or the last one before this. */
 function beforeOf(id, r) { const all = rows(id, 'audit').filter((a) => a.data.result && a.data.result.status === 'done' && a.id < r.id); return all.find((a) => a.data.result.run_id === r.data.request.previous_run_id)?.data.result || all.at(-1)?.data.result || null; }
@@ -93,7 +94,13 @@ export function takeResult(id, text) {
   if (!a) throw new Error('This result does not answer a request from this project. Download the audit request here first.');
   a.data.result = result; a.data.state = 'answered'; a.data.unknown = unknown; a.data.absent = absent; saveRow(id, a.id, a.data);
   changeProject(id, (d) => { const l = loop({ data: d }); for (const f of result.findings) if (f.accepted) l.accepted[f.id] = f.accepted; if (result.environment === 'preview') l.kept_run = null; d.audit = l; });
-  return judge(id, a.id);
+  judge(id, a.id); askClient(id);
+  return row(id, a.id).data;
+}
+/** What only the client can supply goes on the list of questions at once. */
+export function askClient(id) {
+  const a = lastResult(id), open = a.data.result.findings.filter((f) => f.route === 'client' && a.data.decision?.open.includes(f.id)); if (!open.length) return;
+  editFacts(id, (s) => { for (const f of open) { const q = clientQuestion(f); addFollowUp(s, { key: `audit-${f.id}`, id: q.id, question: q.ask, why: f.why, rank: 2, found: 'audit' }); } });
 }
 /** Works the decision out again, also after every accept or decline. */
 export function judge(id, rowId = lastResult(id)?.id) {

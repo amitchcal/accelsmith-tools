@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import JSZip from 'jszip';
 import { DATA } from './config.mjs';
-import { addRow, addVersion, changeProject, file, files, fileBytes, project, projects, rows, saveFile, setting, version, versions } from './db.mjs';
+import { addRow, addVersion, changeProject, file, files, fileBytes, project, projects, rows, saveFile, saveRow, setting, sha256, version, versions } from './db.mjs';
 import { composeForm, pack } from './bank.mjs';
 import { addFollowUp, buildFacts, codeFollowUps, mergeReading, questionsForClient, usable } from './facts.mjs';
 import { ownPlanAndContent, fieldFor, later } from './ownwords.mjs';
@@ -27,7 +27,14 @@ export const images = (id) => files(id).filter((f) => ['picture', 'logo'].includ
 /* ---------- steps: done, and "needs a new run" when an earlier one changes ---------- */
 export const STEPS = ['Client', 'Form and PDF', 'Read the answers', 'Plan', 'Text', 'First version and review', 'Audit and corrections', 'Launch pack and tests'];
 export function done(id, n) { changeProject(id, (d) => { d.done[n] = new Date().toISOString(); delete d.stale[n]; d.step = Math.max(d.step, Math.min(n + 1, 8)); }); }
-export function changed(id, n, why) { changeProject(id, (d) => { for (let m = n + 1; m <= 8; m++) if (d.done[m]) d.stale[m] = why; }); }
+const MADE = { 4: 'plan', 5: 'content', 6: 'build' };
+export function changed(id, n, why) { changeProject(id, (d) => { for (let m = n + 1; m <= 8; m++) if (d.done[m] || (MADE[m] && d.current[MADE[m]])) d.stale[m] = why; }); }
+
+export const clearStale = (id, n) => changeProject(id, (d) => { delete d.stale[n]; });
+/** Opens a step without marking the ones before it as done ("Run straight through"). */
+export const reach = (id, n) => changeProject(id, (d) => { d.step = Math.max(d.step, n); });
+export const answersOf = (id) => version(id, 'answer_set')?.data || null;
+export const markLooked = (id) => changeProject(id, (d) => { d.looked_through = d.current.answer_set; });
 
 /* ---------- step 2 and 3 ---------- */
 /** Refuses answers that belong to another client. Returns a list of things to stop for. */
@@ -40,7 +47,7 @@ export function answerStops(p, a) {
   return out;
 }
 export function takeAnswers(id, read) {
-  const p = project(id), v = addVersion(id, 'answer_set', { way: read.way, reason: read.reason, checksum: read.checksum || '', code: read.code || '', looked_through: read.way === 'exact', ...read.answers });
+  const p = project(id), v = addVersion(id, 'answer_set', { way: read.way, reason: read.reason, checksum: read.checksum || '', code: read.code || '', ...read.answers });
   makeFacts(id); changed(id, 2, 'new answers have come in');
   return { version: v, project: p };
 }
@@ -51,8 +58,16 @@ export function makeFacts(id) {
   addVersion(id, 'facts', set);
   return set;
 }
+/** What the site is really made of. A new question or a tick changes the fact list, but not the site. */
+const factSig = (s) => sha256(JSON.stringify([...usable(s).values()].map((f) => [f.id, f.text, f.draft])));
+const businessSig = (s) => sha256(JSON.stringify([s.business, s.not_say, s.no_profiles]));
+export const madeFrom = (id) => { const p = project(id), s = factsOf(id); return [p.data.current.content, p.data.current.look, factSig(s), businessSig(s), sha256(JSON.stringify([p.data.crawlers || null, p.data.sender || null, p.data.chat || null, p.data.legal_text || null, p.data.redirects || [], images(id).map((f) => [f.sha, f.data])]))].join('|'); };
 /** Change the current facts and keep the old version. */
-export function editFacts(id, fn, why = 'the facts were changed') { const s = structuredClone(factsOf(id)); fn(s); addVersion(id, 'facts', s); changed(id, 3, why); return s; }
+export function editFacts(id, fn, why = 'the facts were changed') {
+  const old = factsOf(id), s = structuredClone(old); fn(s); addVersion(id, 'facts', s);
+  if (factSig(s) !== factSig(old)) changed(id, 3, why); else if (businessSig(s) !== businessSig(old)) changed(id, 5, why);
+  return s;
+}
 export const okFiles = (id) => images(id).filter((f) => f.data.shows && f.data.who && f.data.permission === 'yes');
 
 /* ---------- prompts and their replies ---------- */
@@ -94,6 +109,8 @@ export function savePlan(id, plan, wish = null) {
   if (wish || !lookOf(id)) { const p = project(id), u = usable(factsOf(id)); addVersion(id, 'look', settleLook({ key: p.key, packId: p.data.pack, wish: wish || {}, words: u.get('G4')?.text || '', logo: p.data.logo_colours || [], others: otherLooks(id) })); }
   changed(id, 4, 'the plan was changed');
 }
+export function saveLook(id, look) { addVersion(id, 'look', look); changed(id, 5, 'the look was changed'); }
+export const note = (id, rowId, data) => saveRow(id, rowId, data);
 /** The same first screen, fonts and order of sections as another project? (WB-0503) */
 export function twin(id) {
   const me = lookOf(id), mine = planOf(id); if (!me || !mine) return null;
@@ -187,7 +204,7 @@ export async function makeBuild(id, why = '') {
   const input = await siteInput(id), r = await renderSite(input), number = (versions(id, 'build').at(-1)?.version || 0) + 1, dir = buildDir(id, number);
   for (const [n, x] of r.files) { const f = path.join(dir, ...n.split('/')); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, x); }
   const p = project(id), checks = checkSite(r.files, input.look, input.business.domain);
-  addVersion(id, 'build', { number, name: buildName(number), why, pages: r.pages, checks, markers: openMarkers(r.files), date: input.date, content: p.data.current.content, facts: p.data.current.facts, plan: p.data.current.plan, look: p.data.current.look, sender: input.sender, domain: input.business.domain, measured: null });
+  addVersion(id, 'build', { number, name: buildName(number), why, pages: r.pages, checks, markers: openMarkers(r.files), date: input.date, content: p.data.current.content, facts: p.data.current.facts, plan: p.data.current.plan, look: p.data.current.look, sender: input.sender, domain: input.business.domain, measured: null, made_from: madeFrom(id) });
   changeProject(id, (d) => { delete d.stale[6]; });
   return buildOf(id);
 }

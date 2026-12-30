@@ -181,7 +181,7 @@
     if (cfg.mode === 'owner') {
       var msg = el('p', { role: 'status', class: 'saved' });
       root.appendChild(el('div', { class: 'bar' }, [el('button', { type: 'button', class: 'btn second', text: 'Back', onclick: function () { go(step - 1); } }), msg, el('button', { type: 'button', class: 'btn', text: 'Save these answers', onclick: function () {
-        fetch(cfg.save_url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: clean(), files_listed: state.files }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.to) location.href = j.to; else msg.textContent = j.error || 'Not saved.'; }).catch(function () { msg.textContent = 'Not saved. Is the app still running?'; });
+        fetch(cfg.save_url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: clean(), files_listed: state.files }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.to) (window.top || window).location.href = j.to; else msg.textContent = j.error || 'Not saved.'; }).catch(function () { msg.textContent = 'Not saved. Is the app still running?'; });
       } })]));
       return;
     }
