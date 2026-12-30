@@ -5,9 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 
+const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ANTHROPIC|CLAUDE)/.test(k))); // no sign-in of this computer reaches the tested app
 export async function startServer(env = {}) {
   const data = fs.mkdtempSync(path.join(os.tmpdir(), 'site-builder-e2e-')), port = 20000 + Math.floor(Math.random() * 20000);
-  const p = spawn(process.execPath, ['server.mjs'], { cwd: new URL('..', import.meta.url), env: { ...process.env, SITE_BUILDER_DATA: data, PORT: String(port), HOST: '127.0.0.1', SETUP_CODE: 'test-setup', PUBLIC_URL: '', ...env } });
+  const p = spawn(process.execPath, ['server.mjs'], { cwd: new URL('..', import.meta.url), env: { ...clean, SITE_BUILDER_DATA: data, PORT: String(port), HOST: '127.0.0.1', SETUP_CODE: 'test-setup', PUBLIC_URL: '', ...env } });
   let out = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += d; });
   for (let i = 0; i < 100 && !/running/.test(out); i++) await new Promise((r) => setTimeout(r, 100));
   if (!/running/.test(out)) throw new Error(out);

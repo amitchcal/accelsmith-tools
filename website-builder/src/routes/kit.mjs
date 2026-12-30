@@ -26,7 +26,7 @@ const strong = (t) => t.split('*').map((x, i) => (i % 2 ? html`<strong>${x}</str
 /** o: { prompt, post, own (label or null), run, hidden } */
 export function runPanel(p, task, way, o) {
   const run = o.run !== undefined ? o.run : p.data.run?.[task], j = job(p.id), here = o.here, post = o.post || `/p/${p.id}/reply/${task}`;
-  if (j?.state === 'running') return html`<div class="note plain"><p data-watch="/p/${p.id}/job" role="status">${j.text}</p><p class="small">This can take a few minutes. You may leave this page.</p></div>`;
+  if (j?.state === 'running') return html`<div class="note calm"><p data-watch="/p/${p.id}/job" role="status">${j.text}</p><p class="small">This can take a few minutes. You may leave this page.</p></div>`;
   const ways = [['paste', 'Paste'], ['automatic', 'Automatic'], ...(o.own ? [['own', 'Own words']] : [])].filter(([k]) => k !== way);
   const faults = run?.faults?.length ? html`<div class="note bad" role="alert"><p>${run.faults.length === 1 ? 'One fault was found.' : `${run.faults.length} faults were found.`} Nothing you pasted is lost.</p><ul>${run.faults.slice(0, 40).map((f) => html`<li>${typeof f === 'string' ? f : `${f.page}, ${f.section}: ${f.message}`}</li>`)}</ul></div>${copyBox('Copy correction', run.correction, { rows: 5 })}` : '';
   const main = way === 'paste' ? html`${faults}<ol>${FIVE.map((t) => html`<li>${strong(t)}</li>`)}</ol>${copyBox('Copy prompt', o.prompt, { rows: 5 })}

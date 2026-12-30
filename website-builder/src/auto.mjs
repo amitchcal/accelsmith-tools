@@ -31,7 +31,7 @@ export async function ask(messages, ai = setting('ai')) {
     return { text, tin: u.promptTokenCount || 0, tout: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) };
   }
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
-  const client = new Anthropic({ apiKey: ai.key, ...(ai.base_url ? { baseURL: ai.base_url } : {}) });
+  const client = new Anthropic({ apiKey: ai.key, authToken: null, /* only the key from Settings, never another sign-in on this computer */ ...(ai.base_url ? { baseURL: ai.base_url } : {}) });
   try {
     // "fallbacks": if a safety filter stops a harmless text by mistake, the provider finishes it with another model.
     const m = await client.beta.messages.stream({ model: ai.model, max_tokens: 64000, thinking: { type: 'adaptive' }, output_config: { effort: 'medium' }, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', messages }).finalMessage();

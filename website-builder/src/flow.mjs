@@ -56,7 +56,15 @@ export async function takeFile(id, name, bytes) {
   }
   addFile(id, 'document', name, bytes, { shows: '', who: '', permission: '' }); after(id); return '';
 }
-const after = (id) => { if (W.factsOf(id)) W.changed(id, 5, 'files were added or changed'); };
+const after = (id) => { if (W.factsOf(id)) { fileQuestions(id); W.changed(id, 5, 'files were added or changed'); } };
+/** Questions about files that have arrived are closed, or name only what is still missing. */
+export function fileQuestions(id) {
+  const got = files(id), names = new Set(got.map((f) => f.name.toLowerCase())), shown = got.map((f) => `${f.name} ${f.data.shows || ''} ${f.data.who || ''}`.toLowerCase()).join(' '), at = now().slice(0, 10);
+  W.editFacts(id, (s) => { for (const q of s.followups.filter((x) => x.state === 'open')) {
+    if (q.key.startsWith('photo-') && shown.includes(q.key.slice(6).toLowerCase())) Object.assign(q, { state: 'answered', reply: 'The photograph has arrived.', at });
+    if (q.key === 'files') { const miss = (W.answersOf(id)?.files_listed || []).filter((n) => !names.has(n.toLowerCase())); if (miss.length) q.question = `You listed these files, but they have not reached us: ${miss.join(', ')}. Could you send them?`; else Object.assign(q, { state: 'answered', reply: 'All files have arrived.', at }); }
+  } }, 'files were changed');
+}
 export async function straighten(id, fid, angle) {
   const { paperLogo } = await import('./site/art.mjs'), f = file(id, fid), out = await paperLogo(fileBytes(f), angle);
   const old = files(id, 'logo').find((x) => x.data.from === fid); if (old) removeFile(id, old.id);
