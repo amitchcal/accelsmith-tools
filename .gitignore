@@ -2,5 +2,6 @@ node_modules/
 data/
 backups/
 !website-builder/assets/data/
+!seo-audit-tool/assets/data/
 *.log
 .env

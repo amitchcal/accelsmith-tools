@@ -1,0 +1,95 @@
+[
+ {
+  "id": "AM-01",
+  "step": 1,
+  "title": "Prepare the check",
+  "body": "Write down the phrases and questions in the customer's own words. If you do not know them, open Google, type the service and the place, and note the suggestions and the \"People also ask\" questions. For a site that is not yours, check only public pages, and tell the owner before you do more than one check. *Good result:* at least three phrases and three questions. Without them, two checks cannot be judged."
+ },
+ {
+  "id": "AM-02",
+  "step": 4,
+  "title": "Run the reading prompt",
+  "body": "1. Press **Copy reading prompt**.\n2. Open your AI chat in a new conversation, paste and send.\n3. Copy the whole reply, paste it into the box here, and press **Check reply**.\n4. If the app lists faults, press **Copy correction**, paste it into the same conversation, and bring back the new reply.\n5. Read the findings marked \"low confidence\" yourself and correct the result if the quoted text does not support it.\n*Good result:* all 12 checks have a result, and each quotes words that are really on the page."
+ },
+ {
+  "id": "AM-03",
+  "step": 5,
+  "title": "Check the first five",
+  "body": "Open the page named in each of the top five findings and look for the quoted words. For faults in the code or in robots.txt there are no words on the page: the app shows the line of code and a link to the file, so compare those. *Good result:* you see the fault yourself and can explain it in one sentence. *If the app is wrong:* press \"Not a fault\", write why, and keep a note, because the rule may need a change."
+ },
+ {
+  "id": "AM-04",
+  "step": 6,
+  "title": "Pass on the corrections",
+  "body": "If the site was made with the Website Builder and the tools are linked, nothing is needed: the builder fetches the result. If they are not linked, download `audit-result.json`, open the project in the builder, go to its step 7, and drop the file. For another site, send the brief to the person who looks after it and agree on a day. *Good result:* the builder shows the same three scores and the same number of findings, or the other person confirms the day."
+ },
+ {
+  "id": "AM-05",
+  "step": 7,
+  "title": "Confirm that the changes are online",
+  "body": "Before you press the button, open one changed page in a private window and look for the change. Hosting companies often keep an old copy for some time. *Good result:* you see the new text. *If not:* clear the cache in the hosting panel, or ask the person who looks after the site to do it, and wait ten minutes."
+ },
+ {
+  "id": "AM-06",
+  "step": 8,
+  "title": "Speed on the live site",
+  "body": "*Why:* Google measures speed on real phones, not on a preview.\n1. Open pagespeed.web.dev, enter `{address}` and press Analyze.\n2. Stay on the \"Mobile\" tab. Look at the top block, \"Discover what your real users are experiencing\". If it has figures, type LCP, INP and CLS here.\n3. If it says there is not enough data, type the Performance figure from the lower block here and tick \"laboratory figure\".\n4. Do the same for one service page. There is one set of boxes for each page. Leave INP empty if it is not shown. The worse page counts.\n*Good result:* LCP 2.5 seconds or less, INP 200 milliseconds or less, CLS 0.1 or less. *If not:* open the list under the figures. It names the picture or file that costs the most time. Give that to the builder.\n*Option:* with a free PageSpeed Insights key in the settings, the app asks by itself.",
+  "fills": "SEO-TECH-CWV"
+ },
+ {
+  "id": "AM-07",
+  "step": 8,
+  "title": "Lock sign and addresses",
+  "body": "1. In a private window, type `http://{domain}` with http and press Enter.\n2. Type `www.{domain}`, then `{domain}/index.html`.\n*Good result:* each ends on one and the same `https://` address, with no \"Not secure\" beside it. Some browsers move to https by themselves, so if the app's own redirect check says otherwise, the app is right. *If not:* send this result to the person who looks after the site and ask them to correct it: every form of the address should lead to one https address. A week after that works, ask them to add the Strict-Transport-Security header as well.",
+  "fills": "SEO-TECH-HTTPS"
+ },
+ {
+  "id": "AM-08",
+  "step": 8,
+  "title": "Structured data",
+  "body": "1. Open validator.schema.org, choose \"Fetch URL\", enter `{address}` and press \"Run test\". Do the same for the contact page and the FAQ page.\n2. For articles and products, also open search.google.com/test/rich-results.\n*Good result:* no errors, and the name, address, phone and hours are right. *Note:* Google stopped showing FAQ results in search in May 2026. FAQ data is still correct to have, but do not promise a special result."
+ },
+ {
+  "id": "AM-09",
+  "step": 8,
+  "title": "How a shared link looks",
+  "body": "1. Send `{address}` to yourself on WhatsApp.\n2. Paste it into a new LinkedIn post. Do not publish it.\n*Good result:* the title, one line and a picture appear in both. *If not:* the share tags or the picture need correcting. An old picture can stay for a day, because these apps keep a copy."
+ },
+ {
+  "id": "AM-10",
+  "step": 8,
+  "title": "Without a mouse, and enlarged",
+  "body": "1. Open the home page on a computer. Press Tab again and again. You must always see where you are, and reach the menu, the main button and each form field.\n2. Press Ctrl and + until the browser shows 200%.\n*Good result:* everything can be reached, and no text is cut off or overlaps. *If not:* note the page and the place."
+ },
+ {
+  "id": "AM-11",
+  "step": 8,
+  "title": "On a real phone",
+  "body": "1. Open the site with mobile data, not Wi-Fi.\n2. Open the menu, press the phone number, WhatsApp and the map.\n3. If you have the owner's permission, send one enquiry with the word TEST, and ask whether it arrived.\n*Good result:* each button opens the right app, and the enquiry arrives. The app itself never sends a form."
+ },
+ {
+  "id": "AM-12",
+  "step": 8,
+  "title": "Is the site listed?",
+  "body": "1. In Google, search for `site:{domain}`.\n2. If you have access to Google Search Console, open \"Pages\" and read the reasons under \"Why pages aren't indexed\". Paste the address of the home page into the search bar at the top to see its state.\n3. Open \"Sitemaps\" and check that the sitemap was read.\n*Good result:* the main pages appear. A new site can take days or weeks. *If a page is missing for more than four weeks:* use \"Request indexing\" on that page."
+ },
+ {
+  "id": "AM-13",
+  "step": 8,
+  "title": "One name, address and phone number everywhere",
+  "body": "*For local businesses.*\n1. Open the business on Google Maps and compare name, address, phone, hours and website with the contact page, letter by letter.\n2. Do the same on Facebook, Instagram, LinkedIn and one directory, such as Justdial.\n*Good result:* all are the same. *If not:* decide which one is right, and correct the others. Only the business owner can change the Google entry.",
+  "local": true
+ },
+ {
+  "id": "AM-14",
+  "step": 9,
+  "title": "Ask the assistants",
+  "body": "1. Open the assistant in a private window, or in a chat with memory switched off, so that your own history does not colour the answer.\n2. Copy a question, paste it and send. Ask one question per new chat.\n3. In the table, choose: named first, named, not named. Add the businesses that were named instead, and tick \"our website was shown as a source\" if it was.\n4. For the two questions about the business, mark each fact as right, wrong or missing.\n5. Do all ten questions in at least two assistants on the same day.\n*Good result:* a filled table with the date. Being named is not a pass or fail. It is a starting point to compare with in three months."
+ },
+ {
+  "id": "AM-15",
+  "step": 10,
+  "title": "Read and send the report",
+  "body": "Read the first page as if you were the client. Take out what they do not need. Open the report address in a private window, then send it with two lines of your own. *Good result:* the client can say what was done and what you need from them."
+ }
+]
