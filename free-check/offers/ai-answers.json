@@ -1,0 +1,282 @@
+{
+  "id": "ai-answers",
+  "version": "products",
+  "brand": "neo",
+  "kind": "score",
+  "market": "Overseas",
+  "offer": "AI answer pack",
+  "title": "Would your answers pass a client's AI questions?",
+  "lead": "Eight taps. You see your score, your three weakest answers and one finished reply you can use today.",
+  "audience": "For marketing agencies of 2 to 20 people",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Your first answer",
+      "ask": "A client asks today: do you use AI on our work? What happens?",
+      "why": "Two people in one agency often give two different answers. Clients notice that before they notice the AI.",
+      "fix": "Write three sentences that everyone may send: where you use AI, who checks the work, and what you never put into it.",
+      "answers": [
+        {
+          "text": "We send a written answer the same day",
+          "points": 3
+        },
+        {
+          "text": "Someone writes a careful email",
+          "points": 2
+        },
+        {
+          "text": "It depends who gets the question",
+          "points": 1
+        },
+        {
+          "text": "We hope nobody asks",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "The list of tools",
+      "ask": "Could you name every AI tool your team used last week?",
+      "why": "A client questionnaire usually starts with this list. Free tools that staff opened themselves are the ones that go missing.",
+      "fix": "Ask each person to write down the tools they opened last week, free ones included. That is your first list.",
+      "answers": [
+        {
+          "text": "Yes, we keep a list",
+          "points": 3
+        },
+        {
+          "text": "Most of them",
+          "points": 2
+        },
+        {
+          "text": "Only the ones we pay for",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Client data",
+      "ask": "What may your staff paste into an AI tool?",
+      "why": "Campaign figures, customer lists and unpublished plans belong to the client. One careless paste can break your contract.",
+      "fix": "Name three things that never go in: customer names, unpublished figures and passwords. Send it to the team today.",
+      "answers": [
+        {
+          "text": "There is a written rule",
+          "points": 3
+        },
+        {
+          "text": "We have talked about it",
+          "points": 2
+        },
+        {
+          "text": "They use their own judgement",
+          "points": 1
+        },
+        {
+          "text": "We never discussed it",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "The human check",
+      "ask": "Who checks work made with AI before the client sees it?",
+      "why": "\"A person reviews everything\" is the answer clients want to hear. It has to be true, and someone has to be that person.",
+      "fix": "Put one name next to each type of work: copy, pictures, reports.",
+      "answers": [
+        {
+          "text": "A named person, and we note it down",
+          "points": 3
+        },
+        {
+          "text": "A named person",
+          "points": 2
+        },
+        {
+          "text": "Whoever is free",
+          "points": 1
+        },
+        {
+          "text": "Nobody in particular",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "What clients know",
+      "ask": "Do clients know which work involves AI?",
+      "why": "Being found out costs more than telling. A short line in the scope of work removes the surprise.",
+      "fix": "Add one line to your next scope of work that says where AI is used and who reviews it.",
+      "answers": [
+        {
+          "text": "Yes, it is in the contract or scope",
+          "points": 3
+        },
+        {
+          "text": "We tell them when they ask",
+          "points": 2
+        },
+        {
+          "text": "Some of them do",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Who owns it",
+      "ask": "A client asks who owns a picture you made with AI. What do you say?",
+      "why": "Ownership depends on the terms of the tool and on the country. A quick \"you do\" can be a promise you cannot keep.",
+      "fix": "Read the ownership part of the terms of the one picture tool you use most, and note the date you read it.",
+      "answers": [
+        {
+          "text": "We have a written answer, checked against the terms of the tool",
+          "points": 3
+        },
+        {
+          "text": "We know roughly",
+          "points": 2
+        },
+        {
+          "text": "We would have to look it up",
+          "points": 1
+        },
+        {
+          "text": "We never thought about it",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "What the tools keep",
+      "ask": "Do your AI tools learn from what you type in?",
+      "why": "Some tools use your text to improve themselves unless you change a setting. Clients ask about this directly.",
+      "fix": "Open the privacy settings of your main tool and look for a switch about training or improving the model.",
+      "answers": [
+        {
+          "text": "We checked, and switched it off where we could",
+          "points": 3
+        },
+        {
+          "text": "We checked some of them",
+          "points": 2
+        },
+        {
+          "text": "We think they do not",
+          "points": 1
+        },
+        {
+          "text": "We do not know",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "When it goes wrong",
+      "ask": "A wrong fact made by AI goes out in a client post. What is next?",
+      "why": "Everyone makes mistakes. Clients stay with the agency that tells them first.",
+      "fix": "Write four steps: correct it, tell the client the same day, note the cause, change the check.",
+      "answers": [
+        {
+          "text": "We have written steps",
+          "points": 3
+        },
+        {
+          "text": "We correct it and tell the client",
+          "points": 2
+        },
+        {
+          "text": "We correct it quietly",
+          "points": 1
+        },
+        {
+          "text": "We have not thought about it",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "Most of these questions would catch you out",
+      "text": "That is common, and it is quick to put right. Start with the three answers below."
+    },
+    {
+      "from": 45,
+      "title": "Some answers hold, some do not",
+      "text": "You have the habits. What is missing is the written version that a client can read."
+    },
+    {
+      "from": 80,
+      "title": "You are ready for most clients",
+      "text": "Keep your answers in one place and read them again every three months. You may not need our pack."
+    }
+  ],
+  "sample": {
+    "title": "One finished reply",
+    "intro": "This is the first of the 40 answers in the pack, written for an invented agency. Change the details and use it.",
+    "body": [
+      "Client: Do you use AI on our work?",
+      "Yes, in three places. We use it for first drafts of captions, for sorting research, and for variations of pictures that we already have the right to use.",
+      "A named editor reads and corrects everything before you see it. For your account that is Dana.",
+      "We do not put your customer data, unpublished results or passwords into any AI tool. Where a tool offers it, we switch off the setting that lets it learn from our text.",
+      "If you would rather have no AI on a piece of work, tell us before we start and we will plan it that way."
+    ]
+  },
+  "next": {
+    "ending": "buy",
+    "title": "All 40 answers, already written for an agency",
+    "text": "The AI answer pack gives your team one set of answers to send.",
+    "points": [
+      "40 client questions with written replies",
+      "A list of AI tools to fill in",
+      "A one-page statement for clients",
+      "A sign-off sheet for staff",
+      "One invented agency filled in as an example"
+    ],
+    "price": "US$49",
+    "button": "Get the pack",
+    "link": "",
+    "note": "Working templates, not legal advice. Refund within 14 days if it does not suit you."
+  },
+  "mail": {
+    "topic": "how agencies answer questions about AI",
+    "text": "Get your result and one more finished reply by email."
+  },
+  "launch": {
+    "word": "ANSWER",
+    "instagram": "A client asks: \"Did AI write this?\"\n\nReply 1: \"No, never.\"\nReply 2: \"We use it for first drafts. Dana edits every line.\"\nReply 3: \"Everyone does these days.\"\n\nOne of these keeps the account. Which one would your team send?\n\nComment ANSWER and I will send you a one-minute check of your own replies.",
+    "facebook": "If a client asked tomorrow whether you used AI on their work, would everyone in your agency give the same answer? What would yours be?",
+    "first": "Hi, this is the automatic reply of Neo Digital Store. Thanks for your comment. One question so I send the right thing: are you 1 to 5 people, or more? Reply 1 or 2.",
+    "second": "Here is the check: [link]. Eight taps, no sign-up. At the end you get your three weakest answers and one finished reply you can copy.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your result, and a second finished reply",
+        "body": "Hi,\n\nYou scored [score] in the AI check. The answer to fix first is the one marked as your weakest.\n\nHere is a second reply from the pack, for \"Who checks the work?\":\n\n\"Every piece has one named editor. They check facts, names, prices and claims, and they can send it back. The tool never publishes anything by itself.\"\n\nPut a real name in it and it is ready.\n\nNeo Digital Store"
+      },
+      {
+        "when": "Three days later",
+        "subject": "What clients ask second",
+        "body": "Hi,\n\nAfter \"do you use AI?\", the next question is usually \"what do you put into it?\"\n\nIf your team has no written rule yet, start with three things that never go in: customer names, unpublished figures and passwords.\n\nThe full pack has 40 answers like this, written for an agency: [link to the pack]. If it does not suit you, reply within 14 days for a refund.\n\nNeo Digital Store"
+      }
+    ],
+    "partner": "Hi [name], your readers run small agencies, and clients now ask them how they use AI. I made a free one-minute check for that: [link with your name]. If it helps them, share it. You receive 40% of anything they buy through your link. Would you like to see the full pack first?"
+  },
+  "fit": "Good fit. The buyer learns something in a minute, and the pack is the direct answer. The open question is demand: one seller already offers a general kit at US$99 with a free checklist, and shows no sales figures."
+}

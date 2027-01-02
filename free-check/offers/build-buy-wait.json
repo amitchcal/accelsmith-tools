@@ -1,0 +1,236 @@
+{
+  "id": "build-buy-wait",
+  "version": "services",
+  "brand": "vividha",
+  "kind": "match",
+  "market": "India and abroad",
+  "offer": "General consultancy",
+  "title": "Should you build it, buy it, or wait?",
+  "lead": "Seven taps about the software you have in mind. You get a clear direction, the reason, and what to do this month.",
+  "audience": "For founders, operations heads and IT leads",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "The steps",
+      "ask": "Could a new colleague follow your process from a written page?",
+      "answers": [
+        {
+          "text": "Yes, it is written down"
+        },
+        {
+          "text": "Mostly, with questions"
+        },
+        {
+          "text": "No, it is in people's heads",
+          "to": "fix",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "How special it is",
+      "ask": "How different is your process from that of others in your field?",
+      "answers": [
+        {
+          "text": "It is what sets us apart",
+          "to": "build",
+          "points": 2
+        },
+        {
+          "text": "A little different",
+          "to": "buy"
+        },
+        {
+          "text": "The same as everyone's",
+          "to": "buy",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "What you tried",
+      "ask": "Have you tried a ready-made tool for it?",
+      "answers": [
+        {
+          "text": "Yes, two or more, and they did not fit",
+          "to": "build",
+          "points": 2
+        },
+        {
+          "text": "Yes, one",
+          "to": "buy"
+        },
+        {
+          "text": "No, not yet",
+          "to": "buy",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "How often",
+      "ask": "How often does this work happen?",
+      "answers": [
+        {
+          "text": "Many times a day",
+          "to": "build"
+        },
+        {
+          "text": "Every week",
+          "to": "buy"
+        },
+        {
+          "text": "Once a month or less",
+          "to": "wait",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "Who looks after it",
+      "ask": "Who will look after it in a year?",
+      "answers": [
+        {
+          "text": "A named person in our company",
+          "to": "build"
+        },
+        {
+          "text": "The supplier",
+          "to": "buy"
+        },
+        {
+          "text": "We have not thought about it",
+          "to": "wait"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Stability",
+      "ask": "Will the process be the same in six months?",
+      "answers": [
+        {
+          "text": "Yes"
+        },
+        {
+          "text": "Probably"
+        },
+        {
+          "text": "No, we are changing things now",
+          "to": "wait",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "The reason",
+      "ask": "What is the main reason to do it now?",
+      "answers": [
+        {
+          "text": "It costs us customers or hours, and we have counted them",
+          "to": "build"
+        },
+        {
+          "text": "It annoys everyone",
+          "to": "fix"
+        },
+        {
+          "text": "Others are doing it",
+          "to": "wait"
+        },
+        {
+          "text": "A law or a client requires it",
+          "to": "buy"
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "buy",
+      "title": "Buy a ready-made tool",
+      "text": "Your process is close to what others do, and someone has already built for that.",
+      "steps": [
+        "Write your ten must-haves on one page. Strike out the ones you could live without.",
+        "Try two tools, with real but harmless data, for two weeks each.",
+        "Ask each supplier how you get your data out again.",
+        "Check the price for next year, not only the first month."
+      ]
+    },
+    {
+      "key": "build",
+      "title": "Building could be worth it",
+      "text": "Your process is your own, it runs often, and ready-made tools did not fit.",
+      "steps": [
+        "Build the smallest part that saves time on its own. Leave the rest for later.",
+        "Name the person who owns it before the first line of code.",
+        "Keep the old way running for a month beside it.",
+        "Agree in writing who holds the code, the accounts and the data."
+      ]
+    },
+    {
+      "key": "fix",
+      "title": "Repair the process first",
+      "text": "Software would copy the present confusion and make it faster.",
+      "steps": [
+        "Sit with the person who does the work and write down each step.",
+        "Mark the steps that exist only because something went wrong once.",
+        "Run the shorter version by hand for a month.",
+        "Then take this check again."
+      ]
+    },
+    {
+      "key": "wait",
+      "title": "Wait, and use what you have",
+      "text": "The work is rare, or still changing. Money spent now would be spent again.",
+      "steps": [
+        "Use a shared sheet and a checklist for the next three months.",
+        "Note each time it goes wrong, and what it cost.",
+        "Put a date in your calendar to look again.",
+        "Decide on the notes, not on a sales meeting."
+      ]
+    }
+  ],
+  "next": {
+    "ending": "enquiry",
+    "title": "Test the answer on us",
+    "text": "A free 30-minute call. Bring the one process you have in mind. We will argue for the opposite of your result, so that you can see if it holds.",
+    "points": [],
+    "button": "Ask for the call",
+    "link": "https://vividhaenterprise.com/",
+    "linkLabel": "See what Vividha Enterprise does",
+    "message": "I would like a 30-minute call about a software decision. The process in one sentence: ",
+    "note": "If you need a written comparison of cost, effort and risk afterwards, that is paid work, and we agree the scope first."
+  },
+  "mail": {
+    "topic": "choosing between building and buying software",
+    "text": "Get your result and the next steps by email."
+  },
+  "launch": {
+    "word": "DECIDE",
+    "instagram": "\"We should build our own.\"\n\nThree questions before you say that:\nIs it really different from what others do?\nDid two ready-made tools fail?\nWho looks after it in a year?\n\nComment DECIDE and I will send you the full check.",
+    "facebook": "Have you ever paid for software that nobody used after three months? What was it?",
+    "linkedin": "In 25 years in IT, I have seen few projects fail because of the technology.\n\nMore often, a confused process was turned into software, and then it was a confused process with a licence fee.\n\nSo my first question is not \"build or buy\". It is: could a new colleague follow this process from one written page?\n\nHow would your most important process do in that test?\n\n(I turned my questions into a free check: build, buy, repair or wait. The link is in the first comment.)",
+    "first": "Hi, this is the automatic reply of Vividha Enterprise. Thanks for your comment. One question first: are you choosing a tool now, or only thinking about it? Reply 1 for now, 2 for thinking.",
+    "second": "Here is the check: [link]. Seven taps, no sign-up. You get a direction, the reason and four steps for this month.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your four steps for this month",
+        "body": "Hi,\n\nYour direction and the four steps are on your result page. Do the first step before you speak to any supplier.\n\nVividha Enterprise"
+      },
+      {
+        "when": "Five days later",
+        "subject": "The question suppliers do not like",
+        "body": "Hi,\n\nAsk every supplier, and every developer: \"How do we get our data out if we leave?\" The good ones answer in two sentences.\n\nIf you would like to test your decision, reply with the process in one sentence. The first call is free and takes 30 minutes.\n\nVividha Enterprise"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Fair fit. It shows how you think, and that sells consultancy better than a list of services. But few people look for this on any given day, so expect few and serious enquiries. Use it in conversations and on LinkedIn, not with comment words."
+}

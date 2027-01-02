@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Check</title>
+<link rel="stylesheet" href="/maker.css">
+</head>
+<body>
+<aside><p class="brand">Free Check</p><nav id="list" aria-label="Your checks"></nav><button id="new" class="btn">New check</button></aside>
+<main><header id="head"></header><div id="tabs" role="tablist" aria-label="Parts of this check"></div><section id="pane" tabindex="-1"></section></main>
+<section id="look" aria-label="Preview"><div class="lookbar"><span>As visitors see it</span><a id="large" target="_blank" rel="noopener">Open large</a></div><iframe id="frame" title="Preview of the check" sandbox="allow-scripts allow-popups allow-modals allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe></section>
+<dialog id="ask"><form method="dialog"></form></dialog>
+<script type="module" src="/maker.js"></script>
+</body>
+</html>

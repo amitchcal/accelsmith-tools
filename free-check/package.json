@@ -1,0 +1,9 @@
+{
+  "name": "accelsmith-free-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free checks that lead to an offer: one tool, one content file per offer, one finished page per check. Runs on your own computer.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.mjs", "test": "node --test \"test/*.test.mjs\"", "backup": "node scripts/backup.mjs" }
+}

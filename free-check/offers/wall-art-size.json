@@ -1,0 +1,125 @@
+{
+  "id": "wall-art-size",
+  "version": "products",
+  "brand": "famperia",
+  "kind": "amount",
+  "market": "Overseas",
+  "offer": "Home decoration (dropshipping, example)",
+  "title": "How big should the picture on your wall be?",
+  "lead": "Four answers and a tape measure. You get the width to look for.",
+  "audience": "For anyone with an empty wall",
+  "amount": {
+    "unit": "inches",
+    "low": 0.66,
+    "high": 0.75
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Below it",
+      "ask": "What is below the picture?",
+      "answers": [
+        {
+          "text": "A sofa",
+          "low": 0.66,
+          "high": 0.75,
+          "say": "Above a sofa, leave 8 to 10 inches between the back of the sofa and the frame."
+        },
+        {
+          "text": "A bed",
+          "low": 0.66,
+          "high": 0.75,
+          "say": "Above a headboard, leave 3 to 8 inches."
+        },
+        {
+          "text": "A table or sideboard",
+          "low": 0.66,
+          "high": 0.75,
+          "say": "Above a table you can also lean the picture against the wall."
+        },
+        {
+          "text": "Nothing, the wall is empty",
+          "low": 0.6,
+          "high": 0.75,
+          "say": "On an empty wall, measure only the free part, without doors and windows."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Width",
+      "ask": "How wide is that piece of furniture, or the free wall?",
+      "hint": "Measure from end to end. 100 cm is about 39 inches.",
+      "type": "number",
+      "unit": "inches",
+      "min": 20,
+      "max": 240
+    },
+    {
+      "id": "q3",
+      "topic": "One or more",
+      "ask": "Do you want one picture or a group?",
+      "answers": [
+        {
+          "text": "One picture",
+          "say": "Look at the width with the frame, not of the print alone."
+        },
+        {
+          "text": "A group of two or three",
+          "say": "The width counts for the whole group, with the gaps between the frames."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Your wall",
+      "ask": "Can you drill into the wall?",
+      "answers": [
+        {
+          "text": "Yes",
+          "say": "Fix heavy frames to something solid behind the plaster."
+        },
+        {
+          "text": "No, or I rent",
+          "say": "Choose a light canvas or an unframed print, and check the weight that removable strips can carry."
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "Look for a width of {low} to {high} inches",
+      "text": "That is two thirds to three quarters of the space below it, the rule most picture shops use. Smaller looks lost. Wider looks heavy."
+    }
+  ],
+  "next": {
+    "ending": "store",
+    "title": "Pictures in your size",
+    "text": "These are the pictures in our shop that fit this width.",
+    "points": [],
+    "button": "See pictures in this size",
+    "link": "",
+    "note": "Measure once more before you order, and read the delivery time on the product page."
+  },
+  "mail": {
+    "topic": "sizes and ideas for your walls",
+    "text": "Get your size by email, so you have it in the shop."
+  },
+  "launch": {
+    "word": "WALL",
+    "instagram": "Same sofa. Same picture. Two sizes.\n\nOne looks lost, one looks right. The difference is a rule with two numbers.\n\nComment WALL and I will send you the size for your wall.",
+    "facebook": "Which is harder: choosing the picture, or hanging it straight?",
+    "first": "Hi, this is the automatic reply of Famperia. Thanks for your comment. Is the picture for the living room or the bedroom? Reply L or B.",
+    "second": "Here it is: [link]. Four answers, no sign-up. Have a tape measure ready.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your picture size",
+        "body": "Hi,\n\nLook for a width of [low] to [high] inches. Keep this mail on your phone for the shop.\n\nFamperia"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Weak fit for most dropshipping products. Nobody takes a check before buying a cheap gadget. It works only where the buyer is unsure which size or type to take, as here. This one is an example: you have not chosen the products yet, and it cannot go live without a shop link."
+}

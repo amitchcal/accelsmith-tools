@@ -1,0 +1,196 @@
+{
+  "id": "dog-training",
+  "version": "products",
+  "brand": "affilyvault",
+  "kind": "match",
+  "market": "Overseas",
+  "offer": "Brain Training for Dogs (affiliate)",
+  "title": "Which game should your dog learn first?",
+  "lead": "Five taps. You get one game to try today, and an honest word on whether an online course would suit you.",
+  "audience": "For dog owners who train at home",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Age",
+      "ask": "How old is your dog?",
+      "answers": [
+        {
+          "text": "Under 6 months",
+          "to": "puppy",
+          "points": 2
+        },
+        {
+          "text": "6 months to 2 years"
+        },
+        {
+          "text": "Older than 2 years"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "The trouble",
+      "ask": "What bothers you most?",
+      "answers": [
+        {
+          "text": "The dog does not listen",
+          "to": "attention",
+          "points": 2
+        },
+        {
+          "text": "Pulling, jumping up, going wild at the door",
+          "to": "calm",
+          "points": 2
+        },
+        {
+          "text": "Chewing, digging or barking when bored",
+          "to": "bored",
+          "points": 2
+        },
+        {
+          "text": "Accidents indoors and nipping",
+          "to": "puppy",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "The moment",
+      "ask": "When is it worst?",
+      "answers": [
+        {
+          "text": "Outside, with other things going on",
+          "to": "attention"
+        },
+        {
+          "text": "When visitors come or the lead comes out",
+          "to": "calm"
+        },
+        {
+          "text": "At home, when nothing happens",
+          "to": "bored"
+        },
+        {
+          "text": "Most of the day, everything is still new",
+          "to": "puppy"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Your time",
+      "ask": "How much time can you give each day?",
+      "answers": [
+        {
+          "text": "5 minutes"
+        },
+        {
+          "text": "10 to 15 minutes"
+        },
+        {
+          "text": "20 minutes or more"
+        },
+        {
+          "text": "None, I want someone else to do it",
+          "stop": "Then a course is not for you. It only works if you practise with the dog yourself. A local trainer who works with both of you is the better choice."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "Safety",
+      "ask": "Has your dog ever bitten someone, or seriously threatened to?",
+      "answers": [
+        {
+          "text": "No"
+        },
+        {
+          "text": "Yes",
+          "stop": "Please do not use an online course for this. See your vet or a qualified behaviourist in person first. They can find out if pain or fear is behind it, and keep everyone safe."
+        }
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "attention",
+      "title": "Start with the name game",
+      "text": "Your dog has to look at you before anything else can work.",
+      "steps": [
+        "Stand in a quiet room with ten small treats.",
+        "Say the name once. The moment your dog looks at you, give a treat.",
+        "Stop after ten. Do it twice a day for three days.",
+        "Then try it in the garden, and only later on the street."
+      ]
+    },
+    {
+      "key": "calm",
+      "title": "Start with the waiting game",
+      "text": "An excited dog cannot hear you. Teach calm where the excitement starts: at the door.",
+      "steps": [
+        "Put your hand on the door handle.",
+        "If your dog jumps, take the hand away and wait.",
+        "When all four feet stay on the floor, touch the handle again.",
+        "Open the door only when the dog stands still. Five tries, then stop."
+      ]
+    },
+    {
+      "key": "bored",
+      "title": "Start with the search game",
+      "text": "Chewing and digging are often a job the dog invented. Give it a better one.",
+      "steps": [
+        "Let your dog watch you put three treats on the floor. Say \"find it\".",
+        "Next time, hide one behind a chair leg.",
+        "Then hide three in one room while the dog waits outside.",
+        "Five minutes of searching, once a day, before the time the trouble usually starts."
+      ]
+    },
+    {
+      "key": "puppy",
+      "title": "Start with short routines",
+      "text": "A puppy is not naughty yet, only new. Small habits come before games.",
+      "steps": [
+        "Take the puppy out after sleep, after food and after play, always to the same spot.",
+        "Praise at once, outside, when it works.",
+        "When it nips, stop moving, then offer a toy.",
+        "Keep each lesson under three minutes."
+      ]
+    }
+  ],
+  "next": {
+    "ending": "page",
+    "title": "If you want more games like this",
+    "text": "Brain Training for Dogs is an online course that teaches through games like this one. We wrote an overview of what it contains, who it suits and who should look elsewhere.",
+    "points": [],
+    "button": "Read our overview of the course",
+    "link": "https://affilyvault.com/pages/brain-training-for-dogs",
+    "disclosure": "AffilyVault earns a commission if you buy the course after reading our overview, at no extra cost to you. We are not the official course website and have not put a dog through the course ourselves.",
+    "note": "No course can promise a result for every dog."
+  },
+  "mail": {
+    "topic": "training your dog with games",
+    "text": "Get this game and two more by email."
+  },
+  "launch": {
+    "word": "GAME",
+    "instagram": "Your dog hears you. Something else is just more interesting.\n\nTry this: say the name once, in a quiet room. Did the head turn?\n\nComment GAME and I will send you five questions that pick the first game for your dog.",
+    "facebook": "What does your dog do when the doorbell rings? One word is enough.",
+    "first": "Hi, this is the automatic reply of AffilyVault. Thanks for your comment. How old is your dog: a puppy or grown up? Reply P or G.",
+    "second": "Here are the five questions: [link]. No sign-up. You get one game to try today.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your first game, and the mistake to avoid",
+        "body": "Hi,\n\nYour first game is on your result page. One mistake to avoid: saying the command twice. Say it once, wait, and help with a treat.\n\nAffilyVault"
+      },
+      {
+        "when": "Three days later",
+        "subject": "Did it work?",
+        "body": "Hi,\n\nIf the first game worked, your dog is ready for the next one. We wrote an overview of an online course that teaches through games: what it contains, who it suits and who should look elsewhere: https://affilyvault.com/pages/brain-training-for-dogs\n\nAffilyVault earns a commission if you buy through our links, at no extra cost to you.\n\nAffilyVault"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Fair fit. The check helps the owner, but the sale happens on someone else's site and you earn only a commission. Use it to build an email list of dog owners. Read the seller's and ClickBank's rules on emails before you send any. I made none for the reading programme: a check that judges a child's reading would need that seller's approval and a much more careful hand."
+}

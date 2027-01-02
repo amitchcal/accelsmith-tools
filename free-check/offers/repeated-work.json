@@ -1,0 +1,249 @@
+{
+  "id": "repeated-work",
+  "version": "services",
+  "brand": "accelsmith",
+  "kind": "amount",
+  "market": "India and abroad",
+  "offer": "AccelSmith business transformation",
+  "title": "How many hours does repeated work cost your team?",
+  "lead": "Six taps. You see the hours per week and per year, and the three tasks to look at first.",
+  "audience": "For owners, operations heads and CXOs",
+  "amount": {
+    "unit": "hours a week",
+    "perYear": 46,
+    "hoursPerDay": 8
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Typing things twice",
+      "ask": "How many hours a week does your team spend copying data from one place to another?",
+      "why": "The same customer typed into a form, a sheet and the accounts is three chances for a mistake.",
+      "fix": "Draw the path of one order. Count how often someone types the same name.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Reminders and follow-ups",
+      "ask": "How many hours go into reminding people: payments, documents, replies?",
+      "why": "Follow-up is the first thing dropped on a busy day, and the one that brings the money in.",
+      "fix": "Write the three reminders you send most, once and well. Use the same words every time.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Reports",
+      "ask": "How many hours go into putting reports together?",
+      "why": "A report that takes a day to build is a day old before anyone reads it.",
+      "fix": "Ask each reader what they decide with it. Drop the pages nobody can answer for.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Approvals",
+      "ask": "How many hours are lost waiting for approvals, or chasing them?",
+      "why": "Work stops at the busiest person. Small amounts wait as long as large ones.",
+      "fix": "Set an amount below which nobody needs to ask.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "The same questions",
+      "ask": "How many hours go into answering the same questions from customers or staff?",
+      "why": "Your best people answer them, because they know the answers.",
+      "fix": "Write down the ten questions asked most, with one good answer each.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Offers and paperwork",
+      "ask": "How many hours go into quotes, letters and contracts that are nearly the same each time?",
+      "why": "Each one starts from the last one, mistakes included.",
+      "fix": "Make one clean master of your most used document, with the changing parts marked.",
+      "answers": [
+        {
+          "text": "None",
+          "value": 0
+        },
+        {
+          "text": "1 to 3 hours",
+          "value": 2
+        },
+        {
+          "text": "4 to 8 hours",
+          "value": 6
+        },
+        {
+          "text": "9 to 15 hours",
+          "value": 12
+        },
+        {
+          "text": "More than 15 hours",
+          "value": 18
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "About {total} hours a week",
+      "text": "That is too little to automate yet. Use the first steps below. They cost nothing."
+    },
+    {
+      "from": 8,
+      "title": "About {total} hours a week, {days} working days a year",
+      "text": "One or two of these are worth changing. Start with the largest, and leave the rest alone."
+    },
+    {
+      "from": 30,
+      "title": "About {total} hours a week, {days} working days a year",
+      "text": "That is the work of a person or more. Look at the three below before you hire or buy anything."
+    }
+  ],
+  "next": {
+    "ending": "form",
+    "title": "Use your three tasks in the free AI audit",
+    "text": "AccelSmith's audit asks for your three most time-consuming processes. You have just found them. Copy them, open the form and paste them in.",
+    "points": [
+      "We review your answers and reply by email",
+      "You get our findings and a proposed next step",
+      "Nothing is built before a signed scope and NDA"
+    ],
+    "button": "Open the free AI audit",
+    "link": "https://accelsmith.com/free-ai-audit.html",
+    "message": "",
+    "note": "Please leave out confidential details."
+  },
+  "mail": {
+    "topic": "taking repeated work off your team",
+    "text": "Get your hours and the first steps by email."
+  },
+  "launch": {
+    "word": "HOURS",
+    "instagram": "The same customer name was typed four times today.\n\nForm. Sheet. Invoice. WhatsApp.\n\nHow often does it happen in your office?\n\nComment HOURS and I will send you six taps that add it up.",
+    "facebook": "What is the most boring task in your office that still needs a clever person?",
+    "linkedin": "Before a company automates anything, I like to add up the hours first.\n\nSix kinds of work repeat almost everywhere: typing data twice, reminders, reports, approvals, the same questions, and paperwork that is nearly the same each time.\n\nOften one of them is larger than the other five together. That one is worth a look. The rest can wait.\n\nWhich one would it be in your company?\n\n(I made a free check that adds it up in a minute. The link is in the first comment.)",
+    "first": "Hi, this is the automatic reply of AccelSmith. Thanks for your comment. One question first: how many people are in your team? Just type the number.",
+    "second": "Here is the check: [link]. Six taps, no sign-up. You get the hours per year and the three tasks to look at first.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your hours, and where to start",
+        "body": "Hi,\n\nYou came to about [total] hours a week. Please take it as an estimate, not a measurement.\n\nStart with the largest of your three tasks. Try the free first step from your result for two weeks, before you look at any software.\n\nAccelSmith"
+      },
+      {
+        "when": "Five days later",
+        "subject": "When software is worth it, and when not",
+        "body": "Hi,\n\nA task is worth automating when it repeats every week, follows the same steps, and someone in your company can say who owns it. If one of the three is missing, fix that first.\n\nIf your largest task passes all three, the free audit looks at it in detail: https://accelsmith.com/free-ai-audit.html\n\nAccelSmith"
+      }
+    ],
+    "partner": "Hi [name], your clients often ask you where their time goes. I made a free one-minute check that adds up the hours lost to repeated work: [link with your name]. You may use it in your own meetings. If a client wants to go further, tell me and we agree first how you would like to work together."
+  },
+  "fit": "Strong fit. It asks for the same three processes as the audit form on accelsmith.com, so visitors arrive there prepared. The hours are estimates that people give themselves, so never quote them as savings."
+}

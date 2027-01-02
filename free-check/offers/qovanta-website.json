@@ -1,0 +1,320 @@
+{
+  "id": "qovanta-website",
+  "version": "products",
+  "brand": "qovanta",
+  "kind": "score",
+  "market": "India",
+  "offer": "Qovanta websites",
+  "title": "What does a customer find when they look you up?",
+  "lead": "Eight taps. You see where customers give up, and a sample website for your kind of business.",
+  "audience": "For local businesses: salons, clinics, restaurants, builders and others",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Your business",
+      "ask": "What kind of business is it?",
+      "info": true,
+      "answers": [
+        {
+          "text": "Salon or beauty studio",
+          "to": "salon"
+        },
+        {
+          "text": "Restaurant or food business",
+          "to": "food"
+        },
+        {
+          "text": "Interior designer",
+          "to": "interior"
+        },
+        {
+          "text": "Builder or property broker",
+          "to": "property"
+        },
+        {
+          "text": "Clinic or wellness practice",
+          "to": "clinic"
+        },
+        {
+          "text": "Gym or fitness studio",
+          "to": "gym"
+        },
+        {
+          "text": "Home or commercial services",
+          "to": "home"
+        },
+        {
+          "text": "Consultant or professional",
+          "to": "consultant"
+        },
+        {
+          "text": "Something else",
+          "to": "other"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Your name on Google",
+      "ask": "Type your business name into Google. What comes first?",
+      "why": "People who already know your name are your warmest customers. If they find someone else, you lose them without hearing about it.",
+      "fix": "Search your name on a phone that is not yours. Write down the first three things you see.",
+      "answers": [
+        {
+          "text": "Our own website and our Google listing",
+          "points": 3
+        },
+        {
+          "text": "Only our Google listing",
+          "points": 2
+        },
+        {
+          "text": "Instagram, Facebook or a directory",
+          "points": 1
+        },
+        {
+          "text": "Someone else, or I am not sure",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Services and prices",
+      "ask": "It is 11 at night. Can a customer see what you offer?",
+      "why": "Customers compare at night and call in the morning. They call the business whose list they could read.",
+      "fix": "Write your ten most asked services on one page. A photo of that page on your profile is better than nothing.",
+      "answers": [
+        {
+          "text": "Yes, on our own page, in order",
+          "points": 3
+        },
+        {
+          "text": "They must scroll through old posts",
+          "points": 1
+        },
+        {
+          "text": "They have to call",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Asking you",
+      "ask": "How does someone ask for an appointment or a quote when you are closed?",
+      "why": "A missed call at night seldom turns into a second call.",
+      "fix": "Set a greeting in WhatsApp Business that says when you will answer.",
+      "answers": [
+        {
+          "text": "A form or a request on our page",
+          "points": 3
+        },
+        {
+          "text": "WhatsApp, and we answer next morning",
+          "points": 2
+        },
+        {
+          "text": "They call again",
+          "points": 1
+        },
+        {
+          "text": "I do not know",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "On a phone",
+      "ask": "How does your website look on a phone?",
+      "why": "Most local customers look on a phone. Small print and slow pages send them back.",
+      "fix": "Open your page on mobile data, not Wi-Fi. Count the seconds until you can read it.",
+      "answers": [
+        {
+          "text": "Clear and quick",
+          "points": 3
+        },
+        {
+          "text": "It works, but it is slow or small",
+          "points": 1
+        },
+        {
+          "text": "I have not looked lately",
+          "points": 1
+        },
+        {
+          "text": "We have no website",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Google details",
+      "ask": "When did you last check your hours, phone number and map pin on Google?",
+      "why": "A wrong closing time costs a visit and brings a bad review.",
+      "fix": "Open Google Maps, search your business and check the hours and the phone number now.",
+      "answers": [
+        {
+          "text": "In the last three months",
+          "points": 3
+        },
+        {
+          "text": "When we set it up",
+          "points": 1
+        },
+        {
+          "text": "It is not ours yet",
+          "points": 0
+        },
+        {
+          "text": "I do not know",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "Your work",
+      "ask": "Where can people see photos of your own work?",
+      "why": "Your own photos do more than any text. On social media the best ones sink within days.",
+      "fix": "Choose your eight best photos from the last three months and keep them in one place.",
+      "answers": [
+        {
+          "text": "On our own page, recent ones",
+          "points": 3
+        },
+        {
+          "text": "On Instagram or Facebook only",
+          "points": 2
+        },
+        {
+          "text": "A few old ones",
+          "points": 1
+        },
+        {
+          "text": "Nowhere",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "Your passwords",
+      "ask": "Who holds the password for your website name and your Google listing?",
+      "why": "If someone else holds them, you cannot change your own phone number without asking.",
+      "fix": "Ask for the login today, while everyone is on good terms.",
+      "answers": [
+        {
+          "text": "We do",
+          "points": 3
+        },
+        {
+          "text": "Our agency or a relative",
+          "points": 1
+        },
+        {
+          "text": "I am not sure",
+          "points": 0
+        },
+        {
+          "text": "We have neither",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "Customers look for you and give up",
+      "text": "The first corrections are free and take an hour. Do those before you pay anyone."
+    },
+    {
+      "from": 45,
+      "title": "They find you, but they have to work for it",
+      "text": "You are visible. What is missing is one place where everything is in order."
+    },
+    {
+      "from": 80,
+      "title": "You are easy to find and easy to reach",
+      "text": "There is little a new website would add. Check your Google details every three months."
+    }
+  ],
+  "next": {
+    "ending": "enquiry",
+    "title": "See what it could look like",
+    "text": "We have a working sample website for your kind of business. It shows an invented business, so you can judge the idea and not a sales talk.",
+    "points": [],
+    "button": "Ask about my business",
+    "link": "https://qovanta.online/index.html#industry-demos",
+    "linkLabel": "Open the sample websites",
+    "message": "I would like to see a concept for my business. My business and town: ",
+    "note": "We first ask what you need, and then tell you what it would take. You see a concept before you decide.",
+    "routes": {
+      "salon": {
+        "link": "https://qovanta.online/demos/salon/index.html",
+        "linkLabel": "Open the sample salon website"
+      },
+      "food": {
+        "link": "https://qovanta.online/demos/restaurants/index.html",
+        "linkLabel": "Open the sample restaurant website"
+      },
+      "interior": {
+        "link": "https://qovanta.online/demos/interiors/index.html",
+        "linkLabel": "Open the sample interior design website"
+      },
+      "property": {
+        "link": "https://qovanta.online/demos/real-estate/index.html",
+        "linkLabel": "Open the sample property website"
+      },
+      "clinic": {
+        "link": "https://qovanta.online/demos/wellness/index.html",
+        "linkLabel": "Open the sample clinic website"
+      },
+      "gym": {
+        "link": "https://qovanta.online/demos/fitness/index.html",
+        "linkLabel": "Open the sample gym website"
+      },
+      "home": {
+        "link": "https://qovanta.online/demos/home-services/index.html",
+        "linkLabel": "Open the sample services website"
+      },
+      "consultant": {
+        "link": "https://qovanta.online/demos/consultants/index.html",
+        "linkLabel": "Open the sample consultant website"
+      },
+      "other": {}
+    }
+  },
+  "mail": {
+    "topic": "being found by local customers",
+    "text": "Get your result and the free corrections by email."
+  },
+  "launch": {
+    "word": "CHECK",
+    "instagram": "11 at night. Someone wants a haircut tomorrow.\n\nThey search your salon. They find an old post, no prices, and a phone that nobody answers.\n\nWhat would they find if they searched yours?\n\nComment CHECK and I will send you a one-minute check.",
+    "facebook": "If a new customer searched your business tonight, what would they see first: your own page, your Google listing, or someone else?",
+    "first": "Hi, this is the automatic reply of Qovanta. Thanks for your comment. What kind of business do you have: salon, food, clinic, or something else? Just type one word.",
+    "second": "Here is the check: [link]. Eight taps, no sign-up. At the end you get a few corrections you can do yourself, and a sample website for your kind of business.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Three corrections you can do yourself",
+        "body": "Hi,\n\nYou scored [score] in the check. The three points in your result cost nothing. Start with your Google details, because a wrong phone number costs you customers every day.\n\nIf you would like to see a sample website for your kind of business, it is linked in your result.\n\nQovanta"
+      },
+      {
+        "when": "Four days later",
+        "subject": "Who holds your password?",
+        "body": "Hi,\n\nOne question from the check matters more than it looks: who holds the password for your website name and your Google listing?\n\nIf it is an agency or a relative, ask for it this week.\n\nIf you want us to look at your pages with you, reply with the name of your business and your town.\n\nQovanta"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Good fit as a conversation starter, not as a shop. A website needs a talk first, so this check ends in an enquiry with a sample site, and shows no price. For salon owners, a version in Bengali and Hindi would do better than English."
+}

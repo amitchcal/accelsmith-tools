@@ -1,0 +1,305 @@
+{
+  "id": "dpdp-coaching",
+  "version": "products",
+  "brand": "neo",
+  "kind": "score",
+  "market": "India",
+  "offer": "DPDP ready pack for coaching centres",
+  "title": "Is your admission form ready for 13 May 2027?",
+  "lead": "Nine taps. You see what the new data protection rules will ask of your centre, and the first three things to correct.",
+  "audience": "For owners of coaching centres in India",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Your students",
+      "ask": "Do you teach students under 18?",
+      "info": true,
+      "answers": [
+        {
+          "text": "Yes, most of them"
+        },
+        {
+          "text": "Yes, some"
+        },
+        {
+          "text": "No, only adults",
+          "stop": "Most of this check is about consent from parents, which applies to students under 18. For adults you still need a clear consent and a notice, but this pack was not made for you."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Consent",
+      "ask": "How do parents agree that you may use the data on the admission form?",
+      "why": "Consent has to be specific to each purpose. Lawyers writing about coaching centres say that one signature for everything is not enough.",
+      "fix": "Take the consent out of the form. Give it its own half page, with one tick box for each purpose.",
+      "answers": [
+        {
+          "text": "A separate consent that names each purpose",
+          "points": 3
+        },
+        {
+          "text": "One line above the signature",
+          "points": 1
+        },
+        {
+          "text": "The signature covers everything",
+          "points": 0
+        },
+        {
+          "text": "There is no such line",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Who signs",
+      "ask": "How do you know that the person who signs is the parent?",
+      "why": "For a child, the consent must come from a parent or guardian, and you have to be able to show how you checked.",
+      "fix": "Add a line for the parent's name, phone number and how you checked. Call the number once.",
+      "answers": [
+        {
+          "text": "We check an ID or a phone number we already hold, and note it",
+          "points": 3
+        },
+        {
+          "text": "We know most parents",
+          "points": 1
+        },
+        {
+          "text": "The student brings the form back signed",
+          "points": 0
+        },
+        {
+          "text": "We do not check",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "What you collect",
+      "ask": "Does your form ask for things you never use?",
+      "why": "Everything you collect must have a purpose. Old forms ask for family income, caste or an Aadhaar copy \"just in case\".",
+      "fix": "Cross out every field nobody has used in the last year.",
+      "answers": [
+        {
+          "text": "No, we removed them",
+          "points": 3
+        },
+        {
+          "text": "One or two",
+          "points": 2
+        },
+        {
+          "text": "Probably many, it is an old form",
+          "points": 0
+        },
+        {
+          "text": "I do not know",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "Names and photos",
+      "ask": "Before a student's name, photo or rank goes on a banner, what do you have?",
+      "why": "The 2024 guidelines on coaching advertisements ask for written consent, given after the student's success.",
+      "fix": "Make a small consent slip for results. Use it before the next banner.",
+      "answers": [
+        {
+          "text": "A written yes, given after the result",
+          "points": 3
+        },
+        {
+          "text": "A yes by phone or message",
+          "points": 2
+        },
+        {
+          "text": "The admission form covers it",
+          "points": 0
+        },
+        {
+          "text": "We just use it",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Marks and messages",
+      "ask": "Where do marks and absences go?",
+      "why": "In a class group every parent sees every child's marks and phone number.",
+      "fix": "Send marks one by one from next week. Keep the group for timings and holidays.",
+      "answers": [
+        {
+          "text": "To each parent separately",
+          "points": 3
+        },
+        {
+          "text": "To a group, without names",
+          "points": 2
+        },
+        {
+          "text": "To one class group, with names",
+          "points": 0
+        },
+        {
+          "text": "It depends on the teacher",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "After they leave",
+      "ask": "What happens to the records of a student who left?",
+      "why": "Data should go once its purpose is over. Old lists on a phone are the ones that leak.",
+      "fix": "Choose one date a year for deleting, for example 30 June, and write it in your calendar.",
+      "answers": [
+        {
+          "text": "We delete them on a fixed date",
+          "points": 3
+        },
+        {
+          "text": "We keep only what accounts need",
+          "points": 2
+        },
+        {
+          "text": "They stay in the register or the phone",
+          "points": 0
+        },
+        {
+          "text": "We never thought about it",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "Other companies",
+      "ask": "Who else holds your student data: an app, a message service, a printer?",
+      "why": "You stay responsible for what these companies do with the data you gave them.",
+      "fix": "List every company that has a student's phone number. Ask each what it does with it.",
+      "answers": [
+        {
+          "text": "We have a list and a written agreement with each",
+          "points": 3
+        },
+        {
+          "text": "We have a list",
+          "points": 2
+        },
+        {
+          "text": "We know the main one",
+          "points": 1
+        },
+        {
+          "text": "No idea",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "topic": "When a parent asks",
+      "ask": "A parent wants to see or remove the child's data. Who answers?",
+      "why": "Parents may ask for this at any time, and they can complain if nobody answers.",
+      "fix": "Put one name and one phone number on the form, under \"Questions about your data\".",
+      "answers": [
+        {
+          "text": "A named person, with fixed steps",
+          "points": 3
+        },
+        {
+          "text": "The owner",
+          "points": 2
+        },
+        {
+          "text": "Whoever is at the desk",
+          "points": 0
+        },
+        {
+          "text": "It has never happened",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "Your form needs a new version before May",
+      "text": "Most centres start here. You can correct the three points below this week, without any software."
+    },
+    {
+      "from": 45,
+      "title": "You are part of the way there",
+      "text": "The habits are good. What is missing is mostly on paper."
+    },
+    {
+      "from": 80,
+      "title": "You are well prepared",
+      "text": "Keep your papers together and check them again in April. You may not need our pack."
+    }
+  ],
+  "sample": {
+    "title": "One finished page",
+    "intro": "A consent slip for results, for an invented centre. Copy the words and use it.",
+    "body": [
+      "Permission to publish a result",
+      "I am the parent or guardian of: ______________",
+      "Bright Path Classes may use the following after the result of: ______________",
+      "- the student's name",
+      "- the student's photo",
+      "- the rank or marks",
+      "Tick only what you agree to. It may appear on: the centre's banner, its website, its social media pages.",
+      "I can take this back at any time by calling ______________. New material will then no longer show the student.",
+      "Name, signature, date and phone number of the parent: ______________"
+    ]
+  },
+  "next": {
+    "ending": "buy",
+    "title": "The whole set, ready for a coaching centre",
+    "text": "Everything from the check, written out, in English, Hindi and Bengali.",
+    "points": [
+      "Parent consent and the wording for your admission form",
+      "Results and photo consent",
+      "A list of the data you hold",
+      "A one-page rule sheet for teachers",
+      "WhatsApp messages to parents",
+      "A seven-day plan"
+    ],
+    "price": "₹1,999",
+    "button": "Get the pack",
+    "link": "",
+    "note": "General information and templates, not legal advice. Refund within 14 days if it does not suit you."
+  },
+  "mail": {
+    "topic": "data protection for coaching centres",
+    "text": "Get your result and the three corrections by email."
+  },
+  "launch": {
+    "word": "FORM",
+    "instagram": "This is a normal admission form. Three lines on it could cause trouble from 13 May 2027.\n\nLook at the signature, the photo line and the last box.\n\nWhich three would you change?\n\nComment FORM and I will send you a two-minute check for your own form.",
+    "facebook": "Coaching centre owners: when you put a topper's photo on your banner, do you ask the parents first? In writing, or by phone?",
+    "first": "Hi, this is the automatic reply of Neo Digital Store. Thanks for your comment. One question first: do you teach mostly students under 18, or adults? Reply 1 for under 18, 2 for adults.",
+    "second": "Here is the check: [link]. Nine taps, no sign-up. You get the three things to correct first, and a ready consent slip for results.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Your three corrections",
+        "body": "Namaste,\n\nYou scored [score] in the admission form check. Start with the three points from your result. None of them needs software.\n\nThe consent slip for results is in your result page. Print it and use it before the next banner.\n\nNeo Digital Store"
+      },
+      {
+        "when": "Three days later",
+        "subject": "One signature for everything",
+        "body": "Namaste,\n\nThe most common gap is one signature at the bottom of the admission form that covers everything.\n\nGive consent its own half page, with one tick box for each purpose: teaching, messages to parents, photos.\n\nThe full set is ready in English, Hindi and Bengali: [link to the pack]. It is a template, not legal advice. If it does not suit you, reply within 14 days for a refund.\n\nNeo Digital Store"
+      }
+    ],
+    "partner": "Namaste [name], you work with many coaching centres. From 13 May 2027 they need a parent's consent in a clear form, and most still use one signature for everything. I made a free two-minute check: [link with your name]. You may share it with your clients. You receive 40% of the price, before GST, when one of them buys the pack. Shall I send you the full set to look at first?"
+  },
+  "fit": "Good fit, with a fixed date that owners can look up. Two cautions: an advocate must read the pack before anyone pays for it, and a good parent consent form is already free elsewhere, so you sell the finished set."
+}

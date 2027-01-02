@@ -1,0 +1,249 @@
+{
+  "id": "ai-at-work",
+  "version": "services",
+  "brand": "accelpro",
+  "kind": "score",
+  "market": "India and abroad",
+  "offer": "AccelPro coaching for professionals",
+  "title": "Are you getting real work out of AI?",
+  "lead": "Seven taps. You see what you already do well, the three habits to add, and whether a course would help you at all.",
+  "audience": "For managers, executives and project managers",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Your role",
+      "ask": "What is closest to your work?",
+      "info": true,
+      "answers": [
+        {
+          "text": "I lead a department or a business",
+          "to": "manager"
+        },
+        {
+          "text": "I run projects or a scrum team",
+          "to": "project"
+        },
+        {
+          "text": "I am a specialist without a team",
+          "to": "manager"
+        },
+        {
+          "text": "I write software or build data systems",
+          "to": "tech"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Real use",
+      "ask": "How often did AI help with real work last week?",
+      "why": "The gain comes from weekly tasks, not from clever one-time questions.",
+      "fix": "Pick one document you write every week. Use AI for its first draft for two weeks, and nothing else.",
+      "answers": [
+        {
+          "text": "Every day",
+          "points": 3
+        },
+        {
+          "text": "Two or three times",
+          "points": 2
+        },
+        {
+          "text": "Once, to try it",
+          "points": 1
+        },
+        {
+          "text": "Not at all",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Your own prompts",
+      "ask": "Do you keep instructions that worked, so you can use them again?",
+      "why": "Starting from zero each time is why the results change each time.",
+      "fix": "Save the next instruction that works in a note called \"AI, works\". Add one a week.",
+      "answers": [
+        {
+          "text": "Yes, in one place",
+          "points": 3
+        },
+        {
+          "text": "Some, scattered",
+          "points": 1
+        },
+        {
+          "text": "I type a new one each time",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "Checking",
+      "ask": "How do you check what AI tells you?",
+      "why": "AI sounds just as sure when it is wrong. In a report to your manager, that is your mistake.",
+      "fix": "Mark every number and name in the draft. Check each against its source before you send it.",
+      "answers": [
+        {
+          "text": "I check facts and figures against a source",
+          "points": 3
+        },
+        {
+          "text": "I read it through once",
+          "points": 1
+        },
+        {
+          "text": "I trust it when it sounds right",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "Private data",
+      "ask": "Do you know what you may not paste into an AI tool?",
+      "why": "Client names, salaries and unpublished figures do not belong in a tool your company has not approved.",
+      "fix": "Ask IT one question: which AI tool is approved, and for what kind of data?",
+      "answers": [
+        {
+          "text": "Yes, there is a rule at work",
+          "points": 3
+        },
+        {
+          "text": "I decide for myself",
+          "points": 1
+        },
+        {
+          "text": "I never thought about it",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "Long documents",
+      "ask": "Have you used AI on a long report, contract or meeting record?",
+      "why": "This is where managers save the most time: reading, comparing and summing up.",
+      "fix": "Take a report you already know well. Ask for the five points that matter, and compare them with your own.",
+      "answers": [
+        {
+          "text": "Often",
+          "points": 3
+        },
+        {
+          "text": "Once or twice",
+          "points": 2
+        },
+        {
+          "text": "No, only for short texts",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "The gain",
+      "ask": "Can you say how much time AI saved you last month?",
+      "why": "Without a number you cannot tell a useful habit from a nice one.",
+      "fix": "Write down the minutes before and after for one task, three times.",
+      "answers": [
+        {
+          "text": "Yes, roughly in hours",
+          "points": 3
+        },
+        {
+          "text": "It feels faster",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "You have tried AI, but it does not work for you yet",
+      "text": "That is a question of method, not of talent. Three habits make most of the difference."
+    },
+    {
+      "from": 45,
+      "title": "You have a good start",
+      "text": "You use AI, but each time a little differently. The next step is a method you can repeat."
+    },
+    {
+      "from": 80,
+      "title": "You are ahead of most people",
+      "text": "You do not need a beginners' course. If anything, teach two colleagues what you do."
+    }
+  ],
+  "sample": {
+    "title": "An instruction you can use tomorrow",
+    "intro": "Paste this with a report you are allowed to share. Change the words in capitals.",
+    "body": [
+      "You help a manager prepare for a meeting. Read the report below.",
+      "- List the five points that need a decision, most urgent first.",
+      "- For each, give the figure or sentence it rests on, word for word.",
+      "- Say what the report does not tell us.",
+      "- Do not add facts that are not in the report.",
+      "The meeting is about: TOPIC. I have MINUTES minutes."
+    ]
+  },
+  "next": {
+    "ending": "enquiry",
+    "title": "Talk it through first, at no cost",
+    "text": "A short talk about your role and your goal. You get a straight answer on whether a course fits, and which one.",
+    "points": [],
+    "button": "Ask for a talk",
+    "link": "https://accelpro.academy/ai-courses-working-professionals-kolkata.html",
+    "linkLabel": "See the courses and fees",
+    "message": "I would like a short talk about AI in my work. My role: ",
+    "note": "Live online classes, in English with some Hindi. No coding needed.",
+    "routes": {
+      "manager": {
+        "title": "AI for executives and managers could fit you",
+        "text": "32 hours, two classes a week over two months, on documents like the ones in your week. Talk to us first, at no cost, and we will tell you if it fits."
+      },
+      "project": {
+        "title": "Project management with AI could fit you",
+        "text": "36 hours in one month, for project managers and scrum masters. Talk to us first, at no cost, and we will tell you if it fits."
+      },
+      "tech": {
+        "title": "These two courses are not made for you",
+        "text": "They are for people who do not write code. AccelPro also has a Tech Academy. Tell us what you build, and we will say whether we have something that fits.",
+        "link": "https://accelpro.academy/",
+        "linkLabel": "See the Tech Academy"
+      }
+    }
+  },
+  "mail": {
+    "topic": "using AI in your daily work",
+    "text": "Get your result and one more ready instruction by email."
+  },
+  "launch": {
+    "word": "WORK",
+    "instagram": "Two managers use the same AI tool.\n\nOne types a new question every time. The other has eleven saved instructions.\n\nGuess who leaves at six.\n\nComment WORK and I will send you a one-minute check of how you use it.",
+    "facebook": "Which task in your week would you hand to AI first, if you could trust the result?",
+    "linkedin": "I ask managers one question before I teach them anything about AI: which document do you write every single week?\n\nMost name one at once. Almost nobody has used AI on it. They tried it on something interesting, not on something regular.\n\nIf you had to pick one weekly document, which would it be?\n\n(There is a free one-minute check on how you use AI at work. The link is in the first comment.)",
+    "first": "Hi, this is the automatic reply of AccelPro Academy. Thanks for your comment. One question first: do you lead people, or run projects? Reply 1 for people, 2 for projects, 3 for neither.",
+    "second": "Here is the check: [link]. Seven taps, no sign-up. You also get an instruction you can use on a report tomorrow.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "Three habits, and one more instruction",
+        "body": "Hi,\n\nYour three habits are on your result page. Start with the first one only.\n\nHere is one more instruction, for a status report: \"Turn these notes into a report of half a page. First line: on track or not, and why. Then three risks with an owner and a date. Use only what is in the notes.\"\n\nAccelPro Academy"
+      },
+      {
+        "when": "Four days later",
+        "subject": "Do you need a course at all?",
+        "body": "Hi,\n\nMany people do not. If you use AI every day and check your facts, practise and teach a colleague.\n\nA course helps when you know it could save you time, but the results keep changing. If that sounds like you, reply with your role and I will tell you which course fits, or that none does. The talk costs nothing.\n\nAccelPro Academy"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Good fit. People like to see how they compare, and the result leads to the free talk AccelPro already offers. AccelPro's home page has a two-question finder; this check goes deeper and does not replace it."
+}

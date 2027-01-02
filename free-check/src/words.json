@@ -1,0 +1,13 @@
+{
+  "step": "Question {n} of {all}", "back": "Back", "go": "Continue", "number": "Please enter a number from {min} to {max}.",
+  "of100": "of 100", "weak": "Your three weakest answers", "largest": "The three to look at first", "yours": "You said:", "first": "Do this first: ", "steps": "Try this", "says": "Good to know",
+  "stopTitle": "This is not the right step for you", "print": "Print or save as PDF", "again": "Start again", "copySample": "Copy this page",
+  "notYet": "Not on sale yet. Send us this message and we will tell you when it is ready.", "tellMe": "Please tell me when it is ready", "noLink": "The shop opens soon.",
+  "yourMessage": "Your message. Read it and change what you like.", "yourList": "Your result, ready to paste", "whatsapp": "Send by WhatsApp", "email": "Send by email", "copy": "Copy the text", "copied": "Copied.", "notCopied": "Your browser did not allow it. Select the text and copy it.", "orWrite": "Or write to", "ownApp": "Your own app opens with this text. Nothing is sent until you press send there.",
+  "address": "Your email address", "send": "Send it to me", "mailSent": "A new tab has opened. It shows if your address was accepted.",
+  "consent": "Yes, {brand} may email me this result and up to four messages about {topic}. I can stop at any time with the link in every email.",
+  "privacy": "What happens with my answers", "stays": "Your answers are worked out on your own device. This page does not send them to {brand} or anyone else.", "counted": "We count how many people start and finish, without cookies and without names. The counting service is GoatCounter.",
+  "listNote": "If you ask for the email, we receive your email address, the name of this check and your result. We use them only for the messages you agreed to, and our email service stores them for us until you leave the list.",
+  "sendNote": "If you send us a message by WhatsApp or email, we use it to answer you and for nothing else.",
+  "rights": "You can ask {brand} at any time what we hold about you, have it corrected or deleted, or take your consent back: {email}. If we do not put it right, you may complain to the data protection authority where you live, in India to the Data Protection Board.", "noEmail": "see our website", "privacyLink": "Read the full privacy notice"
+}

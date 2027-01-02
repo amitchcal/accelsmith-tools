@@ -1,0 +1,271 @@
+{
+  "id": "team-ai-ready",
+  "version": "services",
+  "brand": "accelpro",
+  "kind": "score",
+  "market": "India and abroad",
+  "offer": "AccelPro training for teams",
+  "title": "Is your team ready for AI training, or for something else first?",
+  "lead": "Eight taps. You see what to settle before you spend on training, and an agenda for the first meeting.",
+  "audience": "For HR, learning and development, and business heads",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "The tool",
+      "ask": "Which AI tool may your people use?",
+      "why": "Training on a tool people cannot open on Monday is forgotten by Friday.",
+      "fix": "Ask IT for one approved tool and a date when the team gets access.",
+      "answers": [
+        {
+          "text": "One is approved, and they have access",
+          "points": 3
+        },
+        {
+          "text": "One is approved, few have access",
+          "points": 2
+        },
+        {
+          "text": "They use their own",
+          "points": 1
+        },
+        {
+          "text": "None, or I am not sure",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "The data rule",
+      "ask": "Is there a written rule on what may go into it?",
+      "why": "Without a rule, careful people do nothing and careless people do everything.",
+      "fix": "Write half a page: allowed, ask first, never. Have legal or IT read it once.",
+      "answers": [
+        {
+          "text": "Yes, and people know it",
+          "points": 3
+        },
+        {
+          "text": "Yes, in a policy nobody reads",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "The work",
+      "ask": "Can each team name two tasks where AI should help?",
+      "why": "\"Learn AI\" is not a goal. \"Cut the monthly report from two days to one\" is.",
+      "fix": "Ask each team head for two tasks they repeat every week. Collect them in one list.",
+      "answers": [
+        {
+          "text": "Yes, every team",
+          "points": 3
+        },
+        {
+          "text": "Some teams",
+          "points": 2
+        },
+        {
+          "text": "Only in general",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "The managers",
+      "ask": "Do the managers use it themselves?",
+      "why": "People do what their manager does, not what the invitation says.",
+      "fix": "Start the first group with managers, or put one in every group.",
+      "answers": [
+        {
+          "text": "Most do",
+          "points": 3
+        },
+        {
+          "text": "A few",
+          "points": 2
+        },
+        {
+          "text": "They support it, but do not use it",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "The time",
+      "ask": "Will people get time to practise after the sessions?",
+      "why": "Skills settle in the two weeks after a class. That time has to come from somewhere.",
+      "fix": "Block 30 minutes a week for a month, on one fixed day.",
+      "answers": [
+        {
+          "text": "Yes, it is in the calendar",
+          "points": 3
+        },
+        {
+          "text": "If work allows",
+          "points": 1
+        },
+        {
+          "text": "No",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "The measure",
+      "ask": "How will you know that it worked?",
+      "why": "A happy feedback form does not tell your board what changed.",
+      "fix": "Choose one task. Note how long it takes today, before the first class.",
+      "answers": [
+        {
+          "text": "We compare a task before and after",
+          "points": 3
+        },
+        {
+          "text": "A test before and after",
+          "points": 3
+        },
+        {
+          "text": "A feedback form",
+          "points": 1
+        },
+        {
+          "text": "We have not decided",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "The last one",
+      "ask": "What happened after your last training?",
+      "why": "If the last one faded, the next one will too, unless something changes around it.",
+      "fix": "Call three people from the last training. Ask what they still use, and why not the rest.",
+      "answers": [
+        {
+          "text": "People still use it",
+          "points": 3
+        },
+        {
+          "text": "Some do",
+          "points": 2
+        },
+        {
+          "text": "It faded",
+          "points": 1
+        },
+        {
+          "text": "We did not check",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "topic": "The start",
+      "ask": "How would you like to start?",
+      "why": "A small first group shows you which exercises work before you pay for everyone.",
+      "fix": "Pick 8 to 15 people from two teams for the first round.",
+      "answers": [
+        {
+          "text": "One small group first",
+          "points": 3
+        },
+        {
+          "text": "One department",
+          "points": 2
+        },
+        {
+          "text": "Everyone at once",
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "title": "Settle two things before you book any training",
+      "text": "Training now would mostly teach people what they may not use. The three points below come first."
+    },
+    {
+      "from": 45,
+      "title": "You are ready for a first small group",
+      "text": "Start with 8 to 15 people, and correct the points below while they learn."
+    },
+    {
+      "from": 80,
+      "title": "You are ready for a full programme",
+      "text": "The groundwork is there. What is left is choosing the exercises for each team."
+    }
+  ],
+  "sample": {
+    "title": "Agenda for the first meeting",
+    "intro": "45 minutes with HR, IT and two team heads. Copy it into your invitation.",
+    "body": [
+      "- 10 minutes: which AI tool is approved, and who has access",
+      "- 10 minutes: what may never go into it",
+      "- 15 minutes: two weekly tasks from each team, with the time they take today",
+      "- 5 minutes: who joins the first group",
+      "- 5 minutes: which one task we measure, and who measures it",
+      "Result: half a page that every trainer you ask can quote on."
+    ]
+  },
+  "next": {
+    "ending": "enquiry",
+    "title": "Go through your result with us",
+    "text": "A first conversation about your team, your tools and your dates, at no cost. If training is not the next step, we will say so.",
+    "points": [
+      "A review of needs with your team heads",
+      "Exercises on your own kind of documents, with invented data unless you choose otherwise",
+      "A short test before and after"
+    ],
+    "button": "Ask for a conversation",
+    "link": "https://accelpro.academy/ai-training-for-teams-kolkata.html",
+    "linkLabel": "See how team training works",
+    "message": "I would like to talk about AI training for our team. Company, team size and town: ",
+    "note": "Live online, or on site on request. Fees follow the agreed scope."
+  },
+  "mail": {
+    "topic": "AI training for teams",
+    "text": "Get your result and the meeting agenda by email."
+  },
+  "launch": {
+    "word": "TEAM",
+    "instagram": "The training was good. Everyone said so on the form.\n\nFour weeks later, two people still use it.\n\nIt was not the trainer. Three things were missing before the first class.\n\nComment TEAM and I will send you the check.",
+    "facebook": "HR colleagues: what was the last training your people still use a year later? What made it stick?",
+    "linkedin": "Before an AI training, I ask the company three questions:\n\n1. Which tool may people open on Monday?\n2. What may never go into it?\n3. Which one task will we measure, before and after?\n\nWhen two of the three have no answer, training is not the next step yet. A 45-minute meeting is.\n\nFor those in HR and L&D: which of the three is hardest to settle where you work?\n\n(I put the questions into a free check with an agenda for that meeting. The link is in the first comment.)",
+    "first": "Hi, this is the automatic reply of AccelPro Academy. Thanks for your comment. One question first: is this for HR, or for your own team? Reply 1 for HR, 2 for own team.",
+    "second": "Here is the check: [link]. Eight taps, no sign-up. You also get an agenda for the first meeting.",
+    "emails": [
+      {
+        "when": "Right after the check",
+        "subject": "The agenda, and what to settle first",
+        "body": "Hi,\n\nYou scored [score]. The three points to settle first are on your result page, with the agenda for a 45-minute meeting.\n\nIf you do only one thing this week, ask IT which AI tool is approved and who has access.\n\nAccelPro Academy"
+      },
+      {
+        "when": "Five days later",
+        "subject": "One task to measure",
+        "body": "Hi,\n\nBefore any training, choose one task and note how long it takes today. Without that number, nobody can say later if it was worth it.\n\nIf you would like to go through your result together, reply with your company and the size of the team. The first conversation costs nothing, and if training is not the next step, I will say so.\n\nAccelPro Academy"
+      }
+    ],
+    "partner": ""
+  },
+  "fit": "Strong fit, and the best of the four services checks for your L&D and HR audience. The buyer has to justify the spend, and the result gives them the reasons. Share it on LinkedIn by hand, where these people are."
+}
